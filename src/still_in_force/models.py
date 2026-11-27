@@ -1,0 +1,115 @@
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Optional
+
+
+class Verdict(str, Enum):
+    """Five-value compliance verdict for an Airworthiness Directive evaluation."""
+
+    ACTIVE = "ACTIVE"
+    SUPERSEDED = "SUPERSEDED"
+    EXEMPT = "EXEMPT"
+    INCOMPLETE = "INCOMPLETE"
+    UNKNOWN = "UNKNOWN"
+
+
+@dataclass(frozen=True)
+class SupersessionRef:
+    """Reference to an AD supersession, amendment, or rescission relationship."""
+
+    relation_type: str  # SUPERSEDES | AMENDS | RESCINDS
+    target_ad: str
+    evidence_clause: str
+    source_url: str
+
+
+@dataclass(frozen=True)
+class ServiceBulletinRef:
+    """Reference to an incorporated or cited manufacturer Service Bulletin."""
+
+    sb_id: str
+    issuer: str
+    number: str
+    revision: str
+    title: str
+    action_kind: str
+    interval_spec: str
+    evidence_clause: str
+    source_url: str
+
+
+@dataclass(frozen=True)
+class PartCondition:
+    """Part-number applicability and conditional cutoff/date metadata."""
+
+    pn: str
+    description: str
+    sb_id: str
+    pn_role: str
+    condition_field: Optional[str] = None
+    cutoff_date: Optional[str] = None
+    comparator: Optional[str] = None
+    ship_date_start: Optional[str] = None
+    ship_date_end: Optional[str] = None
+    source_url: str = ""
+
+
+@dataclass(frozen=True)
+class AmocRef:
+    """Reference to an Alternative Method of Compliance (AMOC) approval."""
+
+    ref: str
+    approving_office: str
+    evidence_clause: str
+    source_url: str
+
+
+@dataclass
+class ADRecord:
+    """Normalized Airworthiness Directive record parsed from FAA sources."""
+
+    number: str
+    fr_doc_num: str
+    effective_date: str
+    publication_date: str
+    title: str
+    summary: str
+    body_snippet: str
+    source_url: str
+    manufacturer: str
+    models: list[str] = field(default_factory=list)
+    supersession_refs: list[SupersessionRef] = field(default_factory=list)
+    service_bulletins: list[ServiceBulletinRef] = field(default_factory=list)
+    part_conditions: list[PartCondition] = field(default_factory=list)
+    amoc_refs: list[AmocRef] = field(default_factory=list)
+    missing_field_hint: Optional[str] = None
+
+
+@dataclass
+class ComplianceFinding:
+    """Compliance assessment finding for a single Airworthiness Directive."""
+
+    verdict: Verdict
+    ad_number: Optional[str]
+    effective_date: Optional[str] = None
+    superseded_by: list[str] = field(default_factory=list)
+    amended_by: list[str] = field(default_factory=list)
+    service_bulletins: list[str] = field(default_factory=list)
+    parts: list[str] = field(default_factory=list)
+    missing_field: Optional[str] = None
+    reason: str = ""
+    source_url: Optional[str] = None
+
+
+@dataclass
+class ComplianceReport:
+    """Aggregated compliance report for an engine model / part query."""
+
+    query_model: Optional[str]
+    query_part: Optional[str]
+    as_of: str
+    overall_verdict: Verdict
+    findings: list[ComplianceFinding] = field(default_factory=list)
+    disclaimer: str = ""
