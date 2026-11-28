@@ -73,9 +73,24 @@ def test_build_store_creates_rl_provenance_edges_and_exports_seed(tmp_path: Path
 
     client = RelateClient(db_file)
     rows = client.execute(
-        "MATCH (n:AD)-[r:SUPERSEDES]->(o:AD) RETURN n.number AS newer, o.number AS older, r.source_url AS url"
+        "MATCH (n:AD)-[r:SUPERSEDES]->(o:AD) RETURN n.number AS newer, o.number AS older, r.source_url AS url, r.evidence_clause AS clause"
     )[0]["rows"]
-    assert rows == [{"newer": "2026-22-13", "older": "2015-19-07", "url": "https://fr.example/2026-22-13"}]
+    assert rows == [
+        {
+            "newer": "2026-22-13",
+            "older": "2015-19-07",
+            "url": "https://fr.example/2026-22-13",
+            "clause": "This AD supersedes AD 2015-19-07.",
+        }
+    ]
+
+    prov_rows = client.execute(
+        "MATCH ()-[r:SUPERSEDES|APPLIES_TO|MANDATES|CALLS_OUT|ALLOWS]->() "
+        "RETURN type(r) AS rel, r.source_url AS url, r.evidence_clause AS clause"
+    )[0]["rows"]
+    assert {"SUPERSEDES", "APPLIES_TO", "MANDATES", "CALLS_OUT", "ALLOWS"}.issubset({row["rel"] for row in prov_rows})
+    assert all(isinstance(row["url"], str) and row["url"].strip() for row in prov_rows)
+    assert all(isinstance(row["clause"], str) and row["clause"].strip() for row in prov_rows)
 
     seed = json.loads(seed_file.read_text(encoding="utf-8"))
     assert len(seed["ads"]) == 2
@@ -133,7 +148,50 @@ def test_build_store_handles_legacy_placeholders_and_null_cutoff(tmp_path: Path)
     client = RelateClient(db_file)
     edge_rows = client.execute(
         "MATCH ()-[r:APPLIES_TO|MANDATES|CALLS_OUT|AMENDS|RESCINDS]->() "
-        "RETURN type(r) AS rel, r.source_url AS url"
+        "RETURN type(r) AS rel, r.source_url AS url, r.evidence_clause AS clause"
     )[0]["rows"]
     assert edge_rows
     assert all(row["url"] == "https://fr.example/2024-10-05" for row in edge_rows)
+    assert all(isinstance(row["clause"], str) and row["clause"].strip() for row in edge_rows)
+
+
+def test_build_store_provenance_fallbacks_across_all_seven_edge_types(tmp_path: Path):
+    ad = ADRecord(
+        number="2026-99-01",
+        fr_doc_num="2026-99001",
+        effective_date="2026-10-01",
+        publication_date="2026-09-15",
+        title="",
+        summary="Fallback provenance test",
+        body_snippet="Test body",
+        source_url="",
+        manufacturer="Lycoming",
+        models=["Lycoming O-320"],
+        supersession_refs=[
+            SupersessionRef("SUPERSEDES", "2010-01-01", "", ""),
+            SupersessionRef("AMENDS", "2011-02-02", "", ""),
+            SupersessionRef("RESCINDS", "2012-03-03", "", ""),
+        ],
+        service_bulletins=[
+            ServiceBulletinRef("Lycoming SB 100", "Lycoming", "100", "", "SB Title", "Inspect", "25h", "", ""),
+        ],
+        part_conditions=[
+            PartCondition("PN-001", "", "Lycoming SB 100", "affected_part", source_url=""),
+        ],
+        amoc_refs=[
+            AmocRef("AMOC-2026-99-01", "NY ACO", "", ""),
+        ],
+    )
+
+    db_file = tmp_path / "fallback.rl"
+    build_store_from_records([ad], db_file)
+
+    client = RelateClient(db_file)
+    rows = client.execute(
+        "MATCH ()-[r:SUPERSEDES|AMENDS|RESCINDS|APPLIES_TO|MANDATES|CALLS_OUT|ALLOWS]->() "
+        "RETURN type(r) AS rel, r.source_url AS url, r.evidence_clause AS clause"
+    )[0]["rows"]
+    expected_rels = {"SUPERSEDES", "AMENDS", "RESCINDS", "APPLIES_TO", "MANDATES", "CALLS_OUT", "ALLOWS"}
+    assert {row["rel"] for row in rows} == expected_rels
+    assert all(isinstance(row["url"], str) and row["url"].strip() for row in rows)
+    assert all(isinstance(row["clause"], str) and row["clause"].strip() for row in rows)

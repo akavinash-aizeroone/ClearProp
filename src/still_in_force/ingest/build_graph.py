@@ -5,12 +5,34 @@ import json
 from pathlib import Path
 
 from still_in_force.ingest.parser import parse_manifest_corpus
-from still_in_force.models import ADRecord
+from still_in_force.models import ADRecord, PartCondition
 from still_in_force.relate_client import RelateClient, cypher_str
+
+
+def _fallback_url(primary: str, rec: ADRecord) -> str:
+    """Return a non-empty provenance source URL, falling back to the AD URL or number."""
+    return primary.strip() or rec.source_url.strip() or rec.number
+
+
+def _fallback_clause(primary: str, rec: ADRecord) -> str:
+    """Return a non-empty provenance evidence clause, falling back to the AD title or number."""
+    return primary.strip() or rec.title.strip() or rec.number
+
+
+def _part_evidence_clause(part: PartCondition, rec: ADRecord) -> str:
+    """Build a non-empty evidence clause for a CALLS_OUT edge."""
+    explicit = getattr(part, "evidence_clause", "")
+    if explicit and explicit.strip():
+        return explicit.strip()
+    part_desc = f"{part.description} ({part.pn})".strip() if part.description else part.pn
+    default_clause = f"{part_desc} per {part.sb_id}".strip() if (part_desc and part.sb_id) else (part_desc or part.sb_id)
+    return _fallback_clause(default_clause, rec)
 
 
 def _ad_node_and_detail_statements(rec: ADRecord) -> list[str]:
     """Generate Cypher statements for one AD node and its model, SB, part, and AMOC edges."""
+    ad_url = _fallback_url("", rec)
+    ad_clause = _fallback_clause("", rec)
     stmts: list[str] = [
         f"MERGE (a:AD {{number: {cypher_str(rec.number)}}}) "
         f"SET a.fr_doc_num = {cypher_str(rec.fr_doc_num)}, "
@@ -20,7 +42,7 @@ def _ad_node_and_detail_statements(rec: ADRecord) -> list[str]:
         f"a.summary = {cypher_str(rec.summary)}, "
         f"a.body_snippet = {cypher_str(rec.body_snippet)}, "
         f"a.manufacturer = {cypher_str(rec.manufacturer)}, "
-        f"a.source_url = {cypher_str(rec.source_url)}, "
+        f"a.source_url = {cypher_str(ad_url)}, "
         f"a.missing_field_hint = {cypher_str(rec.missing_field_hint)}, "
         f"a.in_corpus = true;"
     ]
@@ -33,12 +55,13 @@ def _ad_node_and_detail_statements(rec: ADRecord) -> list[str]:
         stmts.append(
             f"MATCH (a:AD {{number: {cypher_str(rec.number)}}}), (m:EngineModel {{name: {cypher_str(model)}}}) "
             f"MERGE (a)-[r:APPLIES_TO]->(m) "
-            f"SET r.source_url = {cypher_str(rec.source_url)}, "
-            f"r.evidence_clause = {cypher_str(rec.title or rec.number)};"
+            f"SET r.source_url = {cypher_str(ad_url)}, "
+            f"r.evidence_clause = {cypher_str(ad_clause)};"
         )
 
     for sb in rec.service_bulletins:
-        sb_url = sb.source_url or rec.source_url
+        sb_url = _fallback_url(sb.source_url, rec)
+        sb_clause = _fallback_clause(sb.evidence_clause, rec)
         stmts.append(
             f"MERGE (s:ServiceBulletin {{id: {cypher_str(sb.sb_id)}}}) "
             f"SET s.issuer = {cypher_str(sb.issuer)}, s.number = {cypher_str(sb.number)}, s.source_url = {cypher_str(sb_url)};"
@@ -47,12 +70,13 @@ def _ad_node_and_detail_statements(rec: ADRecord) -> list[str]:
             f"MATCH (a:AD {{number: {cypher_str(rec.number)}}}), (s:ServiceBulletin {{id: {cypher_str(sb.sb_id)}}}) "
             f"MERGE (a)-[r:MANDATES]->(s) "
             f"SET r.action_kind = {cypher_str(sb.action_kind)}, "
-            f"r.evidence_clause = {cypher_str(sb.evidence_clause or rec.title)}, "
+            f"r.evidence_clause = {cypher_str(sb_clause)}, "
             f"r.source_url = {cypher_str(sb_url)};"
         )
 
     for part in rec.part_conditions:
-        part_url = part.source_url or rec.source_url
+        part_url = _fallback_url(part.source_url, rec)
+        part_clause = _part_evidence_clause(part, rec)
         stmts.append(
             f"MERGE (s:ServiceBulletin {{id: {cypher_str(part.sb_id)}}}) "
             f"ON CREATE SET s.issuer = {cypher_str(rec.manufacturer)}, s.source_url = {cypher_str(part_url)};"
@@ -61,7 +85,7 @@ def _ad_node_and_detail_statements(rec: ADRecord) -> list[str]:
             f"MATCH (a:AD {{number: {cypher_str(rec.number)}}}), (s:ServiceBulletin {{id: {cypher_str(part.sb_id)}}}) "
             f"MERGE (a)-[m:MANDATES]->(s) "
             f"ON CREATE SET m.action_kind = 'Inspect/Replace', "
-            f"m.evidence_clause = {cypher_str(rec.title or rec.number)}, m.source_url = {cypher_str(part_url)};"
+            f"m.evidence_clause = {cypher_str(ad_clause)}, m.source_url = {cypher_str(part_url)};"
         )
         stmts.append(
             f"MERGE (p:Part {{pn: {cypher_str(part.pn)}}}) "
@@ -74,11 +98,12 @@ def _ad_node_and_detail_statements(rec: ADRecord) -> list[str]:
             f"SET c.pn_role = {cypher_str(part.pn_role)}, c.condition_field = {cypher_str(part.condition_field)}, "
             f"c.cutoff_date = {cutoff_cypher}, c.comparator = {cypher_str(part.comparator)}, "
             f"c.ship_date_start = {cypher_str(part.ship_date_start)}, c.ship_date_end = {cypher_str(part.ship_date_end)}, "
-            f"c.source_url = {cypher_str(part_url)};"
+            f"c.evidence_clause = {cypher_str(part_clause)}, c.source_url = {cypher_str(part_url)};"
         )
 
     for amoc in rec.amoc_refs:
-        amoc_url = amoc.source_url or rec.source_url
+        amoc_url = _fallback_url(amoc.source_url, rec)
+        amoc_clause = _fallback_clause(amoc.evidence_clause, rec)
         stmts.append(
             f"MERGE (k:AMOC {{ref: {cypher_str(amoc.ref)}}}) "
             f"SET k.approving_office = {cypher_str(amoc.approving_office)};"
@@ -86,7 +111,7 @@ def _ad_node_and_detail_statements(rec: ADRecord) -> list[str]:
         stmts.append(
             f"MATCH (a:AD {{number: {cypher_str(rec.number)}}}), (k:AMOC {{ref: {cypher_str(amoc.ref)}}}) "
             f"MERGE (a)-[r:ALLOWS]->(k) "
-            f"SET r.evidence_clause = {cypher_str(amoc.evidence_clause)}, r.source_url = {cypher_str(amoc_url)};"
+            f"SET r.evidence_clause = {cypher_str(amoc_clause)}, r.source_url = {cypher_str(amoc_url)};"
         )
 
     return stmts
@@ -96,7 +121,8 @@ def _supersession_statements(rec: ADRecord) -> list[str]:
     """Generate Cypher statements for supersession, amendment, and rescission edges."""
     stmts: list[str] = []
     for sup in rec.supersession_refs:
-        sup_url = sup.source_url or rec.source_url
+        sup_url = _fallback_url(sup.source_url, rec)
+        sup_clause = _fallback_clause(sup.evidence_clause, rec)
         stmts.append(
             f"MERGE (t:AD {{number: {cypher_str(sup.target_ad)}}}) "
             f"ON CREATE SET t.effective = date('1980-01-01'), t.in_corpus = false, "
@@ -106,7 +132,7 @@ def _supersession_statements(rec: ADRecord) -> list[str]:
         stmts.append(
             f"MATCH (a:AD {{number: {cypher_str(rec.number)}}}), (t:AD {{number: {cypher_str(sup.target_ad)}}}) "
             f"MERGE (a)-[r:{rel_name}]->(t) "
-            f"SET r.evidence_clause = {cypher_str(sup.evidence_clause)}, r.source_url = {cypher_str(sup_url)};"
+            f"SET r.evidence_clause = {cypher_str(sup_clause)}, r.source_url = {cypher_str(sup_url)};"
         )
     return stmts
 
