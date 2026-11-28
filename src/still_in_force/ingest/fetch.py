@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import logging
 import random
 import time
 import urllib.error
@@ -16,9 +17,11 @@ FR_API_BASE = "https://www.federalregister.gov/api/v1/documents.json"
 DEFAULT_TERMS = ["Lycoming", "Continental"]
 USER_AGENT = "STILL-IN-FORCE/0.1 (Relate hackathon research; polite-cached)"
 
+logger = logging.getLogger(__name__)
+
 
 def default_http_get(url: str, max_retries: int = 4) -> bytes:
-    """Fetch bytes over HTTPS with backoff on 429/503."""
+    """Fetch bytes over HTTPS with backoff on 429/5xx and transient URLError."""
     delay = 1.5
     for attempt in range(max_retries):
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
@@ -27,6 +30,12 @@ def default_http_get(url: str, max_retries: int = 4) -> bytes:
                 return resp.read()
         except urllib.error.HTTPError as exc:
             if exc.code in (429, 500, 502, 503, 504) and attempt < max_retries - 1:
+                time.sleep(delay + random.uniform(0.2, 0.8))
+                delay *= 2
+                continue
+            raise
+        except urllib.error.URLError:
+            if attempt < max_retries - 1:
                 time.sleep(delay + random.uniform(0.2, 0.8))
                 delay *= 2
                 continue
@@ -56,10 +65,10 @@ def fetch_ad_index(
     delay_range: tuple[float, float] = (0.35, 0.75),
 ) -> list[dict[str, Any]]:
     """Query Federal Register RULE documents for each manufacturer and deduplicate by document_number."""
-    terms = search_terms or DEFAULT_TERMS
+    terms = list(DEFAULT_TERMS) if search_terms is None else list(search_terms)
     seen: dict[str, dict[str, Any]] = {}
 
-    for term in terms:
+    for idx, term in enumerate(terms):
         page = 1
         while True:
             params = [
@@ -82,13 +91,19 @@ def fetch_ad_index(
                 if doc_num not in seen:
                     item_copy = dict(item)
                     item_copy["query_term"] = term
-                    item_copy["xml_url"] = build_xml_url(item_copy)
+                    if "full_text_xml_url" in item_copy and not item_copy["full_text_xml_url"]:
+                        item_copy["xml_url"] = None
+                    else:
+                        item_copy["xml_url"] = build_xml_url(item_copy)
                     seen[doc_num] = item_copy
 
             total_pages = int(payload.get("total_pages") or 1)
             if page >= total_pages:
                 break
             page += 1
+            sleep_fn(random.uniform(*delay_range))
+
+        if idx < len(terms) - 1:
             sleep_fn(random.uniform(*delay_range))
 
     return list(seen.values())
@@ -108,16 +123,34 @@ def sync_raw_corpus(
     xml_dir = out_dir / "xml"
     xml_dir.mkdir(parents=True, exist_ok=True)
 
-    docs = fetch_ad_index(search_terms, http_get=http_get, sleep_fn=sleep_fn, delay_range=delay_range)
+    terms = list(DEFAULT_TERMS) if search_terms is None else list(search_terms)
+    docs = fetch_ad_index(terms, http_get=http_get, sleep_fn=sleep_fn, delay_range=delay_range)
+    docs.sort(key=lambda d: (d.get("publication_date", ""), d.get("document_number", "")), reverse=True)
     if max_docs is not None:
         docs = docs[:max_docs]
 
     manifest_docs: list[dict[str, Any]] = []
+    skipped_no_xml = 0
+    skipped_404 = 0
+
     for doc in docs:
         doc_num = doc["document_number"]
+        xml_url = doc.get("xml_url")
+        if not xml_url:
+            skipped_no_xml += 1
+            logger.info("Skipping AD %s: no full_text_xml_url available", doc_num)
+            continue
+
         xml_path = xml_dir / f"{doc_num}.xml"
         if not xml_path.exists():
-            xml_bytes = http_get(doc["xml_url"])
+            try:
+                xml_bytes = http_get(xml_url)
+            except urllib.error.HTTPError as exc:
+                if exc.code == 404:
+                    skipped_404 += 1
+                    logger.warning("Skipping AD %s: XML returned HTTP 404 (%s)", doc_num, xml_url)
+                    continue
+                raise
             xml_path.write_bytes(xml_bytes)
             sleep_fn(random.uniform(*delay_range))
         else:
@@ -128,7 +161,7 @@ def sync_raw_corpus(
             "publication_date": doc["publication_date"],
             "title": doc["title"],
             "html_url": doc["html_url"],
-            "xml_url": doc["xml_url"],
+            "xml_url": xml_url,
             "query_term": doc.get("query_term", ""),
             "xml_relpath": f"xml/{doc_num}.xml",
             "sha256": hashlib.sha256(xml_bytes).hexdigest(),
@@ -138,8 +171,10 @@ def sync_raw_corpus(
     manifest = {
         "fetched_at": datetime.now(timezone.utc).isoformat(),
         "source": FR_API_BASE,
-        "terms": search_terms or DEFAULT_TERMS,
+        "terms": terms,
         "count": len(manifest_docs),
+        "skipped_no_xml": skipped_no_xml,
+        "skipped_404": skipped_404,
         "documents": sorted(manifest_docs, key=lambda d: (d["publication_date"], d["document_number"]), reverse=True),
     }
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")

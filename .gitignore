@@ -3,6 +3,6 @@ __pycache__/
 .pytest_cache/
 .worktrees/
 .superpowers/
-data/raw/
+data/raw/*
 !data/raw/.gitkeep
 !data/still_in_force.rl

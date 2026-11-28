@@ -33,7 +33,7 @@ class RelateClient:
 
     def _resolve_bin(self) -> str:
         if self.relate_bin == "relate" and shutil.which("relate") is None:
-            local_bin = Path("relate")
+            local_bin = Path.home() / ".local" / "bin" / "relate"
             if local_bin.exists():
                 return str(local_bin)
         return self.relate_bin
@@ -41,7 +41,7 @@ class RelateClient:
     def _encode_param(self, value: Any) -> str:
         if value is None:
             return "null"
-        if isinstance(value, (bool, int, float, str)):
+        if isinstance(value, (bool, int, float, str, list, dict)):
             return json.dumps(value)
         return str(value)
 

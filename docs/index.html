@@ -192,6 +192,12 @@
       if (!r.condition_field) {
         return { verdict: 'ACTIVE', reason: 'Direct part/AD applicability with no prerequisite fact missing.' };
       }
+      if (r.condition_field === 'serial_number') {
+        return {
+          verdict: 'INCOMPLETE',
+          reason: `Refused compliance judgment: AD ${r.ad_number || ''} requires engine/component serial_number (use CLI --serial-number to supply).`
+        };
+      }
       if (!condDate) {
         const detail = r.ship_date_start || r.ship_date_end
           ? `window ${r.ship_date_start || ''}..${r.ship_date_end || ''}`
@@ -217,6 +223,12 @@
     }
 
     function evaluateGraphSeed(model, part, condDate, asOf) {
+      model = (model || '').trim();
+      part = (part || '').trim();
+      if (!model && !part) {
+        return { verdict: 'UNKNOWN', findings: [{ ad: null, reason: 'Provide an Engine Model or Part Number to evaluate.' }] };
+      }
+
       const { supBy, supOf } = buildSupersessionMaps();
       const adIndex = {};
       const inCorpusModels = new Set();
@@ -264,7 +276,7 @@
           reason = chosen.reason;
           if (verdict === 'INCOMPLETE') hasIncomplete = true;
           else if (verdict === 'ACTIVE') hasActive = true;
-        } else if (ad.missing_field_hint && !condDate) {
+        } else if (ad.missing_field_hint === 'serial_number' || (ad.missing_field_hint && !condDate)) {
           verdict = 'INCOMPLETE';
           hasIncomplete = true;
           reason = `AD ${ad.number} applicability depends on ${ad.missing_field_hint}; supply date/serial to complete assessment.`;
@@ -298,7 +310,7 @@
 
       if (document.getElementById('useLive').checked) {
         try {
-          const cypher = "MATCH (ad:AD) WHERE ad.effective <= date($asOf) AND NOT EXISTS { (n:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad) WHERE n.effective <= date($asOf) } RETURN count(ad) AS active_count";
+          const cypher = "MATCH (ad:AD) WHERE ad.effective <= date($asOf) AND coalesce(ad.in_corpus, true) = true AND NOT EXISTS { (n:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad) WHERE n.effective <= date($asOf) } RETURN count(ad) AS active_count";
           const r = await fetch('http://127.0.0.1:7474/db/still_in_force/query/v2', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ statement: cypher, parameters: { asOf } })

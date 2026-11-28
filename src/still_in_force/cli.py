@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from dataclasses import asdict
 from pathlib import Path
 from typing import Callable, Sequence
@@ -106,6 +107,7 @@ def _handle_trace(args: argparse.Namespace, client: RelateClient) -> int:
     print(f"  Models          : {tr['models']}")
     print(f"  Service Bull.   : {tr['service_bulletins']}")
     print(f"  Parts           : {tr['parts']}")
+    print(f"  AMOC Offices    : {tr.get('amoc_offices', [])}")
     print(f"  Source          : {tr['source_url']}")
     print(f"Disclaimer: {SAFETY_DISCLAIMER}")
     return 0
@@ -116,7 +118,8 @@ def _handle_compare(args: argparse.Namespace, client: RelateClient) -> int:
     questions = json.loads(args.questions.read_text(encoding="utf-8"))
     question = next((item for item in questions if item["id"] == args.question_id), None)
     if not question:
-        print(f"Unknown question id: {args.question_id}")
+        print(f"Unknown question id: {args.question_id}", file=sys.stderr)
+        print(f"Disclaimer: {SAFETY_DISCLAIMER}", file=sys.stderr)
         return 1
 
     rag = answer_with_rag_baseline(question["prompt"], BM25Retriever(args.corpus))
@@ -146,7 +149,7 @@ def _handle_info(args: argparse.Namespace, client: RelateClient) -> int:
     rows = client.execute(_INFO_QUERY)[0]["rows"]
     counts = rows[0] if rows else {"ads": 0, "supersedes": 0, "models": 0, "parts": 0}
     size_bytes = args.db.stat().st_size if args.db.exists() else 0
-    print(json.dumps({"db": str(args.db), "size_bytes": size_bytes, **counts}, indent=2))
+    print(json.dumps({"db": str(args.db), "size_bytes": size_bytes, **counts, "disclaimer": SAFETY_DISCLAIMER}, indent=2))
     return 0
 
 

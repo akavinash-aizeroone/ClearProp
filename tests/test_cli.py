@@ -44,6 +44,7 @@ def test_cli_check_and_trace_text_output_and_missing_ad(tmp_path: Path, capsys):
     assert rc_trace == 0
     trace_txt = capsys.readouterr().out
     assert "AD 2026-22-13" in trace_txt
+    assert "AMOC Offices" in trace_txt
     assert SAFETY_DISCLAIMER in trace_txt
 
     rc_missing = main(["trace", "--db", str(db), "--ad", "9999-99-99"])
@@ -103,6 +104,9 @@ def test_cli_compare_and_unknown_question(tmp_path: Path, capsys):
         "--question-id", "NOPE",
     ])
     assert rc_bad == 1
+    bad_captured = capsys.readouterr()
+    assert "Unknown question id: NOPE" in (bad_captured.err + bad_captured.out)
+    assert SAFETY_DISCLAIMER in (bad_captured.err + bad_captured.out)
 
 
 def test_cli_info_handles_zero_supersessions_and_empty_store(tmp_path: Path, capsys):
@@ -115,6 +119,7 @@ def test_cli_info_handles_zero_supersessions_and_empty_store(tmp_path: Path, cap
     assert empty_info["supersedes"] == 0
     assert empty_info["models"] == 0
     assert empty_info["parts"] == 0
+    assert empty_info["disclaimer"] == SAFETY_DISCLAIMER
 
     single_db = tmp_path / "single.rl"
     build_store_from_records(

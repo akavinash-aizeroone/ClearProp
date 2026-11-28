@@ -3,6 +3,29 @@ from still_in_force.models import Verdict
 from still_in_force.relate_client import RelateClient, cypher_str
 
 
+def test_encode_param_and_resolve_bin_uses_home_dir(monkeypatch, tmp_path: Path):
+    client = RelateClient(":memory:")
+    assert client._encode_param(None) == "null"
+    assert client._encode_param(True) == "true"
+    assert client._encode_param(42) == "42"
+    assert client._encode_param("2026-11-28") == '"2026-11-28"'
+    assert client._encode_param(["a", "b"]) == '["a", "b"]'
+    assert client._encode_param({"k": 1}) == '{"k": 1}'
+
+    fake_bin = tmp_path / ".local" / "bin" / "relate"
+    fake_bin.parent.mkdir(parents=True)
+    fake_bin.write_text("#!/bin/sh\n", encoding="utf-8")
+    monkeypatch.setattr("still_in_force.relate_client.shutil.which", lambda _: None)
+    monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path))
+    assert client._resolve_bin() == str(fake_bin)
+
+
+def test_gitignore_allows_raw_gitkeep():
+    gitignore = (Path(__file__).resolve().parents[1] / ".gitignore").read_text(encoding="utf-8")
+    assert "data/raw/*" in gitignore
+    assert "!data/raw/.gitkeep" in gitignore
+
+
 def test_cypher_str_escapes_quotes_and_backslashes():
     assert cypher_str("Lycoming O-360's \\ pin") == "'Lycoming O-360\\'s \\\\ pin'"
 

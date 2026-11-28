@@ -51,6 +51,7 @@ def test_docs_index_html_editorial_constraints_and_verdict_aggregation():
     # Verdict aggregation preserves hasActive / hasIncomplete matching engine.py
     assert "hasActive" in html
     assert "hasIncomplete" in html
+    assert "coalesce(ad.in_corpus, true) = true" in html
 
     scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, re.S)
     assert len(scripts) >= 1
@@ -96,9 +97,20 @@ def test_docs_index_html_editorial_constraints_and_verdict_aggregation():
                 "comparator": None,
                 "ship_date_start": "2009-01-01",
                 "ship_date_end": "2023-12-31",
-            }
+            },
+            {
+                "ad_number": "2026-04-11",
+                "sb_id": "SB-640B",
+                "pn": "LW-SERIAL",
+                "condition_field": "serial_number",
+                "cutoff_date": None,
+                "comparator": None,
+                "ship_date_start": None,
+                "ship_date_end": None,
+            },
         ],
     }
+    sample_seed["ads"][1]["parts"].append("LW-SERIAL")
 
     driver = f"""
 const vm = require('vm');
@@ -115,15 +127,19 @@ const out = vm.runInContext(`
   SEED = {json.dumps(sample_seed)};
   const rActive = evaluateGraphSeed('', 'LW-13923', '2018-06-01', '2026-11-28');
   const rIncomplete = evaluateGraphSeed('', 'LW-13923', '', '2026-11-28');
+  const rSerialWithDate = evaluateGraphSeed('', 'LW-SERIAL', '2020-01-01', '2026-11-28');
   const rExempt = evaluateGraphSeed('', 'LW-13923', '2005-01-01', '2026-11-28');
   const rUnknown = evaluateGraphSeed('Pratt & Whitney PT6A-114A', '', '', '2026-11-28');
   const rUnknownPart = evaluateGraphSeed('', 'NONEXISTENT-99999', '', '2026-11-28');
+  const rEmpty = evaluateGraphSeed('', '', '', '2026-11-28');
   JSON.stringify({{
     active: [rActive.verdict, rActive.findings.map(f => f.ad && f.ad.number)],
     incomplete: rIncomplete.verdict,
+    serialWithDate: rSerialWithDate.verdict,
     exempt: rExempt.verdict,
     unknown: rUnknown.verdict,
     unknownPart: rUnknownPart.verdict,
+    empty: [rEmpty.verdict, rEmpty.findings[0].reason],
   }});
 `, sandbox);
 console.log(out);
@@ -133,6 +149,8 @@ console.log(out);
     out = json.loads(res.stdout)
     assert out["active"] == ["ACTIVE", ["2026-04-11"]]
     assert out["incomplete"] == "INCOMPLETE"
+    assert out["serialWithDate"] == "INCOMPLETE"
     assert out["exempt"] == "EXEMPT"
     assert out["unknown"] == "UNKNOWN"
     assert out["unknownPart"] == "UNKNOWN"
+    assert out["empty"] == ["UNKNOWN", "Provide an Engine Model or Part Number to evaluate."]
