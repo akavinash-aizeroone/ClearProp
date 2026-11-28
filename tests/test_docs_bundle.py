@@ -52,6 +52,7 @@ def test_docs_index_html_editorial_constraints_and_verdict_aggregation():
     assert "hasActive" in html
     assert "hasIncomplete" in html
     assert "coalesce(ad.in_corpus, true) = true" in html
+    assert "$model" in html and "$part" in html and "ad.number AS ad_number" in html
 
     scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, re.S)
     assert len(scripts) >= 1

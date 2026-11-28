@@ -245,3 +245,52 @@ def test_legacy_stub_pre_effective_and_lt_comparator(tmp_path: Path):
 
     on_cutoff = check_compliance(client, ad_number="2024-10-02", part="LW-11111", installed_at="2021-01-07", as_of="2026-11-28")
     assert on_cutoff.overall_verdict == Verdict.EXEMPT
+
+
+def test_check_compliance_normalizes_lowercase_part_half_bounded_shipped_at_and_invalid_dates(tmp_path: Path):
+    import pytest
+
+    ad_half = ADRecord(
+        "2025-09-01",
+        "2025-9",
+        "2025-09-15",
+        "2025-09-01",
+        "Half-Bounded Ship Rule",
+        "Applies to P/N LW-55555 shipped on or after 2020-01-01",
+        "Body",
+        "https://fr.example/2025-09-01",
+        "Lycoming",
+        ["Lycoming O-360"],
+        service_bulletins=[
+            ServiceBulletinRef("Lycoming SB 900", "Lycoming", "900", "", "Inspect", "Inspect", "Once", "Per SB 900", "https://fr.example/2025-09-01")
+        ],
+        part_conditions=[
+            PartCondition(
+                "LW-55555",
+                "Connecting Rod",
+                "Lycoming SB 900",
+                "affected_part",
+                "shipped_at",
+                ship_date_start="2020-01-01",
+                ship_date_end=None,
+                source_url="https://fr.example/2025-09-01",
+            )
+        ],
+    )
+    db = tmp_path / "half.rl"
+    build_store_from_records([ad_half], db)
+    client = RelateClient(db)
+
+    # Lowercase + whitespace part normalization
+    lower_active = check_compliance(client, part="  lw-55555 ", shipped_at="2021-05-01", as_of="2026-11-28")
+    assert lower_active.overall_verdict == Verdict.ACTIVE
+
+    # Before half-bounded start -> EXEMPT
+    lower_exempt = check_compliance(client, part="lw-55555", shipped_at="2019-12-31", as_of="2026-11-28")
+    assert lower_exempt.overall_verdict == Verdict.EXEMPT
+
+    # Invalid ISO date raises contextual ValueError
+    with pytest.raises(ValueError, match="as_of"):
+        check_compliance(client, part="LW-55555", shipped_at="2021-05-01", as_of="2026-99-99")
+    with pytest.raises(ValueError, match="shipped_at"):
+        check_compliance(client, part="LW-55555", shipped_at="not-a-date", as_of="2026-11-28")

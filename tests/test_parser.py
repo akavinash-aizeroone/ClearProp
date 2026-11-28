@@ -119,7 +119,7 @@ def test_parse_amends_rescinds_and_continental_models():
     assert ("AMENDS", "2023-08-02") in rels
     assert ("RESCINDS", "2021-04-09") in rels
     assert all(r.source_url == meta["html_url"] and r.evidence_clause for r in rec.supersession_refs)
-    assert any(sb.sb_id == "Continental SB SB23-01" for sb in rec.service_bulletins)
+    assert any(sb.sb_id == "Continental SB 23-01" for sb in rec.service_bulletins)
 
 
 def test_parse_manifest_corpus_deduplicates_and_stratifies_sample(tmp_path: Path):
@@ -265,3 +265,120 @@ def test_installed_prior_to_without_negation_stays_lt_and_table_ship_date_is_aut
     assert by_pn["LW-99001"].condition_field == "installed_at"
     assert by_pn["LW-99001"].cutoff_date == "2018-03-10"
     assert by_pn["LW-99001"].comparator == "<"
+
+
+def test_is_piston_engine_ad_filters_airframe_turbine_and_keeps_piston():
+    from still_in_force.ingest.parser import is_piston_engine_ad
+
+    assert not is_piston_engine_ad(
+        "Airworthiness Directives; The Boeing Company Model 737-600 Series Airplanes",
+        "Applies to Boeing 737 airplanes operated within the Continental United States.",
+        "Continental Airlines comments noted.",
+    )
+    assert not is_piston_engine_ad(
+        "Airworthiness Directives; Airbus Helicopters",
+        "Applies to Model AS350B helicopters.",
+        "except helicopters equipped with a Lycoming engine.",
+    )
+    assert not is_piston_engine_ad(
+        "Airworthiness Directives; Honeywell International Inc. ALF502R and LF507 Series Turbofan Engines",
+        "Applies to ALF502R turbofan engines (formerly Textron Lycoming).",
+        "Applies to Honeywell LTS101 and LTP101 turboshaft engines.",
+    )
+    assert not is_piston_engine_ad(
+        "Airworthiness Directives; Bell Helicopter Textron Model OH-13H",
+        "Applies to Continental Copters, Inc. helicopters.",
+        "Rotor blade inspection.",
+    )
+    assert is_piston_engine_ad(
+        "Airworthiness Directives; Continental Aerospace Technologies GmbH Reciprocating Engines",
+        "Applies to TAE 125 reciprocating engines.",
+        "(d) Subject Joint Aircraft System Component (JASC) Code 7200, Engine (Turbine/Turboprop).",
+    )
+    assert is_piston_engine_ad(
+        "Airworthiness Directives; Superior Air Parts, Inc. Cylinder Assemblies",
+        "Applies to SAP cylinders installed in Teledyne Continental Motors 520 and Lycoming O-360 reciprocating engines.",
+        "Remove affected cylinders.",
+    )
+
+
+def test_dual_manufacturer_ad_attributes_models_accurately():
+    xml = """<RULE><PREAMB>
+      <DEPDOC>[Amendment 39-22132; AD 2022-16-03]</DEPDOC>
+      <SUBJECT>Airworthiness Directives; Continental Aerospace Technologies, Inc., Lycoming Engines, and Textron Lycoming Reciprocating Engines</SUBJECT>
+      <EFFDATE><P>DATES: This AD is effective August 15, 2022.</P></EFFDATE>
+      <SUM><P>Applies to Continental IO-550, O-470, TSIO-520, and Lycoming O-360 and IO-540 series reciprocating engines.</P></SUM>
+    </PREAMB><SUPLINF><REGTEXT>
+      <P>(c) Applicability: (1) Continental Aerospace Technologies, Inc. IO-550-N, O-470-R, TSIO-520-BE installed on C-172 and C-182 airplanes. (2) Lycoming Engines O-360-A1A and IO-540-K1A5.</P>
+    </REGTEXT></SUPLINF></RULE>"""
+    rec = parse_ad_xml(
+        xml,
+        {"document_number": "2022-16371", "publication_date": "2022-07-29", "html_url": "https://fr.example/2022-16371", "query_term": "Lycoming"},
+    )
+    assert rec is not None
+    assert "Continental IO-550" in rec.models
+    assert "Continental O-470" in rec.models
+    assert "Continental TSIO-520" in rec.models
+    assert "Lycoming O-360" in rec.models
+    assert "Lycoming IO-540" in rec.models
+    assert "Lycoming IO-550" not in rec.models
+    assert "Lycoming O-470" not in rec.models
+    assert "Continental O-360" not in rec.models
+    assert "Continental C-172" not in rec.models
+    assert "Continental C-182" not in rec.models
+
+
+def test_effective_date_ignores_prior_fr_citation_and_handles_missing_effdate():
+    xml = """<RULE><PREAMB>
+      <DEPDOC>[Amendment 39-18019; AD 2014-23-03]</DEPDOC>
+      <SUBJECT>Airworthiness Directives; Piper Aircraft, Inc.</SUBJECT>
+    </PREAMB><SUPLINF><REGTEXT>
+      <P>The FAA amends § 39.13 by removing Airworthiness Directive (AD) 76-06-09, Amendment 39-3325 (43 FR 50417, October 30, 1978), and adding the following new AD: 2014-23-03 Piper Aircraft, Inc.: (a) Effective Date This AD is effective December 18, 2014. (c) Applies to airplanes equipped with Lycoming TIGO-541 reciprocating engines.</P>
+    </REGTEXT></SUPLINF></RULE>"""
+    rec = parse_ad_xml(
+        xml,
+        {"document_number": "2014-26706", "publication_date": "2014-11-13", "html_url": "https://fr.example/2014-26706", "query_term": "Lycoming"},
+    )
+    assert rec is not None
+    assert rec.effective_date == "2014-12-18"
+
+    xml_bad_num_date = """<RULE><PREAMB>
+      <DEPDOC>[AD 2025-11-01]</DEPDOC>
+      <SUBJECT>Airworthiness Directives; Lycoming Engines</SUBJECT>
+      <EFFDATE><P>Effective 99/99/2025.</P></EFFDATE>
+      <SUM><P>Applies to Lycoming O-360 reciprocating engines.</P></SUM>
+    </PREAMB><SUPLINF><REGTEXT><P>Inspect.</P></REGTEXT></SUPLINF></RULE>"""
+    rec2 = parse_ad_xml(
+        xml_bad_num_date,
+        {"document_number": "2025-11001", "publication_date": "2025-05-10", "html_url": "https://fr.example/bad", "query_term": "Lycoming"},
+    )
+    assert rec2 is not None
+    assert rec2.effective_date == "2025-05-10"
+
+
+def test_revises_and_space_separated_r1_create_supersedes_and_clean_sb_and_cutoff():
+    assert normalize_ad_number("AD 2007-04-19 R1") == "2007-04-19R1"
+    assert normalize_ad_number("INVALID") == "INVALID"
+
+    xml = """<RULE><PREAMB>
+      <DEPDOC>[Amendment 39-15005; AD 2007-04-19 R1]</DEPDOC>
+      <SUBJECT>Airworthiness Directives; Superior Air Parts, Inc. Cylinder Assemblies</SUBJECT>
+      <EFFDATE><P>DATES: Effective May 7, 2007.</P></EFFDATE>
+      <SUM><P>The FAA is revising an existing AD for SAP cylinder assemblies in Continental 520 and Lycoming 360 reciprocating engines.</P></SUM>
+    </PREAMB><SUPLINF><REGTEXT>
+      <P>(b) Affected ADs: This AD revises AD 2007-04-19. Removing Amendment 39-14951.</P>
+      <P>(c) Applies to Teledyne Continental Motors IO-520 and Lycoming O-360 engines with P/N 537721 installed before overhaul.</P>
+      <P>Follow Lycoming Mandatory Service Bulletin MSB645 and Continental Service Bulletin SB23-01.</P>
+    </REGTEXT></SUPLINF></RULE>"""
+    rec = parse_ad_xml(
+        xml,
+        {"document_number": "E7-5915", "publication_date": "2007-04-02", "html_url": "https://fr.example/E7-5915", "query_term": "Lycoming"},
+    )
+    assert rec is not None
+    assert rec.number == "2007-04-19R1"
+    assert ("SUPERSEDES", "2007-04-19") in {(r.relation_type, r.target_ad) for r in rec.supersession_refs}
+    sbs = {sb.sb_id for sb in rec.service_bulletins}
+    assert "Lycoming MSB 645" in sbs
+    assert "Continental SB 23-01" in sbs
+    p537 = [p for p in rec.part_conditions if p.pn == "537721"]
+    assert p537 and p537[0].condition_field is None

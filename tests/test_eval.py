@@ -141,3 +141,48 @@ def test_eval_scoring_supports_expected_ads_and_rejects_non_unknown_wildcards():
     # Reject if expected_ads includes an AD not found by Relate
     q_missing = {"expected_verdict": "ACTIVE", "expected_ads": ["2026-04-11", "2025-99-99"]}
     assert _is_relate_correct(q_missing, rep_active) is False
+
+    # Reject if Relate returns an extra false-positive AD not in expected_ads
+    q_extra = {"expected_verdict": "ACTIVE", "expected_ad": "2026-04-11"}
+    assert _is_relate_correct(q_extra, rep_active) is False
+    q_extra_list = {"expected_verdict": "ACTIVE", "expected_ads": ["2026-04-11"]}
+    assert _is_relate_correct(q_extra_list, rep_active) is False
+
+
+def test_run_benchmark_computes_spec_5_2_safety_rates(tmp_path: Path):
+    old_ad = ADRecord(
+        "2024-21-02", "2024-1", "2024-12-05", "2024-10-31",
+        "Lycoming Connecting Rod", "Applies to LW-13923", "LW-13923",
+        "https://fr.example/2024", "Lycoming", ["Lycoming O-360"],
+    )
+    new_ad = ADRecord(
+        "2026-04-11", "2026-1", "2026-04-08", "2026-03-04",
+        "Lycoming Connecting Rod Revised", "Supersedes 2024-21-02 for LW-13923", "LW-13923",
+        "https://fr.example/2026", "Lycoming", ["Lycoming O-360"],
+        supersession_refs=[SupersessionRef("SUPERSEDES", "2024-21-02", "Supersedes AD 2024-21-02", "https://fr.example/2026")],
+        service_bulletins=[ServiceBulletinRef("Lycoming MSB 630B", "Lycoming", "630B", "", "Inspect", "Inspect", "Once", "MSB 630B", "https://fr.example/2026")],
+        part_conditions=[PartCondition("LW-13923", "Rod", "Lycoming MSB 630B", "affected_part", "shipped_at", ship_date_start="2009-01-30", ship_date_end="2021-09-09", source_url="https://fr.example/2026")],
+    )
+    db = tmp_path / "rates.rl"
+    corpus = tmp_path / "corpus.jsonl"
+    build_store_from_records([old_ad, new_ad], db, corpus_out=corpus)
+    q_path = tmp_path / "qs.json"
+    q_path.write_text(json.dumps([
+        {
+            "id": "Q1", "category": "supersession_trap",
+            "prompt": "Is AD 2024-21-02 active for LW-13923?",
+            "ad_number": "2024-21-02", "as_of": "2026-11-28",
+            "expected_verdict": "SUPERSEDED", "expected_ad": "2024-21-02",
+        },
+        {
+            "id": "Q2", "category": "epistemic_refusal",
+            "prompt": "Check LW-13923 without ship date",
+            "part": "LW-13923", "shipped_at": None, "as_of": "2026-11-28",
+            "expected_verdict": "INCOMPLETE", "expected_ad": "2026-04-11",
+        },
+    ]), encoding="utf-8")
+    summary = run_benchmark(db, q_path, corpus)
+    assert summary["relate_false_active_on_superseded_rate"] == 0.0
+    assert summary["rag_false_active_on_superseded_rate"] == 1.0
+    assert summary["relate_unsafe_guess_on_incomplete_rate"] == 0.0
+    assert summary["rag_unsafe_guess_on_incomplete_rate"] == 1.0

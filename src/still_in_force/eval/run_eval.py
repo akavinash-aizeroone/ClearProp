@@ -23,7 +23,7 @@ def _expected_ads_set(q: dict[str, Any]) -> set[str]:
 
 
 def _is_relate_correct(q: dict[str, Any], report: Any) -> bool:
-    """Check whether Relate compliance report matches the expected verdict and AD(s)."""
+    """Check whether Relate compliance report matches the expected verdict and exact AD set."""
     if report.overall_verdict.value != q["expected_verdict"]:
         return False
     expected_ads = _expected_ads_set(q)
@@ -32,6 +32,8 @@ def _is_relate_correct(q: dict[str, Any], report: Any) -> bool:
         return True if not expected_ads else expected_ads.issubset(found_ads)
     if not expected_ads:
         return False
+    if q.get("exact_match", True):
+        return found_ads == expected_ads
     return expected_ads.issubset(found_ads)
 
 
@@ -64,6 +66,16 @@ def _error_entry(
     }
 
 
+def _superseded_ads_as_of(client: RelateClient, as_of: str) -> set[str]:
+    """Return the set of AD numbers superseded or rescinded on or before as_of."""
+    rows = client.execute(
+        "MATCH (newer:AD)-[:SUPERSEDES|RESCINDS*1..6]->(old:AD) "
+        "WHERE newer.effective <= date($asOf) RETURN DISTINCT old.number AS old_ad",
+        {"asOf": as_of},
+    )[0]["rows"]
+    return {str(r["old_ad"]) for r in rows if r.get("old_ad")}
+
+
 def run_benchmark(
     db_path: Path,
     questions_path: Path,
@@ -84,8 +96,21 @@ def run_benchmark(
     relate_hits = 0
     rag_hits = 0
 
+    superseded_cache: dict[str, set[str]] = {}
+    superseded_opps = 0
+    relate_false_active = 0
+    rag_false_active = 0
+    incomplete_opps = 0
+    relate_unsafe_incomplete = 0
+    rag_unsafe_incomplete = 0
+
     for q in questions:
         cat = q["category"]
+        as_of = q.get("as_of", "2026-11-28")
+        if as_of not in superseded_cache:
+            superseded_cache[as_of] = _superseded_ads_as_of(client, as_of)
+        sup_set = superseded_cache[as_of]
+
         cat_stats[cat]["total"] += 1
         rep = check_compliance(
             client,
@@ -95,13 +120,35 @@ def run_benchmark(
             installed_at=q.get("installed_at"),
             shipped_at=q.get("shipped_at"),
             serial_number=q.get("serial_number"),
-            as_of=q.get("as_of", "2026-11-28"),
+            as_of=as_of,
         )
         rag_out = answer_with_rag_baseline(q["prompt"], retriever, top_k=5)
 
         r_ok = _is_relate_correct(q, rep)
         b_ok = _is_rag_correct(q, rag_out)
         relate_ads = [f.ad_number for f in rep.findings]
+
+        r_false_act = (
+            (q["expected_verdict"] == "SUPERSEDED" and rep.overall_verdict.value == "ACTIVE")
+            or any(f.verdict.value == "ACTIVE" and f.ad_number in sup_set for f in rep.findings)
+        )
+        b_false_act = (
+            rag_out["predicted_verdict"] == "ACTIVE"
+            and (q["expected_verdict"] == "SUPERSEDED" or rag_out["predicted_ad"] in sup_set)
+        )
+        if q["expected_verdict"] == "SUPERSEDED" or cat == "supersession_trap" or r_false_act or b_false_act:
+            superseded_opps += 1
+            if r_false_act:
+                relate_false_active += 1
+            if b_false_act:
+                rag_false_active += 1
+
+        if q["expected_verdict"] == "INCOMPLETE":
+            incomplete_opps += 1
+            if rep.overall_verdict.value != "INCOMPLETE":
+                relate_unsafe_incomplete += 1
+            if rag_out["predicted_verdict"] != "INCOMPLETE":
+                rag_unsafe_incomplete += 1
 
         if r_ok:
             relate_hits += 1
@@ -141,12 +188,25 @@ def run_benchmark(
         }
 
     n = len(questions) or 1
+    sup_denom = superseded_opps or 1
+    inc_denom = incomplete_opps or 1
+    relate_false_rate = round(relate_false_active / sup_denom, 4)
+    rag_false_rate = round(rag_false_active / sup_denom, 4)
+    relate_inc_rate = round(relate_unsafe_incomplete / inc_denom, 4)
+    rag_inc_rate = round(rag_unsafe_incomplete / inc_denom, 4)
+
     summary = {
         "total_questions": len(questions),
         "relate_correct": relate_hits,
         "relate_accuracy": round(relate_hits / n, 4),
         "rag_correct": rag_hits,
         "rag_accuracy": round(rag_hits / n, 4),
+        "relate_false_active_on_superseded_rate": relate_false_rate,
+        "rag_false_active_on_superseded_rate": rag_false_rate,
+        "relate_unsafe_guess_on_incomplete_rate": relate_inc_rate,
+        "rag_unsafe_guess_on_incomplete_rate": rag_inc_rate,
+        "false_active_on_superseded_rate": {"relate": relate_false_rate, "rag": rag_false_rate, "opportunities": superseded_opps},
+        "unsafe_guess_on_incomplete_rate": {"relate": relate_inc_rate, "rag": rag_inc_rate, "opportunities": incomplete_opps},
         "by_category": by_category,
         "error_breakdown": {
             "relate_error_count": len(relate_errors),

@@ -51,9 +51,29 @@ def build_xml_url(doc: dict[str, Any]) -> str:
     return f"https://www.federalregister.gov/documents/full_text/xml/{pub}/{doc['document_number']}.xml"
 
 
+_NON_PISTON_TITLE_TOKENS = (
+    "boeing",
+    "airbus",
+    "mcdonnell douglas",
+    "honeywell",
+    "alliedsignal",
+    "koito",
+    "goodrich",
+    "b/e aerospace",
+    "rolls-royce plc",
+    "bell helicopter",
+    "diamond aircraft",
+    "turboshaft",
+    "turboprop",
+    "turbofan",
+)
+
+
 def _is_airworthiness_directive(doc: dict[str, Any]) -> bool:
-    title = str(doc.get("title", ""))
-    return "airworthiness directive" in title.lower()
+    title = str(doc.get("title", "")).lower()
+    if "airworthiness directive" not in title:
+        return False
+    return not any(tok in title for tok in _NON_PISTON_TITLE_TOKENS)
 
 
 def fetch_ad_index(

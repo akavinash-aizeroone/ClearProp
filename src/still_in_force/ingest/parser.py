@@ -15,7 +15,7 @@ from still_in_force.models import (
     SupersessionRef,
 )
 
-AD_NUM_RE = re.compile(r"\b(?:AD\s*)?((?:19\d{2}|20\d{2}|\d{2})-\d{2}-\d{2}(?:R\d+)?)\b", re.IGNORECASE)
+AD_NUM_RE = re.compile(r"\b(?:AD\s*)?((?:19\d{2}|20\d{2}|\d{2})-\d{2}-\d{2}(?:\s*R\d+)?)\b", re.IGNORECASE)
 MONTH_DATE_RE = re.compile(
     r"\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})\b"
 )
@@ -25,10 +25,54 @@ NUMERIC_DATE_RE = re.compile(r"\b(\d{2})/(\d{2})/(\d{4})\b")
 LYC_MODEL_RE = re.compile(
     r"\b((?:AEIO|AIO|GO|GSO|HIO|HO|IGSO|IGO|IO|IVO|LHIO|LIO|LO|LTIO|LTO|O|SO|TEO|TIGO|TIO|TIVO|TO|TVO|VO|VSO)-\d{3,4}(?:-[A-Z0-9]+)?)\b"
 )
-CONT_MODEL_RE = re.compile(r"\b((?:C|E|GO|GTSIO|IO|IOF|LTSIO|O|TSIO|TSIOF)-\d{3,4}(?:-[A-Z0-9]+)?)\b")
+CONT_MODEL_RE = re.compile(
+    r"\b((?:C-(?:75|85|90|115|125|140|145)|E-(?:165|185|225))(?:-[A-Z0-9]+)?|"
+    r"(?:GO|GTSIO|IO|IOF|LTSIO|O|TSIO|TSIOF)-\d{3,4}(?:-[A-Z0-9]+)?)\b"
+)
+
+_LYC_ONLY_PREFIXES = ("AEIO", "AIO", "GSO", "HIO", "HO", "IGSO", "IGO", "IVO", "LHIO", "LIO", "LO", "LTIO", "LTO", "SO", "TEO", "TIGO", "TIO", "TIVO", "TO", "TVO", "VO", "VSO")
+_LYC_ONLY_DISPS = {"235", "290", "320", "340", "390", "435", "480", "540", "541", "580", "720"}
+_CONT_ONLY_PREFIXES = ("C", "E", "GTSIO", "IOF", "LTSIO", "TSIO", "TSIOF")
+_CONT_ONLY_DISPS = {"200", "240", "300", "346", "470", "520", "550"}
+
+_NON_PISTON_SUBJ_RE = re.compile(
+    r"\b(?:boeing|airbus|mcdonnell\s+douglas|honeywell|alliedsignal|koito|goodrich|b/e\s+aerospace|"
+    r"rolls-royce\s+plc|bell\s+helicopter|continental\s+copters|diamond\s+aircraft|turboshaft|turboprop|turbofan)\b",
+    re.IGNORECASE,
+)
+_TURBINE_MODEL_RE = re.compile(
+    r"\b(?:alf\s*502|lf\s*507|t53\w*|t55\w*|lts\s*101\w*|ltp\s*101\w*|rb\s*211\w*|leap-?1\w*|pt6\w*)\b",
+    re.IGNORECASE,
+)
+_NOISE_CONT_RE = re.compile(r"\bcontinental\s+(?:united\s+states|u\.?s\.?|airlines|copters)\b", re.IGNORECASE)
+_MFR_TARGET_RE = re.compile(
+    r"\b(?:lycoming|teledyne\s+continental|continental\s+(?:motors|aerospace|engines?|(?:gtsio|io|iof|ltsio|tsio|tsiof|o|go|c|e)-\d{2,4}))\b",
+    re.IGNORECASE,
+)
+_PISTON_CTX_RE = re.compile(
+    r"\b(?:reciprocating|piston|connecting\s+rod|crankshaft|cylinder|magneto|fuel\s+inject|fuel\s+servo|"
+    r"turbocharger|propeller|exhaust|v-band|muffler|intake\s+valve|induction)\b",
+    re.IGNORECASE,
+)
+_EFF_DATE_CLAUSE_RE = re.compile(
+    r"(?:\(a\)\s*Effective\s+Date|Effective\s+Date\s*\(a\)|"
+    r"(?:this\s+(?:airworthiness\s+directive\s*\(AD\)|AD)\s+)?(?:is|becomes)\s+effective(?:\s+on)?)"
+    r"\s*[:\s]*([^.;\n]{0,80})",
+    re.IGNORECASE,
+)
+_EFF_PAREN_DATE_RE = re.compile(
+    r"((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4})\s*"
+    r"\(the\s+effective\s+date\s+of\s+this\s+AD\)",
+    re.IGNORECASE,
+)
+_MFR_ANCHOR_RE = re.compile(
+    r"\b(Teledyne\s+Continental(?:\s+Motors)?|Continental\s+Aerospace\s+Technologies|Continental\s+Motors|Continental|"
+    r"Textron\s+Lycoming|Avco\s+Lycoming|Lycoming(?:\s+Engines)?)\b",
+    re.IGNORECASE,
+)
 
 SB_RE = re.compile(
-    r"(?:Lycoming(?:\s+Engines)?|Continental(?:\s+(?:Aerospace Technologies|Motors))?|Teledyne\s+Continental(?:\s+Motors)?)\s+"
+    r"(Lycoming(?:\s+Engines)?|Continental(?:\s+(?:Aerospace Technologies|Motors))?|Teledyne\s+Continental(?:\s+Motors)?)\s+"
     r"(Mandatory\s+Service\s+Bulletin|Service\s+Bulletin|MSB|SB|SIL|Service\s+Information\s+Letter)"
     r"(?:\s*(?:No\.?\s*)?(?:\((?:MSB|SB|SIL)\)\s*)?(?:No\.?\s*)?)([A-Z]{0,3}\d{1,4}(?:-\d{1,3})?[A-Z]?)",
     re.IGNORECASE,
@@ -44,7 +88,7 @@ PN_ROW_RE = re.compile(
 AMOC_OFFICE_RE = re.compile(r"The\s+Manager,\s+([^,.;\n]+(?:Branch|Office)[^,.;\n]*)", re.IGNORECASE)
 
 SUP_TRIGGER_RE = re.compile(
-    r"\b(supersedes|superseding|replaces|removing\s+airworthiness\s+directive|amends|amending|rescinds|rescinding|withdraws)\b",
+    r"\b(supersedes|superseding|replaces|revises|revising|removing\s+airworthiness\s+directive|removing\s+amendment|amends|amending|rescinds|rescinding|withdraws)\b",
     re.IGNORECASE,
 )
 SENTENCE_SPLIT_RE = re.compile(
@@ -54,9 +98,12 @@ SENTENCE_SPLIT_RE = re.compile(
 
 
 def normalize_ad_number(raw: str) -> str:
-    """Normalize an AD identifier such as 'AD 98-02-08' to '1998-02-08'."""
+    """Normalize an AD identifier such as 'AD 98-02-08' or '2007-04-19 R1' to '1998-02-08' / '2007-04-19R1'."""
     m = AD_NUM_RE.search(raw.strip())
     token = m.group(1).upper() if m else raw.strip().upper()
+    token = re.sub(r"\s+", "", token)
+    if "-" not in token:
+        return token
     head, rest = token.split("-", 1)
     if len(head) == 2:
         year_prefix = "19" if int(head) >= 30 else "20"
@@ -67,18 +114,84 @@ def normalize_ad_number(raw: str) -> str:
 def _parse_human_date(text: str) -> str | None:
     m = MONTH_DATE_RE.search(text)
     if m:
-        dt = datetime.strptime(f"{m.group(1)} {m.group(2)} {m.group(3)}", "%B %d %Y")
-        return dt.strftime("%Y-%m-%d")
+        try:
+            dt = datetime.strptime(f"{m.group(1)} {m.group(2)} {m.group(3)}", "%B %d %Y")
+            return dt.strftime("%Y-%m-%d")
+        except ValueError:
+            pass
     n = NUMERIC_DATE_RE.search(text)
     if n:
-        return f"{n.group(3)}-{n.group(1)}-{n.group(2)}"
+        try:
+            dt = datetime.strptime(f"{n.group(1)}/{n.group(2)}/{n.group(3)}", "%m/%d/%Y")
+            return dt.strftime("%Y-%m-%d")
+        except ValueError:
+            return None
     return None
+
+
+def _extract_effective_date(eff_block: str, full_reg: str, publication_date: str) -> str:
+    """Extract the AD effective date anchored on EFFDATE or explicit Effective Date clauses."""
+    if eff_block:
+        for sent in _split_sentences(eff_block):
+            if "effective" in sent.lower():
+                parsed = _parse_human_date(sent)
+                if parsed:
+                    return parsed
+        parsed = _parse_human_date(eff_block)
+        if parsed:
+            return parsed
+
+    for m in _EFF_DATE_CLAUSE_RE.finditer(full_reg):
+        parsed = _parse_human_date(m.group(1))
+        if parsed:
+            return parsed
+
+    paren = _EFF_PAREN_DATE_RE.search(full_reg)
+    if paren:
+        parsed = _parse_human_date(paren.group(1))
+        if parsed:
+            return parsed
+
+    return publication_date or "2026-01-01"
+
+
+def is_piston_engine_ad(subject: str, summary: str, full_reg: str) -> bool:
+    """Return True only if the AD targets Lycoming or Continental piston/reciprocating engine scope."""
+    if _NON_PISTON_SUBJ_RE.search(subject):
+        return False
+    combined = _NOISE_CONT_RE.sub(" ", f"{subject} {summary} {full_reg}")
+    if "except helicopters equipped with a lycoming" in combined.lower():
+        return False
+    if _TURBINE_MODEL_RE.search(f"{subject} {summary}"):
+        return False
+
+    subj_clean = _NOISE_CONT_RE.sub(" ", subject).lower()
+    if any(k in subj_clean for k in ("lycoming", "continental", "superior air parts", "engine components")):
+        return True
+
+    summ_low = summary.lower()
+    if "airspeed indicator" in summ_low or "passenger door" in summ_low:
+        return False
+    scope_text = _NOISE_CONT_RE.sub(" ", f"{summary} {full_reg}")
+    return bool(_MFR_TARGET_RE.search(scope_text) and _PISTON_CTX_RE.search(scope_text))
 
 
 def _norm_family(manufacturer: str, code: str) -> str:
     parts = code.upper().split("-")
     base = f"{parts[0]}-{parts[1]}" if len(parts) >= 2 else code.upper()
     return f"{manufacturer} {base}"
+
+
+def _is_compatible_model(manufacturer: str, code: str) -> bool:
+    parts = code.upper().split("-")
+    if len(parts) < 2:
+        return False
+    prefix, disp = parts[0], parts[1][:3]
+    if manufacturer == "Lycoming":
+        return not (prefix in _CONT_ONLY_PREFIXES or disp in _CONT_ONLY_DISPS)
+    if prefix in _LYC_ONLY_PREFIXES or disp in _LYC_ONLY_DISPS:
+        return False
+    return not (prefix == "O" and disp == "360")
 
 
 def _clean_text(elem: ET.Element | None) -> str:
@@ -93,7 +206,7 @@ def _split_sentences(text: str) -> list[str]:
 
 def _relation_for_keyword(keyword: str) -> str:
     low = keyword.lower()
-    if low.startswith(("supersed", "replac", "removing")):
+    if low.startswith(("supersed", "replac", "revis", "removing")):
         return "SUPERSEDES"
     if low.startswith("amend"):
         return "AMENDS"
@@ -101,12 +214,14 @@ def _relation_for_keyword(keyword: str) -> str:
 
 
 def _detect_manufacturer(full_text: str, meta: dict[str, Any]) -> str:
-    low = full_text.lower()
-    if "lycoming" in low and "continental" not in low:
+    cleaned = _NOISE_CONT_RE.sub(" ", full_text).lower()
+    has_lyc = "lycoming" in cleaned
+    has_cont = "continental" in cleaned
+    if has_lyc and not has_cont:
         return "Lycoming"
-    if "continental" in low and "lycoming" not in low:
+    if has_cont and not has_lyc:
         return "Continental"
-    return str(meta.get("query_term") or ("Lycoming" if "lycoming" in low else "Continental"))
+    return str(meta.get("query_term") or ("Lycoming" if has_lyc else "Continental"))
 
 
 def _extract_supersessions(text: str, ad_number: str, source_url: str) -> list[SupersessionRef]:
@@ -130,12 +245,33 @@ def _extract_supersessions(text: str, ad_number: str, source_url: str) -> list[S
 
 
 def _extract_models(full_text: str, manufacturer: str) -> list[str]:
-    model_re = LYC_MODEL_RE if manufacturer == "Lycoming" else CONT_MODEL_RE
+    """Extract normalized EngineModel names attributed per manufacturer context."""
+    cleaned = _NOISE_CONT_RE.sub(" ", full_text)
     models_seen: list[str] = []
-    for m in model_re.finditer(full_text):
-        fam = _norm_family(manufacturer, m.group(1))
-        if fam not in models_seen:
-            models_seen.append(fam)
+
+    for sent in _split_sentences(cleaned):
+        anchors = list(_MFR_ANCHOR_RE.finditer(sent))
+        if not anchors:
+            segments = [(manufacturer, sent)]
+        else:
+            segments = []
+            if anchors[0].start() > 0:
+                segments.append((manufacturer, sent[: anchors[0].start()]))
+            for idx, anc in enumerate(anchors):
+                end = anchors[idx + 1].start() if idx + 1 < len(anchors) else len(sent)
+                seg_mfr = "Continental" if "continental" in anc.group(1).lower() else "Lycoming"
+                segments.append((seg_mfr, sent[anc.start() : end]))
+
+        for seg_mfr, seg_text in segments:
+            model_re = LYC_MODEL_RE if seg_mfr == "Lycoming" else CONT_MODEL_RE
+            for m in model_re.finditer(seg_text):
+                code = m.group(1)
+                if not _is_compatible_model(seg_mfr, code):
+                    continue
+                fam = _norm_family(seg_mfr, code)
+                if fam not in models_seen:
+                    models_seen.append(fam)
+
     if not models_seen:
         models_seen.append(f"{manufacturer} General")
     return models_seen
@@ -146,16 +282,17 @@ def _extract_service_bulletins(full_text: str, manufacturer: str, source_url: st
     sb_seen: set[str] = set()
     for sent in _split_sentences(full_text):
         for m in SB_RE.finditer(sent):
-            kind_raw = m.group(1).upper()
+            issuer = "Continental" if "continental" in m.group(1).lower() else "Lycoming"
+            kind_raw = m.group(2).upper()
             kind = "MSB" if ("MANDATORY" in kind_raw or kind_raw == "MSB") else ("SIL" if "LETTER" in kind_raw or kind_raw == "SIL" else "SB")
-            num = m.group(2).upper()
-            sb_id = f"{manufacturer} {kind} {num}"
+            num = re.sub(r"^(?:MSB|SB|SIL)-?(?=\d)", "", m.group(3).upper())
+            sb_id = f"{issuer} {kind} {num}"
             if sb_id not in sb_seen:
                 sb_seen.add(sb_id)
                 sb_refs.append(
                     ServiceBulletinRef(
                         sb_id=sb_id,
-                        issuer=manufacturer,
+                        issuer=issuer,
                         number=num,
                         revision="",
                         title=sent[:180],
@@ -203,12 +340,13 @@ def _extract_part_conditions(
         comp = None
         if "installed" in s_low and any(k in s_low for k in ("before", "after", "prior to", "on or after")):
             cutoff = _parse_human_date(sent)
-            cond_field = "installed_at"
-            base_comp = ">=" if ("on or after" in s_low or "after" in s_low) else "<"
-            if any(neg in s_low for neg in ("not applicable", "does not apply", "exempt")):
-                comp = "<" if base_comp == ">=" else ">="
-            else:
-                comp = base_comp
+            if cutoff is not None:
+                cond_field = "installed_at"
+                base_comp = ">=" if ("on or after" in s_low or "after" in s_low) else "<"
+                if any(neg in s_low for neg in ("not applicable", "does not apply", "exempt")):
+                    comp = "<" if base_comp == ">=" else ">="
+                else:
+                    comp = base_comp
         elif "serial number" in s_low or "s/n" in s_low:
             cond_field = "serial_number"
             comp = "in_range"
@@ -263,9 +401,13 @@ def parse_ad_xml(xml_text: str, meta: dict[str, Any]) -> ADRecord | None:
     ad_match = AD_NUM_RE.search(depdoc) or AD_NUM_RE.search(full_reg) or AD_NUM_RE.search(subject)
     if not ad_match:
         return None
+    if not is_piston_engine_ad(subject, summary_text, full_reg):
+        return None
+
     ad_number = normalize_ad_number(ad_match.group(1))
     manufacturer = _detect_manufacturer(full_text, meta)
-    effective_date = _parse_human_date(eff_block) or _parse_human_date(full_reg[:500]) or str(meta.get("publication_date", "2026-01-01"))
+    publication_date = str(meta.get("publication_date", ""))
+    effective_date = _extract_effective_date(eff_block, full_reg, publication_date)
     source_url = str(meta.get("html_url", ""))
 
     sup_refs = _extract_supersessions(f"{summary_text} {full_reg}".strip(), ad_number, source_url)
@@ -280,7 +422,7 @@ def parse_ad_xml(xml_text: str, meta: dict[str, Any]) -> ADRecord | None:
         number=ad_number,
         fr_doc_num=str(meta.get("document_number", "")),
         effective_date=effective_date,
-        publication_date=str(meta.get("publication_date", "")),
+        publication_date=publication_date,
         title=subject[:220],
         summary=summary_text[:700],
         body_snippet=full_reg[:1500] if full_reg else summary_text[:1500],
@@ -295,6 +437,17 @@ def parse_ad_xml(xml_text: str, meta: dict[str, Any]) -> ADRecord | None:
     )
 
 
+def _is_correction_notice(rec: ADRecord) -> bool:
+    t_low = rec.title.lower()
+    s_low = rec.summary.lower()
+    return (
+        "; correction" in t_low
+        or "correcting an airworthiness directive" in s_low
+        or "makes a correction" in s_low
+        or "makes corrections" in s_low
+    )
+
+
 def parse_manifest_corpus(raw_dir: Path) -> list[ADRecord]:
     """Load manifest.json from raw_dir and parse every cached XML file deterministically."""
     manifest = json.loads((raw_dir / "manifest.json").read_text(encoding="utf-8"))
@@ -304,8 +457,13 @@ def parse_manifest_corpus(raw_dir: Path) -> list[ADRecord]:
         rec = parse_ad_xml(xml_path.read_text(encoding="utf-8"), meta)
         if rec is None:
             continue
-        # Keep latest publication if same AD number appeared in correction notice
         prev = by_number.get(rec.number)
-        if prev is None or rec.publication_date > prev.publication_date:
+        if prev is None:
+            by_number[rec.number] = rec
+            continue
+        # Prefer full AD over brief FR errata/correction notices; otherwise keep latest publication
+        rec_corr = _is_correction_notice(rec)
+        prev_corr = _is_correction_notice(prev)
+        if (not rec_corr and prev_corr) or (rec_corr == prev_corr and rec.publication_date > prev.publication_date):
             by_number[rec.number] = rec
     return sorted(by_number.values(), key=lambda r: (r.effective_date, r.number), reverse=True)

@@ -16,6 +16,14 @@ _AD_RULES_QUERY = (
 )
 
 
+def _parse_iso_date(raw: str, field_name: str) -> date:
+    """Parse an ISO YYYY-MM-DD date string or raise a contextual ValueError."""
+    try:
+        return date.fromisoformat(raw.strip())
+    except ValueError as exc:
+        raise ValueError(f"Invalid ISO date for {field_name}: {raw!r} (expected YYYY-MM-DD).") from exc
+
+
 def _make_report(
     model: str | None,
     part: str | None,
@@ -47,20 +55,24 @@ def _eval_part_condition(
     if cond_field == "installed_at":
         if not installed_at:
             return Verdict.INCOMPLETE, "installed_at", f"Requires P/N {rule.get('pn')} installation date vs cutoff {cutoff}."
-        if cutoff and comp == ">=" and date.fromisoformat(installed_at) < date.fromisoformat(cutoff):
-            return Verdict.EXEMPT, None, f"Installed {installed_at} before applicability cutoff {cutoff}."
-        if cutoff and comp == "<" and date.fromisoformat(installed_at) >= date.fromisoformat(cutoff):
-            return Verdict.EXEMPT, None, f"Installed {installed_at} on or after exemption cutoff {cutoff}."
+        inst_dt = _parse_iso_date(installed_at, "installed_at")
+        if cutoff:
+            cutoff_dt = _parse_iso_date(cutoff, "cutoff_date")
+            if comp == ">=" and inst_dt < cutoff_dt:
+                return Verdict.EXEMPT, None, f"Installed {installed_at} before applicability cutoff {cutoff}."
+            if comp == "<" and inst_dt >= cutoff_dt:
+                return Verdict.EXEMPT, None, f"Installed {installed_at} on or after exemption cutoff {cutoff}."
         return Verdict.ACTIVE, None, f"Installation date {installed_at} triggers AD applicability."
 
     if cond_field == "shipped_at":
         if not shipped_at:
-            return Verdict.INCOMPLETE, "shipped_at", f"Requires P/N {rule.get('pn')} ship date vs affected window {s_start}..{s_end}."
-        if s_start and s_end:
-            d = date.fromisoformat(shipped_at)
-            if d < date.fromisoformat(s_start) or d > date.fromisoformat(s_end):
-                return Verdict.EXEMPT, None, f"Ship date {shipped_at} outside affected window {s_start}..{s_end}."
-        return Verdict.ACTIVE, None, f"Ship date {shipped_at} falls inside affected range {s_start}..{s_end}."
+            return Verdict.INCOMPLETE, "shipped_at", f"Requires P/N {rule.get('pn')} ship date vs affected window {s_start or '..'}..{s_end or '..'}."
+        ship_dt = _parse_iso_date(shipped_at, "shipped_at")
+        if s_start and ship_dt < _parse_iso_date(s_start, "ship_date_start"):
+            return Verdict.EXEMPT, None, f"Ship date {shipped_at} outside affected start {s_start}."
+        if s_end and ship_dt > _parse_iso_date(s_end, "ship_date_end"):
+            return Verdict.EXEMPT, None, f"Ship date {shipped_at} outside affected end {s_end}."
+        return Verdict.ACTIVE, None, f"Ship date {shipped_at} falls inside affected range {s_start or '*'}..{s_end or '*'}."
 
     if cond_field == "serial_number":
         if not serial_number:
@@ -243,7 +255,7 @@ def _check_single_ad(
             ],
         )
 
-    if row["effective"] and date.fromisoformat(row["effective"]) > date.fromisoformat(as_of):
+    if row["effective"] and _parse_iso_date(row["effective"], "effective_date") > _parse_iso_date(as_of, "as_of"):
         return _single_ad_report(
             model,
             part,
@@ -384,6 +396,16 @@ def check_compliance(
     as_of: str = "2026-11-28",
 ) -> ComplianceReport:
     """Resolve binding ADs and enforce deterministic INCOMPLETE/UNKNOWN epistemic refusals."""
+    _parse_iso_date(as_of, "as_of")
+    if installed_at:
+        _parse_iso_date(installed_at, "installed_at")
+    if shipped_at:
+        _parse_iso_date(shipped_at, "shipped_at")
+
+    model = model.strip() if model and model.strip() else None
+    part = part.strip().upper() if part and part.strip() else None
+    ad_number = ad_number.strip().upper() if ad_number and ad_number.strip() else None
+
     if not any((model, part, ad_number)):
         return _make_report(
             model,
@@ -416,6 +438,7 @@ def check_compliance(
 
 def trace_ad(client: RelateClient, ad_number: str) -> dict[str, Any]:
     """Return full provenance, supersession ancestry, models, service bulletins, parts, and AMOCs for an AD."""
+    ad_number = ad_number.strip().upper()
     meta = client.execute(
         "MATCH (ad:AD {number: $ad}) "
         "OPTIONAL MATCH (ad)-[:APPLIES_TO]->(m:EngineModel) "

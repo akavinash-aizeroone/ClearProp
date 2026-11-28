@@ -310,13 +310,24 @@
 
       if (document.getElementById('useLive').checked) {
         try {
-          const cypher = "MATCH (ad:AD) WHERE ad.effective <= date($asOf) AND coalesce(ad.in_corpus, true) = true AND NOT EXISTS { (n:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad) WHERE n.effective <= date($asOf) } RETURN count(ad) AS active_count";
+          const cypher =
+            "MATCH (ad:AD) " +
+            "WHERE ad.effective <= date($asOf) AND coalesce(ad.in_corpus, true) = true " +
+            "  AND NOT EXISTS { (n:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad) WHERE n.effective <= date($asOf) } " +
+            "  AND ($model = '' OR EXISTS { (ad)-[:APPLIES_TO]->(m:EngineModel) WHERE toLower(m.name) CONTAINS toLower($model) }) " +
+            "  AND ($part = '' OR EXISTS { (ad)-[:MANDATES]->(:ServiceBulletin)-[c:CALLS_OUT]->(p:Part) WHERE p.pn = $part AND coalesce(c.source_ad, ad.number) = ad.number }) " +
+            "OPTIONAL MATCH (ad)-[:MANDATES]->(sb:ServiceBulletin)-[c2:CALLS_OUT]->(pt:Part) " +
+            "WHERE c2 IS NULL OR (coalesce(c2.source_ad, ad.number) = ad.number AND ($part = '' OR pt.pn = $part)) " +
+            "RETURN ad.number AS ad_number, toString(ad.effective) AS effective, ad.title AS title, " +
+            "pt.pn AS pn, c2.condition_field AS condition_field, toString(c2.cutoff_date) AS cutoff_date, " +
+            "c2.comparator AS comparator, c2.ship_date_start AS ship_date_start, c2.ship_date_end AS ship_date_end " +
+            "ORDER BY effective DESC, ad_number DESC";
           const r = await fetch('http://127.0.0.1:7474/db/still_in_force/query/v2', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ statement: cypher, parameters: { asOf } })
+            body: JSON.stringify({ statement: cypher, parameters: { asOf, model, part } })
           });
           const j = await r.json();
-          html += `<pre>Live Relate HTTP v2: ${esc(JSON.stringify(j))}</pre>`;
+          html += `<pre>Live Relate HTTP v2 (model=${esc(model || '*')}, part=${esc(part || '*')}, asOf=${esc(asOf)}): ${esc(JSON.stringify(j))}</pre>`;
         } catch (e) {
           html += `<pre>Live Relate HTTP unavailable (${esc(e.message)}). Run: make serve</pre>`;
         }

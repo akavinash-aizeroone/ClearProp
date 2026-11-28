@@ -48,9 +48,10 @@ def _ad_node_and_detail_statements(rec: ADRecord) -> list[str]:
     ]
 
     for model in rec.models:
+        model_mfr = model.split(" ", 1)[0] if model.startswith(("Lycoming ", "Continental ")) else rec.manufacturer
         stmts.append(
             f"MERGE (m:EngineModel {{name: {cypher_str(model)}}}) "
-            f"SET m.manufacturer = {cypher_str(rec.manufacturer)};"
+            f"SET m.manufacturer = {cypher_str(model_mfr)};"
         )
         stmts.append(
             f"MATCH (a:AD {{number: {cypher_str(rec.number)}}}), (m:EngineModel {{name: {cypher_str(model)}}}) "

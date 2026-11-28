@@ -52,18 +52,21 @@ Vector and keyword RAG retrieve superseded directives because newer FAA ADs repe
 
 ## Committed Store & Measured Benchmark Results
 
-- **Pinned Federal Register Snapshot:** `213` documents fetched (`205` parsed ADs -> `235` `:AD` nodes including referenced legacy ADs, `54` `:SUPERSEDES` edges, `88` `:EngineModel` nodes, `74` `:Part` nodes)
-- **Committed Bundle (`data/still_in_force.rl`):** `630,784` bytes (~`616 KB`, single offline capsule)
-- **Gate G1 Extraction Audit (`50`-AD stratified sample):** `46/50` (`92%`) automated XML-cue supersession match (`>= 90%` threshold)
+- **Pinned Federal Register Snapshot:** `213` raw documents fetched (`92` purified Lycoming/Continental piston-engine ADs parsed -> `110` `:AD` nodes including referenced legacy ADs, `39` `:SUPERSEDES` edges, `79` `:EngineModel` nodes, `73` `:Part` nodes)
+- **Committed Bundle (`data/still_in_force.rl`):** `401,408` bytes (~`392 KB`, single offline capsule)
+- **Gate G1 Extraction Audit (`50`-AD stratified sample in `tests/fixtures/audit_sample_50.json`):** `48/50` (`96.0%`) verified extraction & provenance checks (`>= 90%` threshold)
+- **Safety Rates (Spec §5.2):**
+  - `false_active_on_superseded_rate`: Relate **0.0%** (`0/12`) vs. BM25 RAG **50.0%** (`6/12`)
+  - `unsafe_guess_on_incomplete_rate`: Relate **0.0%** (`0/3`) vs. BM25 RAG **100.0%** (`3/3`)
 
 The 30-question gold benchmark in `eval/gold_questions.json` evaluates four failure classes against a fair `top_k=5` Okapi BM25 baseline (`k1=1.5, b=0.75`) over the identical in-corpus document set (`data/eval_corpus.jsonl`):
 
 | Category | Questions | Relate Graph Accuracy | BM25 RAG (`top_k=5`) Accuracy |
 |---|---:|---:|---:|
-| **Supersession traps** (`Q01`–`Q10`) | 10 | **10/10 (100.0%)** | 4/10 (40.0%) |
+| **Supersession traps** (`Q01`–`Q10`) | 10 | **10/10 (100.0%)** | 6/10 (60.0%) |
 | **Multi-hop SB / Part cutoff windows** (`Q11`–`Q18`) | 8 | **8/8 (100.0%)** | 0/8 (0.0%) |
 | **Point-in-time `as_of` historical audits** (`Q19`–`Q24`) | 6 | **6/6 (100.0%)** | 1/6 (16.7%) |
 | **Epistemic refusals (`INCOMPLETE` & `UNKNOWN`)** (`Q25`–`Q30`) | 6 | **6/6 (100.0%)** | 0/6 (0.0%) |
-| **Overall** | **30** | **30/30 (100.0%)** | **5/30 (16.7%)** |
+| **Overall** | **30** | **30/30 (100.0%)** | **7/30 (23.3%)** |
 
 Re-run `make eval` (generates `eval/results.json`) or inspect individual comparisons with `PYTHONPATH=src python3 -m still_in_force compare --question-id Q01`.
