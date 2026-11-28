@@ -1,0 +1,367 @@
+from __future__ import annotations
+
+from datetime import date
+from typing import Any
+
+from still_in_force import SAFETY_DISCLAIMER
+from still_in_force.models import ComplianceFinding, ComplianceReport, Verdict
+from still_in_force.relate_client import RelateClient
+
+_AD_RULES_QUERY = (
+    "MATCH (ad:AD {number: $ad})-[:MANDATES]->(:ServiceBulletin)-[c:CALLS_OUT]->(p:Part) "
+    "WHERE $part IS NULL OR p.pn = $part "
+    "RETURN ad.number AS ad_number, p.pn AS pn, c.condition_field AS condition_field, "
+    "toString(c.cutoff_date) AS cutoff_date, c.comparator AS comparator, "
+    "c.ship_date_start AS ship_date_start, c.ship_date_end AS ship_date_end"
+)
+
+
+def _make_report(
+    model: str | None,
+    part: str | None,
+    as_of: str,
+    overall: Verdict,
+    findings: list[ComplianceFinding],
+) -> ComplianceReport:
+    """Build a ComplianceReport with the mandatory safety disclaimer attached."""
+    return ComplianceReport(model, part, as_of, overall, findings, SAFETY_DISCLAIMER)
+
+
+def _eval_part_condition(
+    rule: dict[str, Any],
+    *,
+    installed_at: str | None,
+    shipped_at: str | None,
+    serial_number: str | None,
+) -> tuple[Verdict, str | None, str]:
+    """Evaluate a single part-level conditional applicability rule against caller facts."""
+    cond_field = rule.get("condition_field")
+    if not cond_field:
+        return Verdict.ACTIVE, None, "Direct part/AD applicability with no prerequisite fact missing."
+
+    cutoff = rule.get("cutoff_date")
+    comp = rule.get("comparator")
+    s_start = rule.get("ship_date_start")
+    s_end = rule.get("ship_date_end")
+
+    if cond_field == "installed_at":
+        if not installed_at:
+            return Verdict.INCOMPLETE, "installed_at", f"Requires P/N {rule.get('pn')} installation date vs cutoff {cutoff}."
+        if cutoff and comp == ">=" and date.fromisoformat(installed_at) < date.fromisoformat(cutoff):
+            return Verdict.EXEMPT, None, f"Installed {installed_at} before applicability cutoff {cutoff}."
+        if cutoff and comp == "<" and date.fromisoformat(installed_at) >= date.fromisoformat(cutoff):
+            return Verdict.EXEMPT, None, f"Installed {installed_at} on or after exemption cutoff {cutoff}."
+        return Verdict.ACTIVE, None, f"Installation date {installed_at} triggers AD applicability."
+
+    if cond_field == "shipped_at":
+        if not shipped_at:
+            return Verdict.INCOMPLETE, "shipped_at", f"Requires P/N {rule.get('pn')} ship date vs affected window {s_start}..{s_end}."
+        if s_start and s_end:
+            d = date.fromisoformat(shipped_at)
+            if d < date.fromisoformat(s_start) or d > date.fromisoformat(s_end):
+                return Verdict.EXEMPT, None, f"Ship date {shipped_at} outside affected window {s_start}..{s_end}."
+        return Verdict.ACTIVE, None, f"Ship date {shipped_at} falls inside affected range {s_start}..{s_end}."
+
+    if cond_field == "serial_number":
+        if not serial_number:
+            return Verdict.INCOMPLETE, "serial_number", f"AD {rule.get('ad_number')} applicability depends on engine/component serial number."
+        return Verdict.ACTIVE, None, f"Serial number {serial_number} supplied; manual serial table check required per AD text."
+
+    return Verdict.ACTIVE, None, "Applicable under current AD scope."
+
+
+def _evaluate_ad_rules(
+    client: RelateClient,
+    ad_number: str,
+    *,
+    part: str | None,
+    installed_at: str | None,
+    shipped_at: str | None,
+    serial_number: str | None,
+    default_reason: str,
+) -> tuple[Verdict, str | None, str]:
+    """Fetch and aggregate part-level conditional rules for one AD (INCOMPLETE > ACTIVE > EXEMPT)."""
+    rules = client.execute(_AD_RULES_QUERY, {"ad": ad_number, "part": part})[0]["rows"]
+    if not rules:
+        return Verdict.ACTIVE, None, default_reason
+
+    verdicts = [
+        _eval_part_condition(
+            rule,
+            installed_at=installed_at,
+            shipped_at=shipped_at,
+            serial_number=serial_number,
+        )
+        for rule in rules
+    ]
+    for target in (Verdict.INCOMPLETE, Verdict.ACTIVE):
+        match = next((v for v in verdicts if v[0] == target), None)
+        if match is not None:
+            return match
+    return verdicts[0]
+
+
+def _check_single_ad(
+    client: RelateClient,
+    ad_number: str,
+    *,
+    model: str | None,
+    part: str | None,
+    installed_at: str | None,
+    shipped_at: str | None,
+    serial_number: str | None,
+    as_of: str,
+) -> ComplianceReport:
+    """Evaluate a direct single-AD lookup including supersession and conditional part gates."""
+    rows = client.execute(
+        "MATCH (ad:AD {number: $ad}) "
+        "OPTIONAL MATCH (newer:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad) WHERE newer.effective <= date($asOf) "
+        "OPTIONAL MATCH (amender:AD)-[:AMENDS]->(ad) WHERE amender.effective <= date($asOf) "
+        "OPTIONAL MATCH (ad)-[:MANDATES]->(sb:ServiceBulletin) "
+        "OPTIONAL MATCH (sb)-[c:CALLS_OUT]->(p:Part) "
+        "RETURN ad.number AS ad_number, toString(ad.effective) AS effective, ad.source_url AS source_url, "
+        "coalesce(ad.in_corpus, true) AS in_corpus, "
+        "collect(DISTINCT newer.number) AS superseded_by, collect(DISTINCT amender.number) AS amended_by, "
+        "collect(DISTINCT sb.id) AS service_bulletins, collect(DISTINCT p.pn) AS parts, "
+        "ad.missing_field_hint AS missing_hint",
+        {"ad": ad_number, "asOf": as_of},
+    )[0]["rows"]
+    if not rows:
+        return _make_report(
+            model,
+            part,
+            as_of,
+            Verdict.UNKNOWN,
+            [ComplianceFinding(Verdict.UNKNOWN, ad_number, reason=f"AD {ad_number} is absent from the pinned Lycoming/Continental FAA corpus.")],
+        )
+
+    row = rows[0]
+    if row["superseded_by"]:
+        finding = ComplianceFinding(
+            Verdict.SUPERSEDED,
+            row["ad_number"],
+            row["effective"],
+            superseded_by=row["superseded_by"],
+            amended_by=row["amended_by"],
+            service_bulletins=row["service_bulletins"],
+            parts=row["parts"],
+            reason=f"AD {row['ad_number']} is superseded/rescinded as of {as_of} by {', '.join(row['superseded_by'])}.",
+            source_url=row["source_url"],
+        )
+        return _make_report(model, part, as_of, Verdict.SUPERSEDED, [finding])
+
+    if not row["in_corpus"]:
+        return _make_report(
+            model,
+            part,
+            as_of,
+            Verdict.UNKNOWN,
+            [
+                ComplianceFinding(
+                    Verdict.UNKNOWN,
+                    ad_number,
+                    reason=f"AD {ad_number} is only a referenced legacy stub outside the pinned FAA corpus.",
+                    source_url=row["source_url"],
+                )
+            ],
+        )
+
+    if row["effective"] and date.fromisoformat(row["effective"]) > date.fromisoformat(as_of):
+        finding = ComplianceFinding(
+            Verdict.EXEMPT,
+            row["ad_number"],
+            row["effective"],
+            amended_by=row["amended_by"],
+            service_bulletins=row["service_bulletins"],
+            parts=row["parts"],
+            reason=f"AD {ad_number} is not yet effective as of {as_of} (effective {row['effective']}).",
+            source_url=row["source_url"],
+        )
+        return _make_report(model, part, as_of, Verdict.EXEMPT, [finding])
+
+    verdict, missing, reason = _evaluate_ad_rules(
+        client,
+        ad_number,
+        part=part,
+        installed_at=installed_at,
+        shipped_at=shipped_at,
+        serial_number=serial_number,
+        default_reason=f"AD {ad_number} is in force as of {as_of}.",
+    )
+    finding = ComplianceFinding(
+        verdict,
+        row["ad_number"],
+        row["effective"],
+        amended_by=row["amended_by"],
+        service_bulletins=row["service_bulletins"],
+        parts=row["parts"],
+        missing_field=missing,
+        reason=reason,
+        source_url=row["source_url"],
+    )
+    return _make_report(model, part, as_of, verdict, [finding])
+
+
+def _check_model_or_part(
+    client: RelateClient,
+    *,
+    model: str | None,
+    part: str | None,
+    installed_at: str | None,
+    shipped_at: str | None,
+    serial_number: str | None,
+    as_of: str,
+) -> ComplianceReport:
+    """Resolve active in-force ADs for an engine model and/or part number as of a date."""
+    if model:
+        model_exists = client.execute(
+            "MATCH (m:EngineModel) WHERE toLower(m.name) CONTAINS toLower($model) RETURN m.name AS name",
+            {"model": model},
+        )[0]["rows"]
+        if not model_exists:
+            return _make_report(
+                model,
+                part,
+                as_of,
+                Verdict.UNKNOWN,
+                [ComplianceFinding(Verdict.UNKNOWN, None, reason=f"Engine model '{model}' not found in pinned Lycoming/Continental FAA AD corpus.")],
+            )
+
+    if part and not model:
+        part_exists = client.execute("MATCH (p:Part {pn: $part}) RETURN p.pn AS pn", {"part": part})[0]["rows"]
+        if not part_exists:
+            return _make_report(
+                model,
+                part,
+                as_of,
+                Verdict.UNKNOWN,
+                [ComplianceFinding(Verdict.UNKNOWN, None, reason=f"Part P/N '{part}' not found in pinned Lycoming/Continental FAA AD corpus.")],
+            )
+
+    cypher = (
+        "MATCH (ad:AD) "
+        "WHERE ad.effective <= date($asOf) AND coalesce(ad.in_corpus, true) = true "
+        "  AND NOT EXISTS { (newer:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad) WHERE newer.effective <= date($asOf) } "
+        + ("AND EXISTS { (ad)-[:APPLIES_TO]->(m:EngineModel) WHERE toLower(m.name) CONTAINS toLower($model) } " if model else "")
+        + ("AND EXISTS { (ad)-[:MANDATES]->(:ServiceBulletin)-[:CALLS_OUT]->(p:Part) WHERE p.pn = $part } " if part else "")
+        + "OPTIONAL MATCH (amender:AD)-[:AMENDS]->(ad) WHERE amender.effective <= date($asOf) "
+        + "OPTIONAL MATCH (ad)-[:MANDATES]->(sb:ServiceBulletin) "
+        + "OPTIONAL MATCH (sb)-[:CALLS_OUT]->(pt:Part) "
+        + "RETURN ad.number AS ad_number, toString(ad.effective) AS effective, ad.source_url AS source_url, "
+        + "collect(DISTINCT amender.number) AS amended_by, collect(DISTINCT sb.id) AS service_bulletins, "
+        + "collect(DISTINCT pt.pn) AS parts ORDER BY effective DESC, ad_number DESC"
+    )
+    params: dict[str, Any] = {"asOf": as_of}
+    if model:
+        params["model"] = model
+    if part:
+        params["part"] = part
+    active_rows = client.execute(cypher, params)[0]["rows"]
+    if not active_rows:
+        return _make_report(
+            model,
+            part,
+            as_of,
+            Verdict.UNKNOWN,
+            [ComplianceFinding(Verdict.UNKNOWN, None, reason=f"No active AD matches model={model}, part={part} as of {as_of} in corpus.")],
+        )
+
+    findings: list[ComplianceFinding] = []
+    for row in active_rows:
+        verdict, missing, reason = _evaluate_ad_rules(
+            client,
+            row["ad_number"],
+            part=part,
+            installed_at=installed_at,
+            shipped_at=shipped_at,
+            serial_number=serial_number,
+            default_reason=f"Binding active AD as of {as_of}.",
+        )
+        findings.append(
+            ComplianceFinding(
+                verdict=verdict,
+                ad_number=row["ad_number"],
+                effective_date=row["effective"],
+                amended_by=row["amended_by"],
+                service_bulletins=row["service_bulletins"],
+                parts=row["parts"],
+                missing_field=missing,
+                reason=reason,
+                source_url=row["source_url"],
+            )
+        )
+
+    verdicts = {f.verdict for f in findings}
+    if Verdict.ACTIVE in verdicts:
+        overall = Verdict.ACTIVE
+    elif Verdict.INCOMPLETE in verdicts:
+        overall = Verdict.INCOMPLETE
+    else:
+        overall = Verdict.EXEMPT
+    return _make_report(model, part, as_of, overall, findings)
+
+
+def check_compliance(
+    client: RelateClient,
+    *,
+    model: str | None = None,
+    part: str | None = None,
+    ad_number: str | None = None,
+    installed_at: str | None = None,
+    shipped_at: str | None = None,
+    serial_number: str | None = None,
+    as_of: str = "2026-11-28",
+) -> ComplianceReport:
+    """Resolve binding ADs and enforce deterministic INCOMPLETE/UNKNOWN epistemic refusals."""
+    if ad_number:
+        return _check_single_ad(
+            client,
+            ad_number,
+            model=model,
+            part=part,
+            installed_at=installed_at,
+            shipped_at=shipped_at,
+            serial_number=serial_number,
+            as_of=as_of,
+        )
+    return _check_model_or_part(
+        client,
+        model=model,
+        part=part,
+        installed_at=installed_at,
+        shipped_at=shipped_at,
+        serial_number=serial_number,
+        as_of=as_of,
+    )
+
+
+def trace_ad(client: RelateClient, ad_number: str) -> dict[str, Any]:
+    """Return full provenance, supersession ancestry, models, service bulletins, parts, and AMOCs for an AD."""
+    meta = client.execute(
+        "MATCH (ad:AD {number: $ad}) "
+        "OPTIONAL MATCH (ad)-[:APPLIES_TO]->(m:EngineModel) "
+        "OPTIONAL MATCH (ad)-[:MANDATES]->(sb:ServiceBulletin) "
+        "OPTIONAL MATCH (sb)-[:CALLS_OUT]->(p:Part) "
+        "OPTIONAL MATCH (ad)-[:ALLOWS]->(k:AMOC) "
+        "RETURN ad.number AS ad_number, toString(ad.effective) AS effective, ad.title AS title, ad.source_url AS source_url, "
+        "collect(DISTINCT m.name) AS models, collect(DISTINCT sb.id) AS service_bulletins, "
+        "collect(DISTINCT p.pn) AS parts, collect(DISTINCT k.approving_office) AS amoc_offices",
+        {"ad": ad_number},
+    )[0]["rows"]
+    if not meta:
+        return {"found": False, "ad_number": ad_number}
+
+    ancestors = client.execute(
+        "MATCH (ad:AD {number: $ad})-[:SUPERSEDES*1..6]->(old:AD) RETURN DISTINCT old.number AS old_ad ORDER BY old_ad DESC",
+        {"ad": ad_number},
+    )[0]["rows"]
+    replacements = client.execute(
+        "MATCH (newer:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad:AD {number: $ad}) RETURN DISTINCT newer.number AS newer_ad ORDER BY newer_ad DESC",
+        {"ad": ad_number},
+    )[0]["rows"]
+
+    out = dict(meta[0])
+    out["found"] = True
+    out["supersedes_chain"] = [r["old_ad"] for r in ancestors]
+    out["superseded_by_chain"] = [r["newer_ad"] for r in replacements]
+    return out
