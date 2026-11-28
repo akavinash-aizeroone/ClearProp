@@ -187,3 +187,42 @@ def test_rescinds_traversal_marks_rescinded_ad_superseded(tmp_path: Path):
 
     tr = trace_ad(client, "2018-01-01")
     assert "2024-05-01" in tr["superseded_by_chain"]
+
+
+def test_shared_sb_calls_out_does_not_leak_parts_or_overwrite_windows(tmp_path: Path):
+    ad_old = ADRecord(
+        "2024-21-02", "2024-1", "2024-12-05", "2024-11-01", "Old Rods", "Old", "Body",
+        "https://fr.example/2024", "Lycoming", ["Lycoming O-360"],
+        service_bulletins=[ServiceBulletinRef("Lycoming MSB 480F", "Lycoming", "480F", "", "Inspect", "Inspect", "50h", "MSB 480F", "https://fr.example/2024")],
+        part_conditions=[PartCondition("LW-13923", "Rod", "Lycoming MSB 480F", "affected_part", "shipped_at", "2015-11-17", "between_ship_dates", "2009-01-30", "2015-11-17", "https://fr.example/2024")],
+    )
+    ad_new = ADRecord(
+        "2026-04-11", "2026-1", "2026-04-08", "2026-03-04", "New Rods", "Supersedes 2024-21-02", "Body",
+        "https://fr.example/2026-04", "Lycoming", ["Lycoming O-360"],
+        supersession_refs=[SupersessionRef("SUPERSEDES", "2024-21-02", "Supersedes AD 2024-21-02", "https://fr.example/2026-04")],
+        service_bulletins=[ServiceBulletinRef("Lycoming MSB 480F", "Lycoming", "480F", "", "Inspect", "Inspect", "50h", "MSB 480F", "https://fr.example/2026-04")],
+        part_conditions=[PartCondition("LW-13923", "Rod", "Lycoming MSB 480F", "affected_part", "shipped_at", "2021-09-09", "between_ship_dates", "2009-01-30", "2021-09-09", "https://fr.example/2026-04")],
+    )
+    ad_pin = ADRecord(
+        "2026-22-13", "2026-2", "2026-11-24", "2026-11-09", "Piston Pin", "Pin LW-13445", "Body",
+        "https://fr.example/2026-22", "Lycoming", ["Lycoming O-320"],
+        service_bulletins=[ServiceBulletinRef("Lycoming MSB 480F", "Lycoming", "480F", "", "Inspect", "Inspect", "50h", "MSB 480F", "https://fr.example/2026-22")],
+        part_conditions=[PartCondition("LW-13445", "Pin", "Lycoming MSB 480F", "affected_part", "installed_at", "2021-01-07", ">=", source_url="https://fr.example/2026-22")],
+    )
+    db = tmp_path / "shared.rl"
+    build_store_from_records([ad_new, ad_old, ad_pin], db)
+    client = RelateClient(db)
+
+    # 2018-06-01 is outside 2024-21-02's 2015-11-17 end, but INSIDE 2026-04-11's 2021-09-09 end,
+    # and must NOT return 2026-22-13 even though both mandate Lycoming MSB 480F.
+    rep = check_compliance(client, part="LW-13923", shipped_at="2018-06-01", as_of="2026-11-28")
+    assert rep.overall_verdict == Verdict.ACTIVE
+    assert [f.ad_number for f in rep.findings] == ["2026-04-11"]
+    assert rep.findings[0].parts == ["LW-13923"]
+
+    # Direct check on 2026-22-13 with LW-13923 must be EXEMPT (not leaked through MSB 480F)
+    pin_other_part = check_compliance(client, ad_number="2026-22-13", part="LW-13923", as_of="2026-11-28")
+    assert pin_other_part.overall_verdict == Verdict.EXEMPT
+
+    tr = trace_ad(client, "2026-22-13")
+    assert tr["parts"] == ["LW-13445"]

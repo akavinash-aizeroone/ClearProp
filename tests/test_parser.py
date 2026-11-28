@@ -192,3 +192,76 @@ def test_parse_manifest_corpus_deduplicates_and_stratifies_sample(tmp_path: Path
     sample = build_g1_audit_sample(recs, sample_size=2, seed=42)
     assert len(sample) == 2
     assert {item["ad_number"] for item in sample} == {"2026-01-01", "2026-02-02"}
+
+
+def test_ad_num_re_rejects_three_digit_typo_and_accepts_valid_years():
+    from still_in_force.ingest.parser import AD_NUM_RE
+
+    assert AD_NUM_RE.search("012-03-06") is None
+    assert AD_NUM_RE.search("AD 012-03-06") is None
+    assert AD_NUM_RE.search("AD 2012-03-06").group(1) == "2012-03-06"
+    assert AD_NUM_RE.search("AD 98-02-08").group(1) == "98-02-08"
+
+    xml_typo = """<RULE><PREAMB>
+      <DEPDOC>[Amendment 39-16947; AD 2012-03-06]</DEPDOC>
+      <SUBJECT>Airworthiness Directives; Lycoming Engines</SUBJECT>
+      <EFFDATE><P>This AD is effective February 24, 2012.</P></EFFDATE>
+    </PREAMB><SUPLINF><REGTEXT>
+      <P>The FAA amends § 39.13 by removing airworthiness directive (AD) 2011-15-10 and adding the following new AD: 012-03-06 Lycoming Engines.</P>
+    </REGTEXT></SUPLINF></RULE>"""
+    rec = parse_ad_xml(
+        xml_typo,
+        {"document_number": "2012-2896", "publication_date": "2012-02-09", "html_url": "https://fr.example/2012-2896", "query_term": "Lycoming"},
+    )
+    assert rec is not None
+    assert rec.number == "2012-03-06"
+    targets = {r.target_ad for r in rec.supersession_refs}
+    assert "2011-15-10" in targets
+    assert "012-03-06" not in targets
+
+
+def test_installed_prior_to_not_applicable_upgrades_undated_rule_to_ge():
+    xml = """<RULE><PREAMB>
+      <DEPDOC>[AD 2026-22-13]</DEPDOC>
+      <SUBJECT>Airworthiness Directives; Lycoming Engines</SUBJECT>
+      <EFFDATE><P>This AD is effective November 24, 2026.</P></EFFDATE>
+      <SUM><P>Supersedes AD 2026-17-10 for Lycoming O-320 engines.</P></SUM>
+    </PREAMB><SUPLINF><REGTEXT>
+      <P>This AD applies to Lycoming O-320 engines with an installed piston pin having part number (P/N) LW-13445 manufactured between January 7, 2021 to December 15, 2025. If the current piston pins (P/N LW-13445) were installed prior to January 7, 2021, this AD is not applicable.</P>
+      <P>Guidance in Lycoming Mandatory Service Bulletin No. (MSB) 480F.</P>
+    </REGTEXT></SUPLINF></RULE>"""
+    rec = parse_ad_xml(
+        xml,
+        {"document_number": "2026-22785", "publication_date": "2026-11-09", "html_url": "https://fr.example/2026-22785", "query_term": "Lycoming"},
+    )
+    assert rec is not None
+    lw_rules = [p for p in rec.part_conditions if p.pn == "LW-13445"]
+    assert len(lw_rules) == 1
+    assert lw_rules[0].condition_field == "installed_at"
+    assert lw_rules[0].cutoff_date == "2021-01-07"
+    assert lw_rules[0].comparator == ">="
+    assert rec.missing_field_hint == "installed_at"
+
+
+def test_installed_prior_to_without_negation_stays_lt_and_table_ship_date_is_authoritative():
+    xml = """<RULE><PREAMB>
+      <DEPDOC>[AD 2026-50-01]</DEPDOC>
+      <SUBJECT>Airworthiness Directives; Lycoming Engines</SUBJECT>
+      <EFFDATE><P>This AD is effective May 1, 2026.</P></EFFDATE>
+    </PREAMB><SUPLINF><REGTEXT>
+      <P>Applies to Lycoming O-360 engines.</P>
+      <P>LW-13923 Connecting Rod Assembly 01/30/2009-09/09/2021</P>
+      <P>For P/N LW-13923 installed prior to June 1, 2015, inspect immediately.</P>
+      <P>For P/N LW-99001 installed prior to March 10, 2018, replace bushing.</P>
+    </REGTEXT></SUPLINF></RULE>"""
+    rec = parse_ad_xml(
+        xml,
+        {"document_number": "2026-50001", "publication_date": "2026-04-01", "html_url": "https://fr.example/50001", "query_term": "Lycoming"},
+    )
+    assert rec is not None
+    by_pn = {p.pn: p for p in rec.part_conditions}
+    assert by_pn["LW-13923"].condition_field == "shipped_at"
+    assert by_pn["LW-13923"].ship_date_end == "2021-09-09"
+    assert by_pn["LW-99001"].condition_field == "installed_at"
+    assert by_pn["LW-99001"].cutoff_date == "2018-03-10"
+    assert by_pn["LW-99001"].comparator == "<"

@@ -94,7 +94,7 @@ def _ad_node_and_detail_statements(rec: ADRecord) -> list[str]:
         cutoff_cypher = f"date({cypher_str(part.cutoff_date)})" if part.cutoff_date else "null"
         stmts.append(
             f"MATCH (s:ServiceBulletin {{id: {cypher_str(part.sb_id)}}}), (p:Part {{pn: {cypher_str(part.pn)}}}) "
-            f"MERGE (s)-[c:CALLS_OUT]->(p) "
+            f"MERGE (s)-[c:CALLS_OUT {{source_ad: {cypher_str(rec.number)}}}]->(p) "
             f"SET c.pn_role = {cypher_str(part.pn_role)}, c.condition_field = {cypher_str(part.condition_field)}, "
             f"c.cutoff_date = {cutoff_cypher}, c.comparator = {cypher_str(part.comparator)}, "
             f"c.ship_date_start = {cypher_str(part.ship_date_start)}, c.ship_date_end = {cypher_str(part.ship_date_end)}, "
@@ -143,7 +143,8 @@ def _export_seed_json(client: RelateClient, seed_out: Path) -> None:
     ads_rows = client.execute(
         "MATCH (a:AD) OPTIONAL MATCH (a)-[:APPLIES_TO]->(m:EngineModel) "
         "OPTIONAL MATCH (a)-[:MANDATES]->(sb:ServiceBulletin) "
-        "OPTIONAL MATCH (sb)-[:CALLS_OUT]->(p:Part) "
+        "OPTIONAL MATCH (sb)-[c:CALLS_OUT]->(p:Part) "
+        "WHERE c IS NULL OR coalesce(c.source_ad, a.number) = a.number "
         "RETURN a.number AS number, toString(a.effective) AS effective, a.title AS title, "
         "a.summary AS summary, a.manufacturer AS manufacturer, a.source_url AS source_url, "
         "a.missing_field_hint AS missing_field_hint, a.in_corpus AS in_corpus, "
@@ -156,6 +157,7 @@ def _export_seed_json(client: RelateClient, seed_out: Path) -> None:
     )[0]["rows"]
     part_rules = client.execute(
         "MATCH (a:AD)-[:MANDATES]->(sb:ServiceBulletin)-[c:CALLS_OUT]->(p:Part) "
+        "WHERE coalesce(c.source_ad, a.number) = a.number "
         "RETURN a.number AS ad_number, sb.id AS sb_id, p.pn AS pn, p.description AS description, "
         "c.condition_field AS condition_field, toString(c.cutoff_date) AS cutoff_date, "
         "c.comparator AS comparator, c.ship_date_start AS ship_date_start, c.ship_date_end AS ship_date_end, c.source_url AS source_url"

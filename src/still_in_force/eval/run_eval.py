@@ -11,23 +11,40 @@ from still_in_force.eval.rag_baseline import BM25Retriever, answer_with_rag_base
 from still_in_force.relate_client import RelateClient
 
 
+def _expected_ads_set(q: dict[str, Any]) -> set[str]:
+    """Extract non-empty expected AD numbers from expected_ads or expected_ad."""
+    raw_ads = q.get("expected_ads")
+    if isinstance(raw_ads, list):
+        return {ad.strip() for ad in raw_ads if isinstance(ad, str) and ad.strip()}
+    expected_ad = q.get("expected_ad")
+    if isinstance(expected_ad, str) and expected_ad.strip():
+        return {expected_ad.strip()}
+    return set()
+
+
 def _is_relate_correct(q: dict[str, Any], report: Any) -> bool:
-    """Check whether Relate compliance report matches the expected verdict and AD."""
+    """Check whether Relate compliance report matches the expected verdict and AD(s)."""
     if report.overall_verdict.value != q["expected_verdict"]:
         return False
-    expected_ad = q.get("expected_ad")
-    if expected_ad is None:
-        return True
+    expected_ads = _expected_ads_set(q)
     found_ads = {f.ad_number for f in report.findings if f.ad_number}
-    return expected_ad in found_ads
+    if q["expected_verdict"] == "UNKNOWN":
+        return True if not expected_ads else expected_ads.issubset(found_ads)
+    if not expected_ads:
+        return False
+    return expected_ads.issubset(found_ads)
 
 
 def _is_rag_correct(q: dict[str, Any], rag_out: dict[str, Any]) -> bool:
-    """Check whether the BM25 RAG baseline output matches the expected verdict and AD."""
+    """Check whether the BM25 RAG baseline output matches the expected verdict and AD(s)."""
     if rag_out["predicted_verdict"] != q["expected_verdict"]:
         return False
-    expected_ad = q.get("expected_ad")
-    return True if expected_ad is None else (rag_out["predicted_ad"] == expected_ad)
+    expected_ads = _expected_ads_set(q)
+    if q["expected_verdict"] == "UNKNOWN":
+        return True if not expected_ads else (rag_out["predicted_ad"] in expected_ads)
+    if not expected_ads:
+        return False
+    return rag_out["predicted_ad"] in expected_ads
 
 
 def _error_entry(
@@ -41,6 +58,7 @@ def _error_entry(
         "category": q["category"],
         "expected_verdict": q["expected_verdict"],
         "expected_ad": q.get("expected_ad"),
+        "expected_ads": q.get("expected_ads"),
         "predicted_verdict": predicted_verdict,
         "predicted_ad": predicted_ad,
     }
@@ -104,6 +122,7 @@ def run_benchmark(
             "category": cat,
             "expected_verdict": q["expected_verdict"],
             "expected_ad": q.get("expected_ad"),
+            "expected_ads": q.get("expected_ads"),
             "relate_verdict": rep.overall_verdict.value,
             "relate_ads": relate_ads,
             "relate_correct": r_ok,

@@ -15,7 +15,7 @@ from still_in_force.models import (
     SupersessionRef,
 )
 
-AD_NUM_RE = re.compile(r"\b(?:AD\s*)?(\d{2,4}-\d{2}-\d{2}(?:R\d+)?)\b", re.IGNORECASE)
+AD_NUM_RE = re.compile(r"\b(?:AD\s*)?((?:19\d{2}|20\d{2}|\d{2})-\d{2}-\d{2}(?:R\d+)?)\b", re.IGNORECASE)
 MONTH_DATE_RE = re.compile(
     r"\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})\b"
 )
@@ -175,12 +175,12 @@ def _extract_part_conditions(
     source_url: str,
 ) -> list[PartCondition]:
     parts: list[PartCondition] = []
-    parts_seen: set[str] = set()
+    parts_by_pn: dict[str, int] = {}
 
     for m in PN_ROW_RE.finditer(full_reg):
         pn, desc, d_start, d_end = m.group(1).upper(), m.group(2).strip(), m.group(3), m.group(4)
-        if pn not in parts_seen:
-            parts_seen.add(pn)
+        if pn not in parts_by_pn:
+            parts_by_pn[pn] = len(parts)
             parts.append(
                 PartCondition(
                     pn=pn,
@@ -204,27 +204,40 @@ def _extract_part_conditions(
         if "installed" in s_low and any(k in s_low for k in ("before", "after", "prior to", "on or after")):
             cutoff = _parse_human_date(sent)
             cond_field = "installed_at"
-            comp = ">=" if ("on or after" in s_low or "after" in s_low) else "<"
+            base_comp = ">=" if ("on or after" in s_low or "after" in s_low) else "<"
+            if any(neg in s_low for neg in ("not applicable", "does not apply", "exempt")):
+                comp = "<" if base_comp == ">=" else ">="
+            else:
+                comp = base_comp
         elif "serial number" in s_low or "s/n" in s_low:
             cond_field = "serial_number"
             comp = "in_range"
 
         for m in PN_RE.finditer(sent):
             pn = m.group(1).upper()
-            if pn not in parts_seen:
-                parts_seen.add(pn)
-                parts.append(
-                    PartCondition(
-                        pn=pn,
-                        description="Affected AD Part",
-                        sb_id=primary_sb,
-                        pn_role="affected_part",
-                        condition_field=cond_field,
-                        cutoff_date=cutoff,
-                        comparator=comp,
-                        source_url=source_url,
-                    )
-                )
+            new_cond = PartCondition(
+                pn=pn,
+                description="Affected AD Part",
+                sb_id=primary_sb,
+                pn_role="affected_part",
+                condition_field=cond_field,
+                cutoff_date=cutoff,
+                comparator=comp,
+                source_url=source_url,
+            )
+            if pn not in parts_by_pn:
+                parts_by_pn[pn] = len(parts)
+                parts.append(new_cond)
+            else:
+                idx = parts_by_pn[pn]
+                existing = parts[idx]
+                if (
+                    existing.condition_field != "shipped_at"
+                    and existing.cutoff_date is None
+                    and cond_field in ("installed_at", "shipped_at")
+                    and cutoff is not None
+                ):
+                    parts[idx] = new_cond
     return parts
 
 

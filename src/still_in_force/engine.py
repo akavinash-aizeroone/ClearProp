@@ -9,7 +9,7 @@ from still_in_force.relate_client import RelateClient
 
 _AD_RULES_QUERY = (
     "MATCH (ad:AD {number: $ad})-[:MANDATES]->(:ServiceBulletin)-[c:CALLS_OUT]->(p:Part) "
-    "WHERE $part IS NULL OR p.pn = $part "
+    "WHERE coalesce(c.source_ad, ad.number) = ad.number AND ($part IS NULL OR p.pn = $part) "
     "RETURN ad.number AS ad_number, p.pn AS pn, c.condition_field AS condition_field, "
     "toString(c.cutoff_date) AS cutoff_date, c.comparator AS comparator, "
     "c.ship_date_start AS ship_date_start, c.ship_date_end AS ship_date_end"
@@ -194,7 +194,7 @@ def _check_single_ad(
         "OPTIONAL MATCH (newer:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad) WHERE newer.effective <= date($asOf) "
         "OPTIONAL MATCH (amender:AD)-[:AMENDS]->(ad) WHERE amender.effective <= date($asOf) "
         "OPTIONAL MATCH (ad)-[:MANDATES]->(sb:ServiceBulletin) "
-        "OPTIONAL MATCH (sb)-[c:CALLS_OUT]->(p:Part) "
+        "OPTIONAL MATCH (sb)-[c:CALLS_OUT]->(p:Part) WHERE c IS NULL OR coalesce(c.source_ad, ad.number) = ad.number "
         "RETURN ad.number AS ad_number, toString(ad.effective) AS effective, ad.source_url AS source_url, "
         "coalesce(ad.in_corpus, true) AS in_corpus, "
         "collect(DISTINCT newer.number) AS superseded_by, collect(DISTINCT amender.number) AS amended_by, "
@@ -312,10 +312,10 @@ def _check_model_or_part(
         "WHERE ad.effective <= date($asOf) AND coalesce(ad.in_corpus, true) = true "
         "  AND NOT EXISTS { (newer:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad) WHERE newer.effective <= date($asOf) } "
         + ("AND EXISTS { (ad)-[:APPLIES_TO]->(m:EngineModel) WHERE toLower(m.name) CONTAINS toLower($model) } " if model else "")
-        + ("AND EXISTS { (ad)-[:MANDATES]->(:ServiceBulletin)-[:CALLS_OUT]->(p:Part) WHERE p.pn = $part } " if part else "")
+        + ("AND EXISTS { (ad)-[:MANDATES]->(:ServiceBulletin)-[c:CALLS_OUT]->(p:Part) WHERE p.pn = $part AND coalesce(c.source_ad, ad.number) = ad.number } " if part else "")
         + "OPTIONAL MATCH (amender:AD)-[:AMENDS]->(ad) WHERE amender.effective <= date($asOf) "
         + "OPTIONAL MATCH (ad)-[:MANDATES]->(sb:ServiceBulletin) "
-        + "OPTIONAL MATCH (sb)-[:CALLS_OUT]->(pt:Part) "
+        + "OPTIONAL MATCH (sb)-[c2:CALLS_OUT]->(pt:Part) WHERE c2 IS NULL OR coalesce(c2.source_ad, ad.number) = ad.number "
         + "RETURN ad.number AS ad_number, toString(ad.effective) AS effective, ad.source_url AS source_url, "
         + "ad.missing_field_hint AS missing_hint, "
         + "collect(DISTINCT amender.number) AS amended_by, collect(DISTINCT sb.id) AS service_bulletins, "
@@ -420,7 +420,7 @@ def trace_ad(client: RelateClient, ad_number: str) -> dict[str, Any]:
         "MATCH (ad:AD {number: $ad}) "
         "OPTIONAL MATCH (ad)-[:APPLIES_TO]->(m:EngineModel) "
         "OPTIONAL MATCH (ad)-[:MANDATES]->(sb:ServiceBulletin) "
-        "OPTIONAL MATCH (sb)-[:CALLS_OUT]->(p:Part) "
+        "OPTIONAL MATCH (sb)-[c:CALLS_OUT]->(p:Part) WHERE c IS NULL OR coalesce(c.source_ad, ad.number) = ad.number "
         "OPTIONAL MATCH (ad)-[:ALLOWS]->(k:AMOC) "
         "RETURN ad.number AS ad_number, toString(ad.effective) AS effective, ad.title AS title, ad.source_url AS source_url, "
         "collect(DISTINCT m.name) AS models, collect(DISTINCT sb.id) AS service_bulletins, "

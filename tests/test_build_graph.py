@@ -195,3 +195,90 @@ def test_build_store_provenance_fallbacks_across_all_seven_edge_types(tmp_path: 
     assert {row["rel"] for row in rows} == expected_rels
     assert all(isinstance(row["url"], str) and row["url"].strip() for row in rows)
     assert all(isinstance(row["clause"], str) and row["clause"].strip() for row in rows)
+
+
+def test_calls_out_isolated_across_ads_sharing_service_bulletin(tmp_path: Path):
+    ad_old = ADRecord(
+        number="2024-21-02",
+        fr_doc_num="2024-1",
+        effective_date="2024-12-05",
+        publication_date="2024-11-01",
+        title="Connecting Rods Old",
+        summary="Old window",
+        body_snippet="Old body",
+        source_url="https://fr.example/2024-21-02",
+        manufacturer="Lycoming",
+        models=["Lycoming O-360"],
+        service_bulletins=[
+            ServiceBulletinRef("Lycoming MSB 480F", "Lycoming", "480F", "", "Oil inspect", "Inspect", "50h", "Per MSB 480F", "https://fr.example/2024-21-02"),
+        ],
+        part_conditions=[
+            PartCondition("LW-13923", "Connecting Rod", "Lycoming MSB 480F", "affected_part", "shipped_at", "2015-11-17", "between_ship_dates", "2009-01-30", "2015-11-17", "https://fr.example/2024-21-02"),
+        ],
+    )
+    ad_new = ADRecord(
+        number="2026-04-11",
+        fr_doc_num="2026-1",
+        effective_date="2026-04-08",
+        publication_date="2026-03-04",
+        title="Connecting Rods Expanded",
+        summary="Supersedes 2024-21-02",
+        body_snippet="Expanded body",
+        source_url="https://fr.example/2026-04-11",
+        manufacturer="Lycoming",
+        models=["Lycoming O-360"],
+        supersession_refs=[SupersessionRef("SUPERSEDES", "2024-21-02", "Supersedes AD 2024-21-02", "https://fr.example/2026-04-11")],
+        service_bulletins=[
+            ServiceBulletinRef("Lycoming MSB 480F", "Lycoming", "480F", "", "Oil inspect", "Inspect", "50h", "Per MSB 480F", "https://fr.example/2026-04-11"),
+        ],
+        part_conditions=[
+            PartCondition("LW-13923", "Connecting Rod", "Lycoming MSB 480F", "affected_part", "shipped_at", "2021-09-09", "between_ship_dates", "2009-01-30", "2021-09-09", "https://fr.example/2026-04-11"),
+        ],
+    )
+    ad_pin = ADRecord(
+        number="2026-22-13",
+        fr_doc_num="2026-2",
+        effective_date="2026-11-24",
+        publication_date="2026-11-09",
+        title="Piston Pin",
+        summary="Piston pin LW-13445",
+        body_snippet="Pin body",
+        source_url="https://fr.example/2026-22-13",
+        manufacturer="Lycoming",
+        models=["Lycoming O-320"],
+        service_bulletins=[
+            ServiceBulletinRef("Lycoming MSB 480F", "Lycoming", "480F", "", "Oil inspect", "Inspect", "50h", "Per MSB 480F", "https://fr.example/2026-22-13"),
+        ],
+        part_conditions=[
+            PartCondition("LW-13445", "Piston Pin", "Lycoming MSB 480F", "affected_part", "installed_at", "2021-01-07", ">=", source_url="https://fr.example/2026-22-13"),
+        ],
+    )
+
+    db_file = tmp_path / "shared_sb.rl"
+    seed_file = tmp_path / "seed.json"
+    # Build with newer AD first, then older AD, to ensure older AD never overwrites newer AD's edge
+    build_store_from_records([ad_new, ad_old, ad_pin], db_file, seed_out=seed_file)
+
+    client = RelateClient(db_file)
+    edge_rows = client.execute(
+        "MATCH (:ServiceBulletin {id: 'Lycoming MSB 480F'})-[c:CALLS_OUT]->(p:Part) "
+        "RETURN c.source_ad AS source_ad, p.pn AS pn, c.ship_date_end AS ship_end "
+        "ORDER BY source_ad, pn"
+    )[0]["rows"]
+    assert edge_rows == [
+        {"source_ad": "2024-21-02", "pn": "LW-13923", "ship_end": "2015-11-17"},
+        {"source_ad": "2026-04-11", "pn": "LW-13923", "ship_end": "2021-09-09"},
+        {"source_ad": "2026-22-13", "pn": "LW-13445", "ship_end": None},
+    ]
+
+    seed = json.loads(seed_file.read_text(encoding="utf-8"))
+    ads_by_num = {a["number"]: a for a in seed["ads"]}
+    assert ads_by_num["2026-04-11"]["parts"] == ["LW-13923"]
+    assert ads_by_num["2026-22-13"]["parts"] == ["LW-13445"]
+    rules_by_ad = {(r["ad_number"], r["pn"]): r for r in seed["part_rules"]}
+    assert set(rules_by_ad.keys()) == {
+        ("2024-21-02", "LW-13923"),
+        ("2026-04-11", "LW-13923"),
+        ("2026-22-13", "LW-13445"),
+    }
+    assert rules_by_ad[("2026-04-11", "LW-13923")]["ship_date_end"] == "2021-09-09"

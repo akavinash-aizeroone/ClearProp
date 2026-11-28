@@ -3,9 +3,9 @@ from collections import Counter
 from pathlib import Path
 
 from still_in_force.eval.rag_baseline import BM25Retriever, answer_with_rag_baseline
-from still_in_force.eval.run_eval import run_benchmark
+from still_in_force.eval.run_eval import _is_rag_correct, _is_relate_correct, run_benchmark
 from still_in_force.ingest.build_graph import build_store_from_records
-from still_in_force.models import ADRecord, PartCondition, ServiceBulletinRef, SupersessionRef, Verdict
+from still_in_force.models import ADRecord, ComplianceFinding, ComplianceReport, PartCondition, ServiceBulletinRef, SupersessionRef, Verdict
 
 
 def test_rag_baseline_fails_supersession_and_eval_harness_scores_both(tmp_path: Path):
@@ -91,6 +91,53 @@ def test_gold_questions_schema_and_distribution():
         assert isinstance(q["prompt"], str) and q["prompt"].strip()
         assert isinstance(q["as_of"], str) and len(q["as_of"]) == 10
         assert q["expected_verdict"] in valid_verdicts
-        assert "expected_ad" in q
-        assert q["expected_ad"] is None or isinstance(q["expected_ad"], str)
+        assert "expected_ad" in q or "expected_ads" in q
+        if "expected_ad" in q:
+            assert q["expected_ad"] is None or (isinstance(q["expected_ad"], str) and q["expected_ad"].strip())
+        if "expected_ads" in q:
+            assert isinstance(q["expected_ads"], list) and all(isinstance(x, str) and x.strip() for x in q["expected_ads"])
+        if q["expected_verdict"] != "UNKNOWN":
+            has_ad = bool(q.get("expected_ad"))
+            has_ads = bool(q.get("expected_ads"))
+            assert has_ad or has_ads, f"{q['id']} has {q['expected_verdict']} without expected_ad/expected_ads"
         assert any(q.get(k) for k in ("model", "part", "ad_number"))
+
+
+def test_eval_scoring_supports_expected_ads_and_rejects_non_unknown_wildcards():
+    rep_active = ComplianceReport(
+        query_model="Lycoming O-360",
+        query_part=None,
+        as_of="2026-11-28",
+        overall_verdict=Verdict.ACTIVE,
+        findings=[
+            ComplianceFinding(Verdict.ACTIVE, "2026-04-11"),
+            ComplianceFinding(Verdict.ACTIVE, "2024-10-01"),
+        ],
+    )
+    rep_unknown = ComplianceReport(
+        query_model="PT6A",
+        query_part=None,
+        as_of="2026-11-28",
+        overall_verdict=Verdict.UNKNOWN,
+        findings=[ComplianceFinding(Verdict.UNKNOWN, None)],
+    )
+
+    # Disallow null wildcard on ACTIVE questions
+    q_null_active = {"expected_verdict": "ACTIVE", "expected_ad": None}
+    assert _is_relate_correct(q_null_active, rep_active) is False
+    assert _is_rag_correct(q_null_active, {"predicted_verdict": "ACTIVE", "predicted_ad": "2026-04-11"}) is False
+
+    # Allow null on UNKNOWN questions
+    q_unknown = {"expected_verdict": "UNKNOWN", "expected_ad": None}
+    assert _is_relate_correct(q_unknown, rep_unknown) is True
+    assert _is_rag_correct(q_unknown, {"predicted_verdict": "UNKNOWN", "predicted_ad": None}) is True
+
+    # Support expected_ads list
+    q_list = {"expected_verdict": "ACTIVE", "expected_ads": ["2026-04-11", "2024-10-01"]}
+    assert _is_relate_correct(q_list, rep_active) is True
+    assert _is_rag_correct(q_list, {"predicted_verdict": "ACTIVE", "predicted_ad": "2026-04-11"}) is True
+    assert _is_rag_correct(q_list, {"predicted_verdict": "ACTIVE", "predicted_ad": "1999-01-01"}) is False
+
+    # Reject if expected_ads includes an AD not found by Relate
+    q_missing = {"expected_verdict": "ACTIVE", "expected_ads": ["2026-04-11", "2025-99-99"]}
+    assert _is_relate_correct(q_missing, rep_active) is False
