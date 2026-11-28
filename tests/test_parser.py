@@ -1,0 +1,194 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from still_in_force.ingest.audit_g1 import build_g1_audit_sample
+from still_in_force.ingest.parser import (
+    normalize_ad_number,
+    parse_ad_xml,
+    parse_manifest_corpus,
+)
+
+
+def test_normalize_ad_number():
+    assert normalize_ad_number("AD 2026-04-11") == "2026-04-11"
+    assert normalize_ad_number("2024-21-02R1") == "2024-21-02R1"
+    assert normalize_ad_number("AD 98-02-08") == "1998-02-08"
+    assert normalize_ad_number("AD 05-12-03") == "2005-12-03"
+
+
+def test_parse_real_ad_2026_04_11_extracts_supersedes_parts_and_cutoff():
+    xml_path = Path(__file__).parent / "fixtures" / "ad_2026_04_11.xml"
+    meta = {
+        "document_number": "2026-04281",
+        "publication_date": "2026-03-04",
+        "html_url": "https://www.federalregister.gov/documents/2026/03/04/2026-04281/airworthiness-directives-lycoming-engines",
+        "query_term": "Lycoming",
+    }
+    rec = parse_ad_xml(xml_path.read_text(encoding="utf-8"), meta)
+    assert rec is not None
+    assert rec.number == "2026-04-11"
+    assert rec.effective_date == "2026-04-08"
+    assert rec.manufacturer == "Lycoming"
+    assert any(
+        ref.target_ad == "2024-21-02"
+        and ref.relation_type == "SUPERSEDES"
+        and ref.evidence_clause
+        and ref.source_url == meta["html_url"]
+        for ref in rec.supersession_refs
+    )
+    assert all(ref.relation_type == "SUPERSEDES" for ref in rec.supersession_refs)
+    sbs = {sb.sb_id for sb in rec.service_bulletins}
+    assert {"Lycoming MSB 480F", "Lycoming MSB 630B", "Lycoming MSB 632B"}.issubset(sbs)
+    pns = {p.pn for p in rec.part_conditions}
+    assert "LW-13923" in pns
+    assert "LW-11750" in pns
+    assert rec.missing_field_hint is not None
+    for part in rec.part_conditions:
+        assert part.source_url == meta["html_url"]
+    for sb in rec.service_bulletins:
+        assert sb.source_url == meta["html_url"]
+        assert sb.evidence_clause
+    for amoc in rec.amoc_refs:
+        assert amoc.source_url == meta["html_url"]
+        assert amoc.evidence_clause
+
+
+def test_parse_synthetic_sb_amoc_and_audit_sampler():
+    xml = """<RULE><PREAMB>
+      <DEPDOC>[Docket No. FAA-2026-0001; Amendment 39-23999; AD 2026-22-13]</DEPDOC>
+      <SUBJECT>Airworthiness Directives; Lycoming Engines</SUBJECT>
+      <EFFDATE><P>This AD is effective November 9, 2026.</P></EFFDATE>
+      <SUM><P>The FAA is superseding AD 2015-19-07 for Lycoming O-360 and IO-360 series engines.</P></SUM>
+    </PREAMB><SUPLINF><REGTEXT>
+      <P>2026-22-13 Lycoming Engines: Amendment 39-23999.</P>
+      <P>(a) Effective Date: This AD is effective November 9, 2026.</P>
+      <P>(b) Affected ADs: This AD replaces AD 2015-19-07 (Amendment 39-18274).</P>
+      <P>(c) Applicability: Applies to Lycoming O-360-A1A and IO-360-B1E engines with piston pin P/N LW-13445 installed on or after January 7, 2021.</P>
+      <P>(g) Required Actions: Inspect per Lycoming Mandatory Service Bulletin (MSB) No. 667A.</P>
+      <P>(i) Alternative Methods of Compliance (AMOCs): The Manager, East Certification Branch, FAA, has the authority to approve AMOCs for this AD.</P>
+    </REGTEXT></SUPLINF></RULE>"""
+    rec = parse_ad_xml(
+        xml,
+        {
+            "document_number": "2026-22785",
+            "publication_date": "2026-11-09",
+            "html_url": "https://fr.example/22785",
+            "query_term": "Lycoming",
+        },
+    )
+    assert rec is not None
+    assert rec.number == "2026-22-13"
+    assert rec.effective_date == "2026-11-09"
+    assert "Lycoming O-360" in rec.models
+    assert "Lycoming IO-360" in rec.models
+    assert any(sb.sb_id == "Lycoming MSB 667A" for sb in rec.service_bulletins)
+    assert any(
+        p.pn == "LW-13445" and p.cutoff_date == "2021-01-07" and p.condition_field == "installed_at"
+        for p in rec.part_conditions
+    )
+    assert any("East Certification Branch" in a.approving_office for a in rec.amoc_refs)
+
+    sample = build_g1_audit_sample([rec], sample_size=1)
+    assert len(sample) == 1 and sample[0]["ad_number"] == "2026-22-13"
+
+
+def test_parse_amends_rescinds_and_continental_models():
+    xml = """<RULE><PREAMB>
+      <DEPDOC>[Docket No. FAA-2025-0010; Amendment 39-23001; AD 2025-10-05]</DEPDOC>
+      <SUBJECT>Airworthiness Directives; Continental Aerospace Technologies, Inc. Engines</SUBJECT>
+      <EFFDATE><P>This AD is effective 06/15/2025.</P></EFFDATE>
+      <SUM><P>This AD amends AD 2023-08-02 and rescinds AD 2021-04-09 for Continental IO-550-N and TSIO-520-BE engines.</P></SUM>
+    </PREAMB><SUPLINF><REGTEXT>
+      <P>Applies to Continental IO-550-N and TSIO-520-BE engines per Continental Service Bulletin SB23-01.</P>
+    </REGTEXT></SUPLINF></RULE>"""
+    meta = {
+        "document_number": "2025-10001",
+        "publication_date": "2025-05-01",
+        "html_url": "https://fr.example/2025-10001",
+        "query_term": "Continental",
+    }
+    rec = parse_ad_xml(xml, meta)
+    assert rec is not None
+    assert rec.manufacturer == "Continental"
+    assert rec.effective_date == "2025-06-15"
+    assert "Continental IO-550" in rec.models
+    assert "Continental TSIO-520" in rec.models
+    rels = {(r.relation_type, r.target_ad) for r in rec.supersession_refs}
+    assert ("AMENDS", "2023-08-02") in rels
+    assert ("RESCINDS", "2021-04-09") in rels
+    assert all(r.source_url == meta["html_url"] and r.evidence_clause for r in rec.supersession_refs)
+    assert any(sb.sb_id == "Continental SB SB23-01" for sb in rec.service_bulletins)
+
+
+def test_parse_manifest_corpus_deduplicates_and_stratifies_sample(tmp_path: Path):
+    xml_dir = tmp_path / "xml"
+    xml_dir.mkdir(parents=True)
+    xml_v1 = """<RULE><PREAMB>
+      <DEPDOC>[AD 2026-01-01]</DEPDOC>
+      <SUBJECT>Airworthiness Directives; Lycoming Engines</SUBJECT>
+      <EFFDATE><P>Effective January 10, 2026.</P></EFFDATE>
+      <SUM><P>Applies to Lycoming O-320 engines.</P></SUM>
+    </PREAMB><SUPLINF><REGTEXT><P>Original.</P></REGTEXT></SUPLINF></RULE>"""
+    xml_v2 = """<RULE><PREAMB>
+      <DEPDOC>[AD 2026-01-01]</DEPDOC>
+      <SUBJECT>Airworthiness Directives; Lycoming Engines</SUBJECT>
+      <EFFDATE><P>Effective January 10, 2026.</P></EFFDATE>
+      <SUM><P>Corrected notice. Supersedes AD 2020-01-02 for Lycoming O-320 engines.</P></SUM>
+    </PREAMB><SUPLINF><REGTEXT><P>Correction.</P></REGTEXT></SUPLINF></RULE>"""
+    xml_other = """<RULE><PREAMB>
+      <DEPDOC>[AD 2026-02-02]</DEPDOC>
+      <SUBJECT>Airworthiness Directives; Continental Engines</SUBJECT>
+      <EFFDATE><P>Effective February 15, 2026.</P></EFFDATE>
+      <SUM><P>Applies to Continental O-470 engines.</P></SUM>
+    </PREAMB><SUPLINF><REGTEXT><P>Inspection required.</P></REGTEXT></SUPLINF></RULE>"""
+    xml_non_ad = """<RULE><PREAMB><SUBJECT>Not an AD</SUBJECT></PREAMB></RULE>"""
+
+    (xml_dir / "v1.xml").write_text(xml_v1, encoding="utf-8")
+    (xml_dir / "v2.xml").write_text(xml_v2, encoding="utf-8")
+    (xml_dir / "other.xml").write_text(xml_other, encoding="utf-8")
+    (xml_dir / "non_ad.xml").write_text(xml_non_ad, encoding="utf-8")
+
+    manifest = {
+        "documents": [
+            {
+                "document_number": "2026-0001",
+                "publication_date": "2026-01-02",
+                "html_url": "https://fr.example/v1",
+                "query_term": "Lycoming",
+                "xml_relpath": "xml/v1.xml",
+            },
+            {
+                "document_number": "2026-0002",
+                "publication_date": "2026-01-20",
+                "html_url": "https://fr.example/v2",
+                "query_term": "Lycoming",
+                "xml_relpath": "xml/v2.xml",
+            },
+            {
+                "document_number": "2026-0003",
+                "publication_date": "2026-02-01",
+                "html_url": "https://fr.example/other",
+                "query_term": "Continental",
+                "xml_relpath": "xml/other.xml",
+            },
+            {
+                "document_number": "2026-0004",
+                "publication_date": "2026-02-02",
+                "html_url": "https://fr.example/non_ad",
+                "query_term": "Lycoming",
+                "xml_relpath": "xml/non_ad.xml",
+            },
+        ]
+    }
+    (tmp_path / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+    recs = parse_manifest_corpus(tmp_path)
+    assert [r.number for r in recs] == ["2026-02-02", "2026-01-01"]
+    assert recs[1].source_url == "https://fr.example/v2"
+    assert len(recs[1].supersession_refs) == 1
+
+    sample = build_g1_audit_sample(recs, sample_size=2, seed=42)
+    assert len(sample) == 2
+    assert {item["ad_number"] for item in sample} == {"2026-01-01", "2026-02-02"}
