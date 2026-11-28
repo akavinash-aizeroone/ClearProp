@@ -1,0 +1,168 @@
+from __future__ import annotations
+
+import argparse
+import json
+from dataclasses import asdict
+from pathlib import Path
+from typing import Callable, Sequence
+
+from still_in_force import SAFETY_DISCLAIMER
+from still_in_force.engine import check_compliance, trace_ad
+from still_in_force.eval.rag_baseline import BM25Retriever, answer_with_rag_baseline
+from still_in_force.relate_client import RelateClient
+
+_INFO_QUERY = (
+    "OPTIONAL MATCH (a:AD) WITH count(a) AS ads "
+    "OPTIONAL MATCH ()-[s:SUPERSEDES]->() WITH ads, count(s) AS supersedes "
+    "OPTIONAL MATCH (m:EngineModel) WITH ads, supersedes, count(m) AS models "
+    "OPTIONAL MATCH (p:Part) RETURN ads, supersedes, models, count(p) AS parts"
+)
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    """Construct the CLI argument parser and its subcommands."""
+    ap = argparse.ArgumentParser(
+        prog="still-in-force",
+        description="FAA AD supersession & compliance graph on Relate",
+    )
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p_check = sub.add_parser("check", help="Check active AD compliance with explicit INCOMPLETE/UNKNOWN refusal")
+    p_check.add_argument("--db", type=Path, default=Path("data/still_in_force.rl"))
+    p_check.add_argument("--model", default=None)
+    p_check.add_argument("--part", default=None)
+    p_check.add_argument("--ad", dest="ad_number", default=None)
+    p_check.add_argument("--installed-at", default=None)
+    p_check.add_argument("--shipped-at", default=None)
+    p_check.add_argument("--serial-number", default=None)
+    p_check.add_argument("--as-of", default="2026-11-28")
+    p_check.add_argument("--json", action="store_true")
+
+    p_trace = sub.add_parser("trace", help="Trace supersession ancestry, SBs, parts, and AMOCs for an AD")
+    p_trace.add_argument("--db", type=Path, default=Path("data/still_in_force.rl"))
+    p_trace.add_argument("--ad", required=True)
+    p_trace.add_argument("--json", action="store_true")
+
+    p_cmp = sub.add_parser("compare", help="Compare top-5 RAG baseline vs Relate graph traversal on a gold question")
+    p_cmp.add_argument("--db", type=Path, default=Path("data/still_in_force.rl"))
+    p_cmp.add_argument("--questions", type=Path, default=Path("eval/gold_questions.json"))
+    p_cmp.add_argument("--corpus", type=Path, default=Path("data/eval_corpus.jsonl"))
+    p_cmp.add_argument("--question-id", required=True)
+
+    p_info = sub.add_parser("info", help="Print graph node/edge counts inside the .rl store")
+    p_info.add_argument("--db", type=Path, default=Path("data/still_in_force.rl"))
+
+    return ap
+
+
+def _handle_check(args: argparse.Namespace, client: RelateClient) -> int:
+    """Execute the `check` subcommand and render JSON or human-readable output."""
+    rep = check_compliance(
+        client,
+        model=args.model,
+        part=args.part,
+        ad_number=args.ad_number,
+        installed_at=args.installed_at,
+        shipped_at=args.shipped_at,
+        serial_number=args.serial_number,
+        as_of=args.as_of,
+    )
+    payload = asdict(rep)
+    payload["overall_verdict"] = rep.overall_verdict.value
+    payload["disclaimer"] = SAFETY_DISCLAIMER
+    for finding in payload["findings"]:
+        finding["verdict"] = finding["verdict"].value if hasattr(finding["verdict"], "value") else finding["verdict"]
+
+    if args.json:
+        print(json.dumps(payload, indent=2))
+        return 0
+
+    print(f"[{rep.overall_verdict.value}] As-Of {rep.as_of} | model={rep.query_model} | part={rep.query_part}")
+    for finding in rep.findings:
+        print(f"  - AD {finding.ad_number} ({finding.verdict.value}): {finding.reason}")
+        if finding.missing_field:
+            print(f"    MISSING INPUT REQUIRED: {finding.missing_field}")
+        if finding.source_url:
+            print(f"    Source: {finding.source_url}")
+    print(f"Disclaimer: {SAFETY_DISCLAIMER}")
+    return 0
+
+
+def _handle_trace(args: argparse.Namespace, client: RelateClient) -> int:
+    """Execute the `trace` subcommand and render AD provenance or not-found status."""
+    tr = {**trace_ad(client, args.ad), "disclaimer": SAFETY_DISCLAIMER}
+    if args.json:
+        print(json.dumps(tr, indent=2))
+        return 0 if tr.get("found") else 1
+
+    if not tr.get("found"):
+        print(f"AD {args.ad} not found in corpus.")
+        print(f"Disclaimer: {SAFETY_DISCLAIMER}")
+        return 1
+
+    print(f"AD {tr['ad_number']} (Effective {tr['effective']}) — {tr['title']}")
+    print(f"  Supersedes chain: {tr['supersedes_chain']}")
+    print(f"  Superseded by   : {tr['superseded_by_chain']}")
+    print(f"  Models          : {tr['models']}")
+    print(f"  Service Bull.   : {tr['service_bulletins']}")
+    print(f"  Parts           : {tr['parts']}")
+    print(f"  Source          : {tr['source_url']}")
+    print(f"Disclaimer: {SAFETY_DISCLAIMER}")
+    return 0
+
+
+def _handle_compare(args: argparse.Namespace, client: RelateClient) -> int:
+    """Execute the `compare` subcommand comparing BM25 RAG vs Relate graph traversal."""
+    questions = json.loads(args.questions.read_text(encoding="utf-8"))
+    question = next((item for item in questions if item["id"] == args.question_id), None)
+    if not question:
+        print(f"Unknown question id: {args.question_id}")
+        return 1
+
+    rag = answer_with_rag_baseline(question["prompt"], BM25Retriever(args.corpus))
+    rep = check_compliance(
+        client,
+        model=question.get("model"),
+        part=question.get("part"),
+        ad_number=question.get("ad_number"),
+        installed_at=question.get("installed_at"),
+        shipped_at=question.get("shipped_at"),
+        serial_number=question.get("serial_number"),
+        as_of=question.get("as_of", "2026-11-28"),
+    )
+    payload = {
+        "question": question,
+        "rag_top5": rag,
+        "relate_verdict": rep.overall_verdict.value,
+        "relate_ads": [finding.ad_number for finding in rep.findings],
+        "disclaimer": SAFETY_DISCLAIMER,
+    }
+    print(json.dumps(payload, indent=2))
+    return 0
+
+
+def _handle_info(args: argparse.Namespace, client: RelateClient) -> int:
+    """Execute the `info` subcommand returning node and edge counts in the `.rl` store."""
+    rows = client.execute(_INFO_QUERY)[0]["rows"]
+    counts = rows[0] if rows else {"ads": 0, "supersedes": 0, "models": 0, "parts": 0}
+    size_bytes = args.db.stat().st_size if args.db.exists() else 0
+    print(json.dumps({"db": str(args.db), "size_bytes": size_bytes, **counts}, indent=2))
+    return 0
+
+
+_HANDLERS: dict[str, Callable[[argparse.Namespace, RelateClient], int]] = {
+    "check": _handle_check,
+    "trace": _handle_trace,
+    "compare": _handle_compare,
+    "info": _handle_info,
+}
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """CLI entry point for `still-in-force` subcommands (`check`, `trace`, `compare`, `info`)."""
+    args = _build_parser().parse_args(argv)
+    handler = _HANDLERS.get(args.cmd)
+    if handler is None:
+        return 1
+    client = RelateClient(args.db)
+    return handler(args, client)
