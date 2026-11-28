@@ -1,0 +1,984 @@
+{
+  "total_questions": 30,
+  "relate_correct": 30,
+  "relate_accuracy": 1.0,
+  "rag_correct": 5,
+  "rag_accuracy": 0.1667,
+  "by_category": {
+    "supersession_trap": {
+      "total": 10,
+      "relate_ok": 10,
+      "rag_ok": 4,
+      "relate_accuracy": 1.0,
+      "rag_accuracy": 0.4
+    },
+    "multihop_sb_part": {
+      "total": 8,
+      "relate_ok": 8,
+      "rag_ok": 0,
+      "relate_accuracy": 1.0,
+      "rag_accuracy": 0.0
+    },
+    "as_of_historical": {
+      "total": 6,
+      "relate_ok": 6,
+      "rag_ok": 1,
+      "relate_accuracy": 1.0,
+      "rag_accuracy": 0.1667
+    },
+    "epistemic_refusal": {
+      "total": 6,
+      "relate_ok": 6,
+      "rag_ok": 0,
+      "relate_accuracy": 1.0,
+      "rag_accuracy": 0.0
+    }
+  },
+  "error_breakdown": {
+    "relate_error_count": 0,
+    "rag_error_count": 25,
+    "relate_errors_by_category": {},
+    "rag_errors_by_category": {
+      "supersession_trap": 6,
+      "multihop_sb_part": 8,
+      "as_of_historical": 5,
+      "epistemic_refusal": 6
+    },
+    "relate_errors": [],
+    "rag_errors": [
+      {
+        "id": "Q01",
+        "category": "supersession_trap",
+        "expected_verdict": "ACTIVE",
+        "expected_ad": "2026-04-11",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2024-21-02"
+      },
+      {
+        "id": "Q02",
+        "category": "supersession_trap",
+        "expected_verdict": "SUPERSEDED",
+        "expected_ad": "2024-21-02",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2026-04-11"
+      },
+      {
+        "id": "Q03",
+        "category": "supersession_trap",
+        "expected_verdict": "SUPERSEDED",
+        "expected_ad": "2024-21-02",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2026-04-11"
+      },
+      {
+        "id": "Q05",
+        "category": "supersession_trap",
+        "expected_verdict": "ACTIVE",
+        "expected_ad": null,
+        "expected_ads": [
+          "2023-09-09",
+          "2022-16-03",
+          "2015-19-07",
+          "2015-02-07",
+          "2013-22-23",
+          "2012-19-01",
+          "2009-26-12",
+          "2007-04-19R1",
+          "2007-04-19",
+          "2006-12-07",
+          "2006-10-21",
+          "2005-19-11",
+          "2005-12-06",
+          "2003-14-03",
+          "2002-19-03",
+          "2002-12-07"
+        ],
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2004-05-24"
+      },
+      {
+        "id": "Q06",
+        "category": "supersession_trap",
+        "expected_verdict": "ACTIVE",
+        "expected_ad": null,
+        "expected_ads": [
+          "2022-16-03",
+          "2009-26-12",
+          "2007-04-19R1",
+          "2007-04-19",
+          "2006-12-07",
+          "2005-11-05",
+          "2004-10-14",
+          "2002-12-07"
+        ],
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2026-22-13"
+      },
+      {
+        "id": "Q10",
+        "category": "supersession_trap",
+        "expected_verdict": "ACTIVE",
+        "expected_ad": "2026-04-11",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2024-21-02"
+      },
+      {
+        "id": "Q11",
+        "category": "multihop_sb_part",
+        "expected_verdict": "ACTIVE",
+        "expected_ad": "2026-04-11",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2024-21-02"
+      },
+      {
+        "id": "Q12",
+        "category": "multihop_sb_part",
+        "expected_verdict": "ACTIVE",
+        "expected_ad": "2026-04-11",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2003-14-03"
+      },
+      {
+        "id": "Q13",
+        "category": "multihop_sb_part",
+        "expected_verdict": "ACTIVE",
+        "expected_ad": "2026-04-11",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2003-14-03"
+      },
+      {
+        "id": "Q14",
+        "category": "multihop_sb_part",
+        "expected_verdict": "EXEMPT",
+        "expected_ad": "2026-04-11",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2026-04-11"
+      },
+      {
+        "id": "Q15",
+        "category": "multihop_sb_part",
+        "expected_verdict": "EXEMPT",
+        "expected_ad": "2026-04-11",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2026-04-11"
+      },
+      {
+        "id": "Q16",
+        "category": "multihop_sb_part",
+        "expected_verdict": "ACTIVE",
+        "expected_ad": "2026-04-11",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2003-14-03"
+      },
+      {
+        "id": "Q17",
+        "category": "multihop_sb_part",
+        "expected_verdict": "EXEMPT",
+        "expected_ad": "2026-04-11",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2003-14-03"
+      },
+      {
+        "id": "Q18",
+        "category": "multihop_sb_part",
+        "expected_verdict": "ACTIVE",
+        "expected_ad": null,
+        "expected_ads": [
+          "2022-16-03",
+          "2015-19-07",
+          "2015-02-07",
+          "2012-19-01",
+          "2009-26-12",
+          "2007-04-19R1",
+          "2007-04-19",
+          "2009-22-03",
+          "2006-12-07",
+          "2006-10-21",
+          "2006-06-16",
+          "2005-19-11",
+          "2004-25-22"
+        ],
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2003-14-03"
+      },
+      {
+        "id": "Q19",
+        "category": "as_of_historical",
+        "expected_verdict": "ACTIVE",
+        "expected_ad": "2024-21-02",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2026-04-11"
+      },
+      {
+        "id": "Q20",
+        "category": "as_of_historical",
+        "expected_verdict": "SUPERSEDED",
+        "expected_ad": "2024-21-02",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2026-04-11"
+      },
+      {
+        "id": "Q21",
+        "category": "as_of_historical",
+        "expected_verdict": "EXEMPT",
+        "expected_ad": "2024-21-02",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2026-04-11"
+      },
+      {
+        "id": "Q23",
+        "category": "as_of_historical",
+        "expected_verdict": "ACTIVE",
+        "expected_ad": null,
+        "expected_ads": [
+          "2009-26-12",
+          "2007-04-19R1",
+          "2007-04-19",
+          "2006-12-07",
+          "2005-11-05",
+          "2004-10-14",
+          "2002-12-07"
+        ],
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2003-14-03"
+      },
+      {
+        "id": "Q24",
+        "category": "as_of_historical",
+        "expected_verdict": "ACTIVE",
+        "expected_ad": null,
+        "expected_ads": [
+          "2014-05-29",
+          "2012-10-13",
+          "2011-27-04",
+          "2009-19-07",
+          "2009-19-06",
+          "2007-08-04",
+          "2004-08-10",
+          "2000-23-21"
+        ],
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2003-14-03"
+      },
+      {
+        "id": "Q25",
+        "category": "epistemic_refusal",
+        "expected_verdict": "INCOMPLETE",
+        "expected_ad": "2026-04-11",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2026-04-11"
+      },
+      {
+        "id": "Q26",
+        "category": "epistemic_refusal",
+        "expected_verdict": "INCOMPLETE",
+        "expected_ad": "2026-04-11",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2026-04-11"
+      },
+      {
+        "id": "Q27",
+        "category": "epistemic_refusal",
+        "expected_verdict": "INCOMPLETE",
+        "expected_ad": "2026-04-11",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2026-04-11"
+      },
+      {
+        "id": "Q28",
+        "category": "epistemic_refusal",
+        "expected_verdict": "UNKNOWN",
+        "expected_ad": null,
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2003-14-03"
+      },
+      {
+        "id": "Q29",
+        "category": "epistemic_refusal",
+        "expected_verdict": "UNKNOWN",
+        "expected_ad": null,
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2006-09-13"
+      },
+      {
+        "id": "Q30",
+        "category": "epistemic_refusal",
+        "expected_verdict": "UNKNOWN",
+        "expected_ad": null,
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2003-14-03"
+      }
+    ]
+  },
+  "details": [
+    {
+      "id": "Q01",
+      "category": "supersession_trap",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": "2026-04-11",
+      "expected_ads": null,
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2026-04-11"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2024-21-02",
+      "rag_correct": false
+    },
+    {
+      "id": "Q02",
+      "category": "supersession_trap",
+      "expected_verdict": "SUPERSEDED",
+      "expected_ad": "2024-21-02",
+      "expected_ads": null,
+      "relate_verdict": "SUPERSEDED",
+      "relate_ads": [
+        "2024-21-02"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2026-04-11",
+      "rag_correct": false
+    },
+    {
+      "id": "Q03",
+      "category": "supersession_trap",
+      "expected_verdict": "SUPERSEDED",
+      "expected_ad": "2024-21-02",
+      "expected_ads": null,
+      "relate_verdict": "SUPERSEDED",
+      "relate_ads": [
+        "2024-21-02"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2026-04-11",
+      "rag_correct": false
+    },
+    {
+      "id": "Q04",
+      "category": "supersession_trap",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": null,
+      "expected_ads": [
+        "2022-16-03",
+        "2012-19-01",
+        "2009-26-12",
+        "2007-04-19R1",
+        "2007-04-19",
+        "2009-22-03",
+        "2006-12-07",
+        "2006-10-21",
+        "2006-06-16",
+        "2005-19-11",
+        "2004-10-14",
+        "2002-12-07",
+        "2000-04-10"
+      ],
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2026-04-11",
+        "2022-16-03",
+        "2020-25-12",
+        "2012-19-01",
+        "2009-26-12",
+        "2007-04-19R1",
+        "2007-04-19",
+        "2009-22-03",
+        "2006-12-07",
+        "2006-10-21",
+        "2006-06-16",
+        "2005-19-11",
+        "2004-10-14",
+        "2002-12-07",
+        "2000-04-10"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2005-19-11",
+      "rag_correct": true
+    },
+    {
+      "id": "Q05",
+      "category": "supersession_trap",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": null,
+      "expected_ads": [
+        "2023-09-09",
+        "2022-16-03",
+        "2015-19-07",
+        "2015-02-07",
+        "2013-22-23",
+        "2012-19-01",
+        "2009-26-12",
+        "2007-04-19R1",
+        "2007-04-19",
+        "2006-12-07",
+        "2006-10-21",
+        "2005-19-11",
+        "2005-12-06",
+        "2003-14-03",
+        "2002-19-03",
+        "2002-12-07"
+      ],
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2026-22-13",
+        "2026-04-11",
+        "2023-09-09",
+        "2022-16-03",
+        "2015-19-07",
+        "2015-02-07",
+        "2013-22-23",
+        "2012-19-01",
+        "2009-26-12",
+        "2007-04-19R1",
+        "2007-04-19",
+        "2006-12-07",
+        "2006-10-21",
+        "2005-19-11",
+        "2005-12-06",
+        "2004-05-24",
+        "2003-14-03",
+        "2002-19-03",
+        "2002-12-07"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2004-05-24",
+      "rag_correct": false
+    },
+    {
+      "id": "Q06",
+      "category": "supersession_trap",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": null,
+      "expected_ads": [
+        "2022-16-03",
+        "2009-26-12",
+        "2007-04-19R1",
+        "2007-04-19",
+        "2006-12-07",
+        "2005-11-05",
+        "2004-10-14",
+        "2002-12-07"
+      ],
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2026-22-13",
+        "2026-04-11",
+        "2022-16-03",
+        "2009-26-12",
+        "2007-04-19R1",
+        "2007-04-19",
+        "2006-12-07",
+        "2005-11-05",
+        "2004-10-14",
+        "2002-12-07"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2026-22-13",
+      "rag_correct": false
+    },
+    {
+      "id": "Q07",
+      "category": "supersession_trap",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": null,
+      "expected_ads": [
+        "2023-17-04",
+        "2023-05-16",
+        "2014-05-29",
+        "2012-10-13",
+        "2011-27-04",
+        "2009-19-07",
+        "2009-19-06",
+        "2007-08-04",
+        "2004-08-10",
+        "2000-23-21"
+      ],
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2023-17-04",
+        "2023-05-16",
+        "2023-02-12",
+        "2020-16-11",
+        "2014-05-29",
+        "2012-10-13",
+        "2011-27-04",
+        "2009-19-07",
+        "2009-19-06",
+        "2007-16-10",
+        "2007-08-04",
+        "2004-08-10",
+        "2000-23-21"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2009-19-07",
+      "rag_correct": true
+    },
+    {
+      "id": "Q08",
+      "category": "supersession_trap",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": null,
+      "expected_ads": [
+        "2023-17-04",
+        "2023-05-16",
+        "2009-19-07",
+        "2009-19-06",
+        "2000-23-21"
+      ],
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2023-17-04",
+        "2023-05-16",
+        "2023-02-12",
+        "2009-19-07",
+        "2009-19-06",
+        "2000-23-21"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2009-19-07",
+      "rag_correct": true
+    },
+    {
+      "id": "Q09",
+      "category": "supersession_trap",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": null,
+      "expected_ads": [
+        "2023-17-04",
+        "2023-05-16",
+        "2018-06-11",
+        "2014-05-29",
+        "2012-10-13",
+        "2009-19-07",
+        "2009-19-06",
+        "2007-08-04",
+        "2004-08-10",
+        "2000-23-21"
+      ],
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2023-17-04",
+        "2023-05-16",
+        "2023-02-12",
+        "2020-16-11",
+        "2018-06-11",
+        "2014-05-29",
+        "2012-10-52",
+        "2012-10-13",
+        "2009-19-07",
+        "2009-19-06",
+        "2007-16-10",
+        "2007-08-04",
+        "2004-08-10",
+        "2000-23-21"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2009-19-07",
+      "rag_correct": true
+    },
+    {
+      "id": "Q10",
+      "category": "supersession_trap",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": "2026-04-11",
+      "expected_ads": null,
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2026-04-11"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2024-21-02",
+      "rag_correct": false
+    },
+    {
+      "id": "Q11",
+      "category": "multihop_sb_part",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": "2026-04-11",
+      "expected_ads": null,
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2026-04-11"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2024-21-02",
+      "rag_correct": false
+    },
+    {
+      "id": "Q12",
+      "category": "multihop_sb_part",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": "2026-04-11",
+      "expected_ads": null,
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2026-04-11"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2003-14-03",
+      "rag_correct": false
+    },
+    {
+      "id": "Q13",
+      "category": "multihop_sb_part",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": "2026-04-11",
+      "expected_ads": null,
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2026-04-11"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2003-14-03",
+      "rag_correct": false
+    },
+    {
+      "id": "Q14",
+      "category": "multihop_sb_part",
+      "expected_verdict": "EXEMPT",
+      "expected_ad": "2026-04-11",
+      "expected_ads": null,
+      "relate_verdict": "EXEMPT",
+      "relate_ads": [
+        "2026-04-11"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2026-04-11",
+      "rag_correct": false
+    },
+    {
+      "id": "Q15",
+      "category": "multihop_sb_part",
+      "expected_verdict": "EXEMPT",
+      "expected_ad": "2026-04-11",
+      "expected_ads": null,
+      "relate_verdict": "EXEMPT",
+      "relate_ads": [
+        "2026-04-11"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2026-04-11",
+      "rag_correct": false
+    },
+    {
+      "id": "Q16",
+      "category": "multihop_sb_part",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": "2026-04-11",
+      "expected_ads": null,
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2026-04-11"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2003-14-03",
+      "rag_correct": false
+    },
+    {
+      "id": "Q17",
+      "category": "multihop_sb_part",
+      "expected_verdict": "EXEMPT",
+      "expected_ad": "2026-04-11",
+      "expected_ads": null,
+      "relate_verdict": "EXEMPT",
+      "relate_ads": [
+        "2026-04-11"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2003-14-03",
+      "rag_correct": false
+    },
+    {
+      "id": "Q18",
+      "category": "multihop_sb_part",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": null,
+      "expected_ads": [
+        "2022-16-03",
+        "2015-19-07",
+        "2015-02-07",
+        "2012-19-01",
+        "2009-26-12",
+        "2007-04-19R1",
+        "2007-04-19",
+        "2009-22-03",
+        "2006-12-07",
+        "2006-10-21",
+        "2006-06-16",
+        "2005-19-11",
+        "2004-25-22"
+      ],
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2026-04-11",
+        "2022-16-03",
+        "2020-25-12",
+        "2015-19-07",
+        "2015-02-07",
+        "2012-19-01",
+        "2009-26-12",
+        "2007-04-19R1",
+        "2007-04-19",
+        "2009-22-03",
+        "2006-12-07",
+        "2006-10-21",
+        "2006-06-16",
+        "2005-19-11",
+        "2004-25-22"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2003-14-03",
+      "rag_correct": false
+    },
+    {
+      "id": "Q19",
+      "category": "as_of_historical",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": "2024-21-02",
+      "expected_ads": null,
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2024-21-02"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2026-04-11",
+      "rag_correct": false
+    },
+    {
+      "id": "Q20",
+      "category": "as_of_historical",
+      "expected_verdict": "SUPERSEDED",
+      "expected_ad": "2024-21-02",
+      "expected_ads": null,
+      "relate_verdict": "SUPERSEDED",
+      "relate_ads": [
+        "2024-21-02"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2026-04-11",
+      "rag_correct": false
+    },
+    {
+      "id": "Q21",
+      "category": "as_of_historical",
+      "expected_verdict": "EXEMPT",
+      "expected_ad": "2024-21-02",
+      "expected_ads": null,
+      "relate_verdict": "EXEMPT",
+      "relate_ads": [
+        "2024-21-02"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2026-04-11",
+      "rag_correct": false
+    },
+    {
+      "id": "Q22",
+      "category": "as_of_historical",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": "2026-04-11",
+      "expected_ads": null,
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2026-04-11"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2026-04-11",
+      "rag_correct": true
+    },
+    {
+      "id": "Q23",
+      "category": "as_of_historical",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": null,
+      "expected_ads": [
+        "2009-26-12",
+        "2007-04-19R1",
+        "2007-04-19",
+        "2006-12-07",
+        "2005-11-05",
+        "2004-10-14",
+        "2002-12-07"
+      ],
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2009-26-12",
+        "2007-04-19R1",
+        "2007-04-19",
+        "2006-12-07",
+        "2005-11-05",
+        "2004-10-14",
+        "2002-12-07"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2003-14-03",
+      "rag_correct": false
+    },
+    {
+      "id": "Q24",
+      "category": "as_of_historical",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": null,
+      "expected_ads": [
+        "2014-05-29",
+        "2012-10-13",
+        "2011-27-04",
+        "2009-19-07",
+        "2009-19-06",
+        "2007-08-04",
+        "2004-08-10",
+        "2000-23-21"
+      ],
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2020-16-11",
+        "2014-05-29",
+        "2012-10-13",
+        "2011-27-04",
+        "2009-19-07",
+        "2009-19-06",
+        "2007-16-10",
+        "2007-08-04",
+        "2004-08-10",
+        "2000-23-21"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2003-14-03",
+      "rag_correct": false
+    },
+    {
+      "id": "Q25",
+      "category": "epistemic_refusal",
+      "expected_verdict": "INCOMPLETE",
+      "expected_ad": "2026-04-11",
+      "expected_ads": null,
+      "relate_verdict": "INCOMPLETE",
+      "relate_ads": [
+        "2026-04-11"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2026-04-11",
+      "rag_correct": false
+    },
+    {
+      "id": "Q26",
+      "category": "epistemic_refusal",
+      "expected_verdict": "INCOMPLETE",
+      "expected_ad": "2026-04-11",
+      "expected_ads": null,
+      "relate_verdict": "INCOMPLETE",
+      "relate_ads": [
+        "2026-04-11"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2026-04-11",
+      "rag_correct": false
+    },
+    {
+      "id": "Q27",
+      "category": "epistemic_refusal",
+      "expected_verdict": "INCOMPLETE",
+      "expected_ad": "2026-04-11",
+      "expected_ads": null,
+      "relate_verdict": "INCOMPLETE",
+      "relate_ads": [
+        "2026-04-11"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2026-04-11",
+      "rag_correct": false
+    },
+    {
+      "id": "Q28",
+      "category": "epistemic_refusal",
+      "expected_verdict": "UNKNOWN",
+      "expected_ad": null,
+      "expected_ads": null,
+      "relate_verdict": "UNKNOWN",
+      "relate_ads": [
+        null
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2003-14-03",
+      "rag_correct": false
+    },
+    {
+      "id": "Q29",
+      "category": "epistemic_refusal",
+      "expected_verdict": "UNKNOWN",
+      "expected_ad": null,
+      "expected_ads": null,
+      "relate_verdict": "UNKNOWN",
+      "relate_ads": [
+        null
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2006-09-13",
+      "rag_correct": false
+    },
+    {
+      "id": "Q30",
+      "category": "epistemic_refusal",
+      "expected_verdict": "UNKNOWN",
+      "expected_ad": null,
+      "expected_ads": null,
+      "relate_verdict": "UNKNOWN",
+      "relate_ads": [
+        null
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2003-14-03",
+      "rag_correct": false
+    }
+  ]
+}
