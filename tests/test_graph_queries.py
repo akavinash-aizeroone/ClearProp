@@ -141,3 +141,49 @@ def test_part_only_query_and_direct_ad_conditional_eval(tmp_path: Path):
     ad_exempt = check_compliance(client, ad_number="2026-22-13", installed_at="2020-05-01", as_of="2026-11-28")
     assert ad_exempt.overall_verdict == Verdict.EXEMPT
     assert ad_exempt.disclaimer == SAFETY_DISCLAIMER
+
+
+def test_rescinds_traversal_marks_rescinded_ad_superseded(tmp_path: Path):
+    old_ad = ADRecord(
+        "2018-01-01",
+        "2018-1",
+        "2018-02-01",
+        "2018-01-15",
+        "Original O-540 Rule",
+        "Original rule",
+        "Body",
+        "https://fr.example/2018",
+        "Lycoming",
+        ["Lycoming O-540"],
+    )
+    rescinding_ad = ADRecord(
+        "2024-05-01",
+        "2024-1",
+        "2024-03-01",
+        "2024-02-15",
+        "Rescission of 2018-01-01",
+        "Rescinds AD 2018-01-01",
+        "Body",
+        "https://fr.example/2024",
+        "Lycoming",
+        ["Lycoming O-540"],
+        supersession_refs=[
+            SupersessionRef("RESCINDS", "2018-01-01", "Rescinds AD 2018-01-01", "https://fr.example/2024")
+        ],
+    )
+    db = tmp_path / "rescind.rl"
+    build_store_from_records([old_ad, rescinding_ad], db)
+    client = RelateClient(db)
+
+    before = check_compliance(client, ad_number="2018-01-01", as_of="2023-01-01")
+    assert before.overall_verdict == Verdict.ACTIVE
+
+    after = check_compliance(client, ad_number="2018-01-01", as_of="2026-11-28")
+    assert after.overall_verdict == Verdict.SUPERSEDED
+    assert "2024-05-01" in after.findings[0].superseded_by
+
+    model_rep = check_compliance(client, model="Lycoming O-540", as_of="2026-11-28")
+    assert [f.ad_number for f in model_rep.findings] == ["2024-05-01"]
+
+    tr = trace_ad(client, "2018-01-01")
+    assert "2024-05-01" in tr["superseded_by_chain"]

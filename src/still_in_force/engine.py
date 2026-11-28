@@ -79,10 +79,22 @@ def _evaluate_ad_rules(
     shipped_at: str | None,
     serial_number: str | None,
     default_reason: str,
+    missing_hint: str | None = None,
 ) -> tuple[Verdict, str | None, str]:
     """Fetch and aggregate part-level conditional rules for one AD (INCOMPLETE > ACTIVE > EXEMPT)."""
     rules = client.execute(_AD_RULES_QUERY, {"ad": ad_number, "part": part})[0]["rows"]
     if not rules:
+        hint_values = {
+            "installed_at": installed_at,
+            "shipped_at": shipped_at,
+            "serial_number": serial_number,
+        }
+        if missing_hint in hint_values and not hint_values[missing_hint]:
+            return (
+                Verdict.INCOMPLETE,
+                missing_hint,
+                f"AD {ad_number} applicability depends on {missing_hint}; supply {missing_hint} to complete assessment.",
+            )
         return Verdict.ACTIVE, None, default_reason
 
     verdicts = [
@@ -99,6 +111,70 @@ def _evaluate_ad_rules(
         if match is not None:
             return match
     return verdicts[0]
+
+
+def _check_corpus_selectors(
+    client: RelateClient,
+    *,
+    model: str | None,
+    part: str | None,
+    as_of: str,
+    ad_number: str | None = None,
+) -> ComplianceReport | None:
+    """Return an UNKNOWN report if a provided model or part selector is absent from the corpus."""
+    if model:
+        model_exists = client.execute(
+            "MATCH (m:EngineModel) WHERE toLower(m.name) CONTAINS toLower($model) RETURN m.name AS name",
+            {"model": model},
+        )[0]["rows"]
+        if not model_exists:
+            return _make_report(
+                model,
+                part,
+                as_of,
+                Verdict.UNKNOWN,
+                [ComplianceFinding(Verdict.UNKNOWN, ad_number, reason=f"Engine model '{model}' not found in pinned Lycoming/Continental FAA AD corpus.")],
+            )
+
+    if part:
+        part_exists = client.execute("MATCH (p:Part {pn: $part}) RETURN p.pn AS pn", {"part": part})[0]["rows"]
+        if not part_exists:
+            return _make_report(
+                model,
+                part,
+                as_of,
+                Verdict.UNKNOWN,
+                [ComplianceFinding(Verdict.UNKNOWN, ad_number, reason=f"Part P/N '{part}' not found in pinned Lycoming/Continental FAA AD corpus.")],
+            )
+
+    return None
+
+
+def _single_ad_report(
+    model: str | None,
+    part: str | None,
+    as_of: str,
+    verdict: Verdict,
+    row: dict[str, Any],
+    reason: str,
+    *,
+    superseded_by: list[str] | None = None,
+    missing_field: str | None = None,
+) -> ComplianceReport:
+    """Build a single-finding ComplianceReport from an AD metadata row."""
+    finding = ComplianceFinding(
+        verdict,
+        row["ad_number"],
+        row["effective"],
+        superseded_by=superseded_by or [],
+        amended_by=row["amended_by"],
+        service_bulletins=row["service_bulletins"],
+        parts=row["parts"],
+        missing_field=missing_field,
+        reason=reason,
+        source_url=row["source_url"],
+    )
+    return _make_report(model, part, as_of, verdict, [finding])
 
 
 def _check_single_ad(
@@ -135,20 +211,21 @@ def _check_single_ad(
             [ComplianceFinding(Verdict.UNKNOWN, ad_number, reason=f"AD {ad_number} is absent from the pinned Lycoming/Continental FAA corpus.")],
         )
 
+    selector_unknown = _check_corpus_selectors(client, model=model, part=part, as_of=as_of, ad_number=ad_number)
+    if selector_unknown is not None:
+        return selector_unknown
+
     row = rows[0]
     if row["superseded_by"]:
-        finding = ComplianceFinding(
+        return _single_ad_report(
+            model,
+            part,
+            as_of,
             Verdict.SUPERSEDED,
-            row["ad_number"],
-            row["effective"],
+            row,
+            f"AD {row['ad_number']} is superseded/rescinded as of {as_of} by {', '.join(row['superseded_by'])}.",
             superseded_by=row["superseded_by"],
-            amended_by=row["amended_by"],
-            service_bulletins=row["service_bulletins"],
-            parts=row["parts"],
-            reason=f"AD {row['ad_number']} is superseded/rescinded as of {as_of} by {', '.join(row['superseded_by'])}.",
-            source_url=row["source_url"],
         )
-        return _make_report(model, part, as_of, Verdict.SUPERSEDED, [finding])
 
     if not row["in_corpus"]:
         return _make_report(
@@ -167,17 +244,40 @@ def _check_single_ad(
         )
 
     if row["effective"] and date.fromisoformat(row["effective"]) > date.fromisoformat(as_of):
-        finding = ComplianceFinding(
+        return _single_ad_report(
+            model,
+            part,
+            as_of,
             Verdict.EXEMPT,
-            row["ad_number"],
-            row["effective"],
-            amended_by=row["amended_by"],
-            service_bulletins=row["service_bulletins"],
-            parts=row["parts"],
-            reason=f"AD {ad_number} is not yet effective as of {as_of} (effective {row['effective']}).",
-            source_url=row["source_url"],
+            row,
+            f"AD {ad_number} is not yet effective as of {as_of} (effective {row['effective']}).",
         )
-        return _make_report(model, part, as_of, Verdict.EXEMPT, [finding])
+
+    if model:
+        applies_model = client.execute(
+            "MATCH (ad:AD {number: $ad})-[:APPLIES_TO]->(m:EngineModel) "
+            "WHERE toLower(m.name) CONTAINS toLower($model) RETURN m.name AS name",
+            {"ad": ad_number, "model": model},
+        )[0]["rows"]
+        if not applies_model:
+            return _single_ad_report(
+                model,
+                part,
+                as_of,
+                Verdict.EXEMPT,
+                row,
+                f"AD {ad_number} does not apply to engine model '{model}'.",
+            )
+
+    if part and part not in row["parts"]:
+        return _single_ad_report(
+            model,
+            part,
+            as_of,
+            Verdict.EXEMPT,
+            row,
+            f"AD {ad_number} does not call out part P/N '{part}'.",
+        )
 
     verdict, missing, reason = _evaluate_ad_rules(
         client,
@@ -187,19 +287,9 @@ def _check_single_ad(
         shipped_at=shipped_at,
         serial_number=serial_number,
         default_reason=f"AD {ad_number} is in force as of {as_of}.",
+        missing_hint=row["missing_hint"],
     )
-    finding = ComplianceFinding(
-        verdict,
-        row["ad_number"],
-        row["effective"],
-        amended_by=row["amended_by"],
-        service_bulletins=row["service_bulletins"],
-        parts=row["parts"],
-        missing_field=missing,
-        reason=reason,
-        source_url=row["source_url"],
-    )
-    return _make_report(model, part, as_of, verdict, [finding])
+    return _single_ad_report(model, part, as_of, verdict, row, reason, missing_field=missing)
 
 
 def _check_model_or_part(
@@ -213,30 +303,9 @@ def _check_model_or_part(
     as_of: str,
 ) -> ComplianceReport:
     """Resolve active in-force ADs for an engine model and/or part number as of a date."""
-    if model:
-        model_exists = client.execute(
-            "MATCH (m:EngineModel) WHERE toLower(m.name) CONTAINS toLower($model) RETURN m.name AS name",
-            {"model": model},
-        )[0]["rows"]
-        if not model_exists:
-            return _make_report(
-                model,
-                part,
-                as_of,
-                Verdict.UNKNOWN,
-                [ComplianceFinding(Verdict.UNKNOWN, None, reason=f"Engine model '{model}' not found in pinned Lycoming/Continental FAA AD corpus.")],
-            )
-
-    if part and not model:
-        part_exists = client.execute("MATCH (p:Part {pn: $part}) RETURN p.pn AS pn", {"part": part})[0]["rows"]
-        if not part_exists:
-            return _make_report(
-                model,
-                part,
-                as_of,
-                Verdict.UNKNOWN,
-                [ComplianceFinding(Verdict.UNKNOWN, None, reason=f"Part P/N '{part}' not found in pinned Lycoming/Continental FAA AD corpus.")],
-            )
+    selector_unknown = _check_corpus_selectors(client, model=model, part=part, as_of=as_of)
+    if selector_unknown is not None:
+        return selector_unknown
 
     cypher = (
         "MATCH (ad:AD) "
@@ -248,6 +317,7 @@ def _check_model_or_part(
         + "OPTIONAL MATCH (ad)-[:MANDATES]->(sb:ServiceBulletin) "
         + "OPTIONAL MATCH (sb)-[:CALLS_OUT]->(pt:Part) "
         + "RETURN ad.number AS ad_number, toString(ad.effective) AS effective, ad.source_url AS source_url, "
+        + "ad.missing_field_hint AS missing_hint, "
         + "collect(DISTINCT amender.number) AS amended_by, collect(DISTINCT sb.id) AS service_bulletins, "
         + "collect(DISTINCT pt.pn) AS parts ORDER BY effective DESC, ad_number DESC"
     )
@@ -276,6 +346,7 @@ def _check_model_or_part(
             shipped_at=shipped_at,
             serial_number=serial_number,
             default_reason=f"Binding active AD as of {as_of}.",
+            missing_hint=row["missing_hint"],
         )
         findings.append(
             ComplianceFinding(
@@ -313,6 +384,14 @@ def check_compliance(
     as_of: str = "2026-11-28",
 ) -> ComplianceReport:
     """Resolve binding ADs and enforce deterministic INCOMPLETE/UNKNOWN epistemic refusals."""
+    if not any((model, part, ad_number)):
+        return _make_report(
+            model,
+            part,
+            as_of,
+            Verdict.UNKNOWN,
+            [ComplianceFinding(Verdict.UNKNOWN, None, reason="At least one of model, part, or ad_number must be provided.")],
+        )
     if ad_number:
         return _check_single_ad(
             client,
