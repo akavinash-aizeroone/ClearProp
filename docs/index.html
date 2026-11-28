@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STILL-IN-FORCE — FAA Airworthiness Directive Graph on Relate</title>
+  <style>
+    :root {
+      --paper: #F7F6F2;
+      --sheet: #FFFFFF;
+      --rule: #E3E1DA;
+      --navy: #002B43;
+      --ink: #1C2026;
+      --muted: #5F6773;
+      --green-bg: #EDF3EC; --green-ink: #26532B;
+      --amber-bg: #FBF3DB; --amber-ink: #7C5100;
+      --red-bg: #FDEBEC;   --red-ink: #8F2624;
+      --blue-bg: #E8F2F8;  --blue-ink: #0F4C75;
+      --serif: "Iowan Old Style", "New York", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.55; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+    header { border-bottom: 2px solid var(--navy); padding-bottom: 16px; margin-bottom: 20px; }
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-family: var(--serif); font-size: 30px; color: var(--navy); margin-top: 4px; letter-spacing: -0.01em; }
+    .subtitle { color: var(--muted); margin-top: 4px; max-width: 78ch; }
+    .disclaimer { margin-top: 12px; background: var(--amber-bg); color: var(--amber-ink); border: 1px solid #E5D4A1; padding: 9px 12px; border-radius: 4px; font-size: 12.5px; }
+    .sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 18px; margin-bottom: 16px; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
+    label { display: block; font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 4px; font-family: var(--mono); font-size: 13px; background: var(--sheet); color: var(--ink); }
+    input:focus { outline: 2px solid var(--navy); outline-offset: -1px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    button { border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); padding: 7px 12px; border-radius: 4px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    button:hover { border-color: var(--navy); }
+    button.primary { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
+    .pane-title { font-family: var(--serif); font-size: 20px; color: var(--navy); margin: 4px 0 10px; }
+    .badge { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .badge-ACTIVE { background: var(--green-bg); color: var(--green-ink); border: 1px solid #C6DEC4; }
+    .badge-SUPERSEDED, .badge-UNKNOWN { background: var(--red-bg); color: var(--red-ink); border: 1px solid #F0C4C6; }
+    .badge-INCOMPLETE { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid #E5D4A1; }
+    .badge-EXEMPT { background: var(--blue-bg); color: var(--blue-ink); border: 1px solid #C4DCEB; }
+    .item { border-top: 1px solid var(--rule); padding: 10px 0; }
+    .mono { font-family: var(--mono); font-size: 12px; }
+    .chain { margin-top: 4px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    .status-bar { margin-top: 10px; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .live-toggle { display: inline-flex; align-items: center; gap: 5px; text-transform: none; font-family: var(--sans); font-size: 12px; color: var(--muted); margin-bottom: 0; cursor: pointer; }
+    a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+    pre { background: #FAF9F6; border: 1px solid var(--rule); padding: 10px; border-radius: 4px; overflow-x: auto; font-family: var(--mono); font-size: 12px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Relate by Neo4j &#8226; Deterministic FAA Airworthiness Directive Graph</div>
+      <h1>STILL-IN-FORCE</h1>
+      <p class="subtitle">Keyword RAG quotes the AD replaced two revisions ago. Multi-hop Relate supersession traversal tells you which directive binds today — or refuses with <code>INCOMPLETE</code> when logbook facts are missing.</p>
+      <div class="disclaimer"><strong>Safety Notice:</strong> Demonstration prototype only — not certified FAA airworthiness advice; verify official FAA DRS and Federal Register records before aircraft sign-off.</div>
+    </header>
+
+    <div class="sheet">
+      <div class="btn-row" id="scenarioButtons">
+        <button class="primary" data-scenario="superseded" onclick="loadScenario('superseded')">1. Superseded Trap (2024-21-02 &rarr; 2026-04-11)</button>
+        <button data-scenario="incomplete" onclick="loadScenario('incomplete')">2. Missing Ship Date &rarr; INCOMPLETE Refusal</button>
+        <button data-scenario="exempt" onclick="loadScenario('exempt')">3. Pre-Window Part &rarr; EXEMPT</button>
+        <button data-scenario="unknown" onclick="loadScenario('unknown')">4. Out-of-Corpus Turboprop &rarr; UNKNOWN</button>
+      </div>
+      <div class="controls">
+        <div><label for="qModel">Engine Model</label><input id="qModel" placeholder="e.g. Lycoming O-360"></div>
+        <div><label for="qPart">Part Number (P/N)</label><input id="qPart" placeholder="e.g. LW-13923"></div>
+        <div><label for="qDate">Part Ship / Install Date</label><input id="qDate" placeholder="YYYY-MM-DD or blank"></div>
+        <div><label for="qAsOf">As-Of Audit Date</label><input id="qAsOf" value="2026-11-28"></div>
+        <div><button class="primary" style="width:100%" onclick="runQuery()">Evaluate AD Status</button></div>
+      </div>
+      <div class="status-bar">
+        <span id="corpusStatus">Loading graph_seed.json...</span>
+        <span>&#8226;</span>
+        <label class="live-toggle"><input type="checkbox" id="useLive" style="width:auto;"> Query live <code>http://127.0.0.1:7474</code> (<code>make serve</code>)</label>
+      </div>
+    </div>
+
+    <div class="split">
+      <section class="sheet">
+        <div class="eyebrow">Flat Text / Naive RAG Baseline</div>
+        <h2 class="pane-title">Top Keyword Matches (Blind to Supersedes)</h2>
+        <div id="ragPane"></div>
+      </section>
+
+      <section class="sheet">
+        <div class="eyebrow">Relate .rl Property Graph + Safety Gate</div>
+        <h2 class="pane-title">Deterministic Compliance Verdict</h2>
+        <div id="graphPane"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    let SEED = { ads: [], supersedes: [], part_rules: [] };
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    fetch('./graph_seed.json')
+      .then(r => r.json())
+      .then(d => {
+        SEED = d;
+        document.getElementById('corpusStatus').textContent =
+          `Loaded ${d.ads.length} AD nodes, ${d.supersedes.length} supersession/amend edges, ${d.part_rules.length} part cutoff rules.`;
+        loadScenario('superseded');
+      })
+      .catch(err => {
+        document.getElementById('corpusStatus').textContent = 'Run `make graph` to generate docs/graph_seed.json (' + err.message + ')';
+      });
+
+    function loadScenario(name) {
+      const m = document.getElementById('qModel');
+      const p = document.getElementById('qPart');
+      const d = document.getElementById('qDate');
+      const a = document.getElementById('qAsOf');
+      if (name === 'superseded') { m.value = ''; p.value = 'LW-13923'; d.value = '2018-06-01'; a.value = '2026-11-28'; }
+      else if (name === 'incomplete') { m.value = ''; p.value = 'LW-13923'; d.value = ''; a.value = '2026-11-28'; }
+      else if (name === 'exempt') { m.value = ''; p.value = 'LW-13923'; d.value = '2005-01-01'; a.value = '2026-11-28'; }
+      else if (name === 'unknown') { m.value = 'Pratt & Whitney PT6A-114A'; p.value = ''; d.value = ''; a.value = '2026-11-28'; }
+
+      const btns = document.querySelectorAll ? document.querySelectorAll('#scenarioButtons button') : [];
+      for (const b of btns) {
+        if (b.dataset && b.dataset.scenario === name) b.classList.add('primary');
+        else if (b.classList) b.classList.remove('primary');
+      }
+      runQuery();
+    }
+
+    function runRagPreview(model, part) {
+      const q = (model + ' ' + part).trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const scored = SEED.ads.filter(ad => ad.in_corpus !== false).map(ad => {
+        const hay = (ad.number + ' ' + ad.title + ' ' + ad.summary + ' ' + (ad.models || []).join(' ') + ' ' + (ad.parts || []).join(' ')).toLowerCase();
+        const hits = q.reduce((acc, tok) => acc + (hay.includes(tok) ? 1 : 0), 0);
+        return { ad, hits };
+      }).filter(x => x.hits > 0).sort((a, b) => b.hits - a.hits || (a.ad.effective < b.ad.effective ? -1 : 1)).slice(0, 4);
+
+      if (!scored.length) return '<p class="mono">No keyword hits found (still guesses or stays silent).</p>';
+      return scored.map(x => `
+        <div class="item">
+          <div class="mono"><strong>AD ${esc(x.ad.number)}</strong> &#8226; Effective ${esc(x.ad.effective)}</div>
+          <div style="font-size:13px;color:var(--muted);">${esc(x.ad.title)}</div>
+        </div>
+      `).join('');
+    }
+
+    function buildSupersessionMaps() {
+      const supBy = {};
+      const supOf = {};
+      for (const e of (SEED.supersedes || [])) {
+        if (e.rel === 'SUPERSEDES' || e.rel === 'RESCINDS') {
+          (supBy[e.to_ad] = supBy[e.to_ad] || []).push(e.from_ad);
+          (supOf[e.from_ad] = supOf[e.from_ad] || []).push(`${e.rel} ${e.to_ad}`);
+        }
+      }
+      return { supBy, supOf };
+    }
+
+    function isSupersededAsOf(adNumber, asOf, supBy, adIndex) {
+      const visited = new Set();
+      let frontier = [adNumber];
+      for (let hop = 0; hop < 6 && frontier.length > 0; hop++) {
+        const next = [];
+        for (const curr of frontier) {
+          for (const newerId of (supBy[curr] || [])) {
+            if (visited.has(newerId)) continue;
+            visited.add(newerId);
+            const nad = adIndex[newerId];
+            if (nad && nad.effective <= asOf) return true;
+            next.push(newerId);
+          }
+        }
+        frontier = next;
+      }
+      return false;
+    }
+
+    function evalRuleCondition(r, condDate) {
+      if (!r.condition_field) {
+        return { verdict: 'ACTIVE', reason: 'Direct part/AD applicability with no prerequisite fact missing.' };
+      }
+      if (!condDate) {
+        const detail = r.ship_date_start || r.ship_date_end
+          ? `window ${r.ship_date_start || ''}..${r.ship_date_end || ''}`
+          : (r.cutoff_date ? `cutoff ${r.cutoff_date}` : 'required condition');
+        return {
+          verdict: 'INCOMPLETE',
+          reason: `Refused compliance judgment: missing '${r.condition_field}' for P/N ${r.pn} (${detail}).`
+        };
+      }
+      if (r.condition_field === 'installed_at' && r.cutoff_date) {
+        if (r.comparator === '>=' && condDate < r.cutoff_date) {
+          return { verdict: 'EXEMPT', reason: `Installed ${condDate} before applicability cutoff ${r.cutoff_date}.` };
+        }
+        if (r.comparator === '<' && condDate >= r.cutoff_date) {
+          return { verdict: 'EXEMPT', reason: `Installed ${condDate} on or after exemption cutoff ${r.cutoff_date}.` };
+        }
+        return { verdict: 'ACTIVE', reason: `Installation date ${condDate} triggers AD applicability (cutoff ${r.cutoff_date}).` };
+      }
+      if (r.ship_date_start && r.ship_date_end && (condDate < r.ship_date_start || condDate > r.ship_date_end)) {
+        return { verdict: 'EXEMPT', reason: `Date ${condDate} falls outside affected range ${r.ship_date_start}..${r.ship_date_end}.` };
+      }
+      return { verdict: 'ACTIVE', reason: `Date ${condDate} falls within affected range.` };
+    }
+
+    function evaluateGraphSeed(model, part, condDate, asOf) {
+      const { supBy, supOf } = buildSupersessionMaps();
+      const adIndex = {};
+      const inCorpusModels = new Set();
+      const inCorpusParts = new Set();
+
+      for (const a of (SEED.ads || [])) {
+        adIndex[a.number] = a;
+        (a.models || []).forEach(mm => inCorpusModels.add(mm.toLowerCase()));
+        (a.parts || []).forEach(pp => inCorpusParts.add(pp.toUpperCase()));
+      }
+      for (const r of (SEED.part_rules || [])) {
+        if (r.pn) inCorpusParts.add(r.pn.toUpperCase());
+      }
+
+      if (model && ![...inCorpusModels].some(mm => mm.includes(model.toLowerCase()))) {
+        return { verdict: 'UNKNOWN', findings: [{ ad: null, reason: `Engine '${model}' is absent from the pinned Lycoming/Continental FAA AD corpus.` }] };
+      }
+      if (part && !inCorpusParts.has(part.toUpperCase())) {
+        return { verdict: 'UNKNOWN', findings: [{ ad: null, reason: `Part P/N '${part}' is absent from the pinned Lycoming/Continental FAA AD corpus.` }] };
+      }
+
+      const active = (SEED.ads || []).filter(ad => {
+        if (ad.in_corpus === false || ad.effective > asOf) return false;
+        if (isSupersededAsOf(ad.number, asOf, supBy, adIndex)) return false;
+        if (model && !(ad.models || []).some(mm => mm.toLowerCase().includes(model.toLowerCase()))) return false;
+        if (part && !(ad.parts || []).map(x => x.toUpperCase()).includes(part.toUpperCase())) return false;
+        return true;
+      });
+
+      if (!active.length) {
+        return { verdict: 'UNKNOWN', findings: [{ ad: null, reason: `No matching records found for inputs inside corpus.` }] };
+      }
+
+      const findings = [];
+      let hasActive = false, hasIncomplete = false;
+      for (const ad of active) {
+        const rules = (SEED.part_rules || []).filter(r => r.ad_number === ad.number && (!part || (r.pn || '').toUpperCase() === part.toUpperCase()));
+        let verdict = 'ACTIVE', reason = `Binding active AD as of ${asOf}.`;
+        if (rules.length) {
+          const outcomes = rules.map(r => evalRuleCondition(r, condDate));
+          const inc = outcomes.find(o => o.verdict === 'INCOMPLETE');
+          const act = outcomes.find(o => o.verdict === 'ACTIVE');
+          const chosen = inc || act || outcomes[0];
+          verdict = chosen.verdict;
+          reason = chosen.reason;
+          if (verdict === 'INCOMPLETE') hasIncomplete = true;
+          else if (verdict === 'ACTIVE') hasActive = true;
+        } else if (ad.missing_field_hint && !condDate) {
+          verdict = 'INCOMPLETE';
+          hasIncomplete = true;
+          reason = `AD ${ad.number} applicability depends on ${ad.missing_field_hint}; supply date/serial to complete assessment.`;
+        } else {
+          hasActive = true;
+        }
+        findings.push({ ad, verdict, reason, provenance: supOf[ad.number] || [] });
+      }
+      const overall = hasActive ? 'ACTIVE' : (hasIncomplete ? 'INCOMPLETE' : 'EXEMPT');
+      return { verdict: overall, findings };
+    }
+
+    async function runQuery() {
+      const model = document.getElementById('qModel').value.trim();
+      const part = document.getElementById('qPart').value.trim().toUpperCase();
+      const condDate = document.getElementById('qDate').value.trim();
+      const asOf = document.getElementById('qAsOf').value.trim() || '2026-11-28';
+
+      document.getElementById('ragPane').innerHTML = runRagPreview(model, part);
+      const res = evaluateGraphSeed(model, part, condDate, asOf);
+      let html = `<div style="margin-bottom:10px;"><span class="badge badge-${esc(res.verdict)}">${esc(res.verdict)}</span></div>`;
+      html += res.findings.map(f => f.ad ? `
+        <div class="item">
+          <div class="mono"><strong>AD ${esc(f.ad.number)}</strong> &#8226; Effective ${esc(f.ad.effective)}</div>
+          <div>${esc(f.reason)}</div>
+          ${f.provenance && f.provenance.length ? `<div class="chain">Graph Provenance: ${esc(f.ad.number)} &rarr; ${esc(f.provenance.join(', '))}</div>` : ''}
+          ${(f.ad.service_bulletins && f.ad.service_bulletins.length) ? `<div class="chain">Mandated SB: ${esc(f.ad.service_bulletins.join(', '))}</div>` : ''}
+          <div class="mono" style="margin-top:4px;"><a href="${esc(f.ad.source_url)}" target="_blank" rel="noopener noreferrer">Federal Register Source &rarr;</a></div>
+        </div>
+      ` : `<div class="item">${esc(f.reason)}</div>`).join('');
+
+      if (document.getElementById('useLive').checked) {
+        try {
+          const cypher = "MATCH (ad:AD) WHERE ad.effective <= date($asOf) AND NOT EXISTS { (n:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad) WHERE n.effective <= date($asOf) } RETURN count(ad) AS active_count";
+          const r = await fetch('http://127.0.0.1:7474/db/still_in_force/query/v2', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ statement: cypher, parameters: { asOf } })
+          });
+          const j = await r.json();
+          html += `<pre>Live Relate HTTP v2: ${esc(JSON.stringify(j))}</pre>`;
+        } catch (e) {
+          html += `<pre>Live Relate HTTP unavailable (${esc(e.message)}). Run: make serve</pre>`;
+        }
+      }
+      document.getElementById('graphPane').innerHTML = html;
+    }
+  </script>
+</body>
+</html>
