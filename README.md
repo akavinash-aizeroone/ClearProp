@@ -27,13 +27,20 @@ Vector and keyword RAG retrieve superseded directives because newer FAA ADs repe
 
 ## Quickstart (Reproducible)
 
-1. Install **Relate v1.4.0** CLI:
+### Prerequisites & API Keys
+- **Relate CLI:** **Relate v1.4.0** (`curl -sSfL https://relatedb.ai/install.sh | bash`)
+- **Python:** `Python >= 3.11` (`pytest` required to run the test suite)
+- **No API Keys Required:** `STILL-IN-FORCE` runs 100% deterministically and offline against the committed `.rl` store (`data/still_in_force.rl`) with **no LLM or paid API keys required**.
+
+1. Verify **Relate v1.4.0** is installed:
    ```bash
-   curl -sSfL https://relatedb.ai/install.sh | bash
+   relate --version
    ```
 2. Build the offline `.rl` graph bundle and UI seed from Federal Register XML, then run the test suite and 30-question benchmark:
    ```bash
-   make fetch && make audit && make graph && make test && make eval
+   make fetch && make audit && make graph
+   pytest -v
+   make eval
    ```
 3. Run deterministic compliance checks and provenance traces from the Python CLI:
    ```bash
@@ -70,3 +77,22 @@ The 30-question gold benchmark in `eval/gold_questions.json` evaluates four fail
 | **Overall** | **30** | **30/30 (100.0%)** | **7/30 (23.3%)** |
 
 Re-run `make eval` (generates `eval/results.json`) or inspect individual comparisons with `PYTHONPATH=src python3 -m still_in_force compare --question-id Q01`.
+
+## Relate Capabilities, Third-Party Tools & AI Tools Used
+
+- **Relate by Neo4j (`v1.4.0`) Capabilities:**
+  - Single-file `.rl` bundle storage (`data/still_in_force.rl`) for offline hangar/FBO portability
+  - Cypher 25 variable-length path traversals (`[:SUPERSEDES|AMENDS|RESCINDS*1..6]`) and parameterized queries via `relate query --mode envelope`
+  - Model Context Protocol server (`relate serve --database data/still_in_force.rl --mcp stdio`)
+  - Local HTTP v2 endpoint (`relate serve --database data/still_in_force.rl --http 7474 --auth none --origin "*"`)
+- **Third-Party Tools & Data Sources:**
+  - **Federal Register Public API & XML Corpus** (U.S. FAA Airworthiness Directives)
+  - **Python 3.11+ Standard Library** (`xml.etree.ElementTree`, `urllib`, `json`, `subprocess`, `argparse`), **`pytest`** for unit/integration testing, and an in-repo **Okapi BM25 (`k1=1.5, b=0.75`)** baseline for benchmark comparison
+  - **Zero-dependency static HTML/CSS/JS** editorial explorer (`docs/index.html` + `docs/graph_seed.json`)
+- **AI Tools Used:**
+  - AI coding assistants (Claude and Gemini via Antigravity) were used during development for parser edge-case analysis, test scaffolding, and documentation review. All AD parsing, Cypher queries, epistemic refusal logic, Gate G1 checks, and benchmark scores are deterministic and verified by `pytest -v` (55/55) and `make eval` (30/30).
+
+## Prior Work & Contest Period Disclosure
+
+- All code, tests, evaluation fixtures, and the committed `.rl` graph bundle in this repository were built during the **Relate by Neo4j Hackathon** Contest Period (November 11 – December 11, 2026).
+- No prior personal codebase was reused. External inputs consist solely of public Federal Register API XML documents, Relate CLI (`v1.4.0`), and `pytest`.

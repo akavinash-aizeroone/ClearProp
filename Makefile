@@ -13,7 +13,7 @@ graph:
 	PYTHONPATH=src $(PYTHON) -m still_in_force.ingest.build_graph --raw-dir data/raw --db $(DB) --seed-out docs/graph_seed.json --corpus-out data/eval_corpus.jsonl
 
 test:
-	PYTHONPATH=src $(PYTHON) -m pytest -v
+	PYTHONPATH=src:. $(PYTHON) -m pytest -v
 
 eval:
 	PYTHONPATH=src $(PYTHON) -m still_in_force.eval.run_eval --db $(DB) --questions eval/gold_questions.json --corpus data/eval_corpus.jsonl --out eval/results.json
