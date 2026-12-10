@@ -55,7 +55,7 @@ Vector and keyword RAG retrieve superseded directives because newer FAA ADs repe
    relate serve --database data/still_in_force.rl --mcp stdio
    relate serve --database data/still_in_force.rl --http 7474 --auth none --origin "*"
    ```
-5. Open the zero-install editorial explorer in `docs/index.html` (reads `docs/graph_seed.json`, with an optional toggle to query the live local `http://127.0.0.1:7474/db/still_in_force/query/v2` endpoint started by `make serve`).
+5. Open the zero-install editorial explorer in `docs/index.html` (reads `docs/graph_seed.json`, with an optional toggle to query the live local `http://127.0.0.1:7474/db/neo4j/query/v2` endpoint started by `make serve`).
 
 ## Committed Store & Measured Benchmark Results
 

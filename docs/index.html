@@ -322,7 +322,7 @@
             "pt.pn AS pn, c2.condition_field AS condition_field, toString(c2.cutoff_date) AS cutoff_date, " +
             "c2.comparator AS comparator, c2.ship_date_start AS ship_date_start, c2.ship_date_end AS ship_date_end " +
             "ORDER BY effective DESC, ad_number DESC";
-          const r = await fetch('http://127.0.0.1:7474/db/still_in_force/query/v2', {
+          const r = await fetch('http://127.0.0.1:7474/db/neo4j/query/v2', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ statement: cypher, parameters: { asOf, model, part } })
           });
