@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "relate-raw-graph": {
+      "command": "relate",
+      "args": ["serve", "--database", "data/still_in_force.rl", "--mcp", "stdio"]
+    },
+    "still-in-force-guard": {
+      "command": "python3",
+      "args": ["-m", "still_in_force.mcp_server", "--db", "data/still_in_force.rl"],
+      "env": {
+        "PYTHONPATH": "src"
+      }
+    }
+  }
+}

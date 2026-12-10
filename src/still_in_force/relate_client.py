@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import time
 from pathlib import Path
 from typing import Any
 
@@ -20,7 +21,11 @@ SCHEMA_STATEMENTS = [
     "CREATE INDEX model_name_idx IF NOT EXISTS FOR (m:EngineModel) ON (m.name);",
     "CREATE INDEX sb_id_idx IF NOT EXISTS FOR (s:ServiceBulletin) ON (s.id);",
     "CREATE INDEX part_pn_idx IF NOT EXISTS FOR (p:Part) ON (p.pn);",
+    "CREATE INDEX easa_id_idx IF NOT EXISTS FOR (e:AuthorityDirective) ON (e.id);",
+    "CREATE INDEX aircraft_name_idx IF NOT EXISTS FOR (ac:AircraftType) ON (ac.name);",
+    "CREATE INDEX defect_id_idx IF NOT EXISTS FOR (d:DefectSignal) ON (d.id);",
     "CREATE FULLTEXT INDEX ad_text_ft IF NOT EXISTS FOR (a:AD) ON EACH [a.title, a.summary, a.body_snippet];",
+    "CREATE FULLTEXT INDEX easa_text_ft IF NOT EXISTS FOR (e:AuthorityDirective) ON EACH [e.subject, e.type_designation];",
 ]
 
 
@@ -53,9 +58,16 @@ class RelateClient:
                 # Relate --param parses JSON scalars; explicit JSON quotes keep string dates typed as strings
                 cmd.extend(["--param", f"{k}={self._encode_param(v)}"])
 
-        proc = subprocess.run(cmd, input=query, capture_output=True, text=True)
-        if proc.returncode != 0:
+        proc: subprocess.CompletedProcess[str] | None = None
+        for attempt in range(6):
+            proc = subprocess.run(cmd, input=query, capture_output=True, text=True)
+            if proc.returncode == 0:
+                break
+            if "storage locked" in proc.stderr.lower() and attempt < 5:
+                time.sleep(0.05 * (2**attempt))
+                continue
             raise RuntimeError(f"Relate query failed (exit {proc.returncode}): {proc.stderr.strip()}")
+        assert proc is not None
 
         envelopes: list[dict[str, Any]] = []
         for line in proc.stdout.splitlines():

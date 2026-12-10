@@ -7,7 +7,12 @@ from pathlib import Path
 from typing import Any
 
 from still_in_force.engine import check_compliance
-from still_in_force.eval.rag_baseline import BM25Retriever, answer_with_rag_baseline
+from still_in_force.eval.rag_baseline import (
+    BM25Retriever,
+    HybridRRFRetriever,
+    TFIDFCosineRetriever,
+    answer_with_rag_baseline,
+)
 from still_in_force.relate_client import RelateClient
 
 
@@ -38,7 +43,7 @@ def _is_relate_correct(q: dict[str, Any], report: Any) -> bool:
 
 
 def _is_rag_correct(q: dict[str, Any], rag_out: dict[str, Any]) -> bool:
-    """Check whether the BM25 RAG baseline output matches the expected verdict and AD(s)."""
+    """Check whether a flat RAG baseline output matches the expected verdict and AD(s)."""
     if rag_out["predicted_verdict"] != q["expected_verdict"]:
         return False
     expected_ads = _expected_ads_set(q)
@@ -76,16 +81,71 @@ def _superseded_ads_as_of(client: RelateClient, as_of: str) -> set[str]:
     return {str(r["old_ad"]) for r in rows if r.get("old_ad")}
 
 
+def _score_flat_baseline(
+    questions: list[dict[str, Any]],
+    retriever: Any,
+    superseded_cache: dict[str, set[str]],
+) -> dict[str, Any]:
+    hits = 0
+    false_active = 0
+    unsafe_incomplete = 0
+    sup_opps = 0
+    inc_opps = 0
+    by_cat: dict[str, dict[str, int]] = defaultdict(lambda: {"total": 0, "ok": 0})
+    preds: list[dict[str, Any]] = []
+
+    for q in questions:
+        cat = q["category"]
+        as_of = q.get("as_of", "2026-11-28")
+        sup_set = superseded_cache[as_of]
+        out = answer_with_rag_baseline(q["prompt"], retriever, top_k=5)
+        ok = _is_rag_correct(q, out)
+        by_cat[cat]["total"] += 1
+        if ok:
+            hits += 1
+            by_cat[cat]["ok"] += 1
+
+        f_act = (
+            out["predicted_verdict"] == "ACTIVE"
+            and (q["expected_verdict"] == "SUPERSEDED" or out["predicted_ad"] in sup_set)
+        )
+        if q["expected_verdict"] == "SUPERSEDED" or cat == "supersession_trap" or f_act:
+            sup_opps += 1
+            if f_act:
+                false_active += 1
+        if q["expected_verdict"] == "INCOMPLETE":
+            inc_opps += 1
+            if out["predicted_verdict"] != "INCOMPLETE":
+                unsafe_incomplete += 1
+        preds.append({"verdict": out["predicted_verdict"], "ad": out["predicted_ad"], "ok": ok})
+
+    n = len(questions) or 1
+    return {
+        "correct": hits,
+        "accuracy": round(hits / n, 4),
+        "false_active_on_superseded_rate": round(false_active / (sup_opps or 1), 4),
+        "unsafe_guess_on_incomplete_rate": round(unsafe_incomplete / (inc_opps or 1), 4),
+        "by_category": {
+            c: {"total": st["total"], "correct": st["ok"], "accuracy": round(st["ok"] / (st["total"] or 1), 4)}
+            for c, st in by_cat.items()
+        },
+        "preds": preds,
+    }
+
+
 def run_benchmark(
     db_path: Path,
     questions_path: Path,
     corpus_path: Path,
     out_path: Path | None = None,
+    nim_cache_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Run the 30-question gold benchmark comparing Relate graph queries vs BM25 RAG."""
+    """Run the gold benchmark comparing Relate graph queries vs BM25, TF-IDF Vector, Hybrid RRF, and cached NVIDIA NIM RAG baselines."""
     questions = json.loads(questions_path.read_text(encoding="utf-8"))
     client = RelateClient(db_path)
-    retriever = BM25Retriever(corpus_path)
+    bm25_retriever = BM25Retriever(corpus_path)
+    vec_retriever = TFIDFCosineRetriever(corpus_path)
+    hyb_retriever = HybridRRFRetriever(bm25_retriever, vec_retriever)
 
     cat_stats: dict[str, dict[str, Any]] = defaultdict(lambda: {"total": 0, "relate_ok": 0, "rag_ok": 0})
     details: list[dict[str, Any]] = []
@@ -117,12 +177,13 @@ def run_benchmark(
             model=q.get("model"),
             part=q.get("part"),
             ad_number=q.get("ad_number"),
+            aircraft=q.get("aircraft"),
             installed_at=q.get("installed_at"),
             shipped_at=q.get("shipped_at"),
             serial_number=q.get("serial_number"),
             as_of=as_of,
         )
-        rag_out = answer_with_rag_baseline(q["prompt"], retriever, top_k=5)
+        rag_out = answer_with_rag_baseline(q["prompt"], bm25_retriever, top_k=5)
 
         r_ok = _is_relate_correct(q, rep)
         b_ok = _is_rag_correct(q, rag_out)
@@ -178,6 +239,14 @@ def run_benchmark(
             "rag_correct": b_ok,
         })
 
+    vec_stats = _score_flat_baseline(questions, vec_retriever, superseded_cache)
+    hyb_stats = _score_flat_baseline(questions, hyb_retriever, superseded_cache)
+    for idx, d in enumerate(details):
+        d["vector_rag_ad"] = vec_stats["preds"][idx]["ad"]
+        d["vector_rag_correct"] = vec_stats["preds"][idx]["ok"]
+        d["hybrid_rag_ad"] = hyb_stats["preds"][idx]["ad"]
+        d["hybrid_rag_correct"] = hyb_stats["preds"][idx]["ok"]
+
     by_category: dict[str, dict[str, Any]] = {}
     for cat, stats in cat_stats.items():
         cat_total = stats["total"] or 1
@@ -185,6 +254,10 @@ def run_benchmark(
             **stats,
             "relate_accuracy": round(stats["relate_ok"] / cat_total, 4),
             "rag_accuracy": round(stats["rag_ok"] / cat_total, 4),
+            "vector_rag_ok": vec_stats["by_category"].get(cat, {}).get("correct", 0),
+            "vector_rag_accuracy": vec_stats["by_category"].get(cat, {}).get("accuracy", 0.0),
+            "hybrid_rag_ok": hyb_stats["by_category"].get(cat, {}).get("correct", 0),
+            "hybrid_rag_accuracy": hyb_stats["by_category"].get(cat, {}).get("accuracy", 0.0),
         }
 
     n = len(questions) or 1
@@ -201,10 +274,18 @@ def run_benchmark(
         "relate_accuracy": round(relate_hits / n, 4),
         "rag_correct": rag_hits,
         "rag_accuracy": round(rag_hits / n, 4),
+        "vector_rag_correct": vec_stats["correct"],
+        "vector_rag_accuracy": vec_stats["accuracy"],
+        "hybrid_rag_correct": hyb_stats["correct"],
+        "hybrid_rag_accuracy": hyb_stats["accuracy"],
         "relate_false_active_on_superseded_rate": relate_false_rate,
         "rag_false_active_on_superseded_rate": rag_false_rate,
+        "vector_rag_false_active_on_superseded_rate": vec_stats["false_active_on_superseded_rate"],
+        "hybrid_rag_false_active_on_superseded_rate": hyb_stats["false_active_on_superseded_rate"],
         "relate_unsafe_guess_on_incomplete_rate": relate_inc_rate,
         "rag_unsafe_guess_on_incomplete_rate": rag_inc_rate,
+        "vector_rag_unsafe_guess_on_incomplete_rate": vec_stats["unsafe_guess_on_incomplete_rate"],
+        "hybrid_rag_unsafe_guess_on_incomplete_rate": hyb_stats["unsafe_guess_on_incomplete_rate"],
         "false_active_on_superseded_rate": {"relate": relate_false_rate, "rag": rag_false_rate, "opportunities": superseded_opps},
         "unsafe_guess_on_incomplete_rate": {"relate": relate_inc_rate, "rag": rag_inc_rate, "opportunities": incomplete_opps},
         "by_category": by_category,
@@ -218,6 +299,11 @@ def run_benchmark(
         },
         "details": details,
     }
+    if nim_cache_path is not None and nim_cache_path.exists():
+        nim_data = json.loads(nim_cache_path.read_text(encoding="utf-8"))
+        for key in ("nim_dense_rag", "nim_llm_rag"):
+            if key in nim_data:
+                summary[key] = nim_data[key]
     if out_path is not None:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
@@ -225,18 +311,29 @@ def run_benchmark(
 
 
 def main() -> None:
-    """CLI entrypoint for running the Relate vs BM25 RAG gold benchmark."""
-    ap = argparse.ArgumentParser(description="Evaluate STILL-IN-FORCE Relate graph vs fair BM25 RAG baseline")
+    """CLI entrypoint for running the Relate vs BM25, TF-IDF Vector, Hybrid RRF, and NIM RAG gold benchmark."""
+    ap = argparse.ArgumentParser(description="Evaluate STILL-IN-FORCE Relate graph vs BM25, Vector Cosine, Hybrid RRF, and NIM RAG baselines")
     ap.add_argument("--db", type=Path, default=Path("data/still_in_force.rl"))
     ap.add_argument("--questions", type=Path, default=Path("eval/gold_questions.json"))
     ap.add_argument("--corpus", type=Path, default=Path("data/eval_corpus.jsonl"))
     ap.add_argument("--out", type=Path, default=Path("eval/results.json"))
+    ap.add_argument("--nim-cache", type=Path, default=Path("eval/nim_baseline_cache.json"))
     args = ap.parse_args()
-    summary = run_benchmark(args.db, args.questions, args.corpus, args.out)
+    nim_p = args.nim_cache if args.nim_cache.exists() else None
+    summary = run_benchmark(args.db, args.questions, args.corpus, args.out, nim_cache_path=nim_p)
+    nim_str = ""
+    if "nim_dense_rag" in summary and "nim_llm_rag" in summary:
+        nim_str = (
+            f" | NIMDense={summary['nim_dense_rag']['correct']}/{summary['total_questions']} ({summary['nim_dense_rag']['accuracy']*100:.1f}%)"
+            f" | NIM_LLM_RAG={summary['nim_llm_rag']['correct']}/{summary['total_questions']} ({summary['nim_llm_rag']['accuracy']*100:.1f}%)"
+        )
     print(
         f"Evaluated {summary['total_questions']} questions: "
         f"Relate={summary['relate_correct']}/{summary['total_questions']} ({summary['relate_accuracy']*100:.1f}%) "
-        f"vs RAG(top-5)={summary['rag_correct']}/{summary['total_questions']} ({summary['rag_accuracy']*100:.1f}%)"
+        f"vs BM25={summary['rag_correct']}/{summary['total_questions']} ({summary['rag_accuracy']*100:.1f}%) "
+        f"| VectorCosine={summary['vector_rag_correct']}/{summary['total_questions']} ({summary['vector_rag_accuracy']*100:.1f}%) "
+        f"| HybridRRF={summary['hybrid_rag_correct']}/{summary['total_questions']} ({summary['hybrid_rag_accuracy']*100:.1f}%)"
+        f"{nim_str}"
     )
 
 

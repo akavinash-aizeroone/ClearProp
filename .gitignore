@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 .worktrees/
 .superpowers/
+.DS_Store
 data/raw/*
 !data/raw/.gitkeep
 !data/still_in_force.rl

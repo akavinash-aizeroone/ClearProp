@@ -1,0 +1,3964 @@
+{
+  "sources": {
+    "faa_sdr_rows": 1783149,
+    "tc_cadors_aircraft_rows": 333750,
+    "easa_piston_prop_directives": 296
+  },
+  "ad_sdr": {
+    "1998-02-08": {
+      "sdr_count": 26,
+      "samples": [
+        "(CAN) WHILE CARRYING OUT AD 98-02-08 (LYCOMING SB 505B), INITIAL INSPECTION FOUND MODERATE AMOUNTS OF PITTING IN THE INSIDE DIAMETER OF THE ",
+        "(CAN) WHILE COMPLYING WITH AD 98-02-08 INSPECTION, PITS WERE FOUND IN THE CRANKSHAFT BORE."
+      ]
+    },
+    "1997-18-02": {
+      "sdr_count": 21,
+      "samples": [
+        "WHILE C/W AD 97-18-02, A LARGE CRACK WAS DISCOVERED IN THE 'V' OF THE DOUBLE SHOULDER BLADE SHANK AREA.",
+        "WHILE C/W AD 97-18-02, A LARGE CRACK WAS DISCOVERED IN THE 'V' OF THE DOUBLE SHOULDER BLADE SHANK AREA."
+      ]
+    },
+    "2004-08-10": {
+      "sdr_count": 17,
+      "samples": [
+        "NR 1 CYLINDER HEAD SEPARATED FROM CYLINDER BASE IN FLT. MAY NEED TO BE ADDED TO AD 2004-08-10.",
+        "LOW MP INDICATION. RT ENGINE, NR 1 CYLINDER, HEAD SEPERATED FROM CYLINDER. AD 2004-08-10 N/A TO CYLINDER DUE TO S/N. CYLINDER MANUF BY ECI, "
+      ]
+    },
+    "1997-06-16": {
+      "sdr_count": 15,
+      "samples": [
+        "PROPELLER HAS CRACK APPROXIMATELY .50 INCH LONG AT BOLT HOLE. FOUND DURING INSPECTION REQUIRED BY AD 97-06-16 AND SB 221B.",
+        "(CAN) PROPELLER RECEIVED FOR FAA AD 97-06-16 COMPLIANCE. INSPECTION FOUND 0.0280\" CRACK IN THE HUB ADJACENT TO A BOLT HOLE. REPAIR CARRIED O"
+      ]
+    },
+    "2020-16-11": {
+      "sdr_count": 13,
+      "samples": [
+        "PILOT REPORTED THAT THEY TOOK OFF AT KESN AND SHORTLY HAD A SIGNIFICATE LOSE OF POWER AND FELT ROUGH. TURNED AROUND AND LANDED BACK AT KESN.",
+        "THIS REPORT PERTAINS TO AD 20-16-11. THE CURRENTLY INSTALLED #5 CYLINDER, PN: 658595 SN: AC18DA103 WAS AFFECTED BY AD 20-16-11. THE CORRECTI"
+      ]
+    },
+    "2004-21-05": {
+      "sdr_count": 10,
+      "samples": [
+        "WHILE PERFORMING AD 04-21-05, THE HEATER FAILED THE PRESSURE DECAY TEST. REMOVED UNIT AND FOUND CRACKS IN END OF COMBUSTION LINER. UNIT WAS ",
+        "DURING COMBUSTION HEATER PRESSURE DECAY TEST IAW AD2004-21-05, WE STILL TEST THE COMBUSTION AIR PRESSURE SWITCH WITH P/N 94E42, AND FOUND TH"
+      ]
+    },
+    "1999-04-04": {
+      "sdr_count": 9,
+      "samples": [
+        "IMPULSE COUPLING WORN BEYOND AD 99-04-04 LIMIT.",
+        "WHILE CONDUCTING THE INSPECTION REQUIRED BY AD 99-04-04, CRACKS WERE DISCOVERED ON THE PAWL PLATE OF THE IMPULSE COUPLING. THE CRACKS WERE D"
+      ]
+    },
+    "2003-12-05": {
+      "sdr_count": 8,
+      "samples": [
+        "(CAN) PROPELLER FOUND CRACKED AT BOLT HOLES WHILE COMPLYING WITH AD 2003-12-05. PROPELLER WAS PREVIOUSLY NOT CRACKED WHILE COMPLYING WITH AD",
+        "(CAN) AD 2003-12-05 (MFG SB 221C) REQUIRES MAGNETIC PARTICLE INSP. OF PROP MOUNTING BOLTS. DURING INSP 1 OF THE 6 PROP MOUNTING BOLTS WAS NO"
+      ]
+    },
+    "2009-26-12": {
+      "sdr_count": 8,
+      "samples": [
+        "CYLINDER SN 37316-30 WAS PRESSURE TEST INSPECTED IAW AD 2009-26-12 AND WAS FOUND TO BE CRACKED WHERE CYLINDER HEAD CONNECTS TO CYLINDER BARR",
+        "(CAN) DURING A 100 HOUR INSP, A ROUTINE COMPRESSION TEST WAS CARRIED OUT AS PART OF ENGINE ON CONDITION PROGRAM IAW AN B041. A LEAK WAS NOTE"
+      ]
+    },
+    "1996-18-14": {
+      "sdr_count": 6,
+      "samples": [
+        "LOW AMP ON OUTBOND BOOTS, PITTED SLIP RING, O/H PROPELLER, REPLACE HUB AND COMPLY WITH AD96-18-14.",
+        "(CAN) PROPELLER RECEIVED FOR CORROSION INSPECTION. CUSTOMER OPTED FOR EARLY AD 96-18-14 COMPLIANCE. PROPELLER HUB WAS FOUND CORRODED, HUB RE"
+      ]
+    },
+    "2007-05-15": {
+      "sdr_count": 6,
+      "samples": [
+        "DURING INSPECTION OF THE STARTER DRIVE UNIT PER AD 2007-05-15. FOUND STARTER ADAPTER DRIVE GEAR WORN BEYOND ACCECPTABLE LIMITS. REPLACED WIT",
+        "DURING INSPECTION OF RIGHT ENGINE STARTER DRIVE UNIT PER AD 2007-05-15 FOUND THE CRANKSHAFT GEAR WORN BEYOND ACCEPTABLE LIMITS. REPLACED WIT"
+      ]
+    },
+    "2004-25-16R1": {
+      "sdr_count": 6,
+      "samples": [
+        "(CAN) DURING SCHEDULED MX, REPETITIVE AD 2004-25-16R1 CALLS FOR INSP OF THIS VALVE. LAST INSP WAS 94 HOURS AGO AND THE INSP IS DUE EACH 100 ",
+        "(CAN) THIS FUEL REGULATOR IS NEW AND FAILED TEST AFTER INSTALLATION. THIS PART IS INSPECTED EVERY 100 HOURS IAW AD 2004-25-16R1 FOR LEAKS AN"
+      ]
+    },
+    "1995-24-05": {
+      "sdr_count": 5,
+      "samples": [
+        "WHILE COMPLYING WITH AD 95-24-05, PERFORMING EDDY CURRENT INSPECTION IAW MCAULEY SL 1993-11A AND SB 205B, DISCOVERED CRACK IN THREAD NR 1 BL",
+        "DURING C/W AD 95-24-05, FOUND HUB CRACKED IN THREADS, NR 2 BLADE SOCKET. TOTAL TIME SINCE OVERHAUL, 1,226.8 HOURS."
+      ]
+    },
+    "2008-19-05": {
+      "sdr_count": 4,
+      "samples": [
+        "ACFT WAS DOING A STEADY CLIMB AFTER TAKEOFF WHEN HE HEARD A LOUD BANG AND LOST RPM. PILOT LANDED THE PLANE BACK ON THE RUNWAY. FUND THE CYLI",
+        "PILOT WAS TAKING OFF. THEY HEARD A LOUD BANG. ENGINE LOST POWER AND VIBRATED. PILOT TURNED AIRCRAFT AROUND AND LANDED PLANE ON RUNWAY. SHUT "
+      ]
+    },
+    "2010-04-05": {
+      "sdr_count": 4,
+      "samples": [
+        "(IT6R) PROPELLER SENT FOR AD 2010-04-05. PROPELLER TT 5379.2. PROPELLER HAS A CRACK DOWN THE L/E BOLT HOLE AND CLEAR AROUND THE HUB FACE DOW",
+        "(W59R) PROPELLER SUBMITTED FOR INSPECTION AND COMPLIANCE WITH AD 10-04-05. PROPELLER WAS CRACKED ALONG L/E BOLT HOLES BEYOND REPAIR LIMITS."
+      ]
+    },
+    "2011-26-04": {
+      "sdr_count": 4,
+      "samples": [
+        "ON DEPARTURE, THE PILOT REPORTED THAT ALL ENGINE INDICATIONS WERE NORMAL PRIOR TO ROTATION. CLIMBING OUT OF 4000 FT, THE RT ENGINE LOST POWE",
+        "(CAN) AD 2011-26-04 FUEL INJECTION LINES, AND CLAMPING VISUALLY INSPECTED I.A.W. TEXTRON LYCOMING MOB NO. 342G DATED JULY 16, 2013 AS REQUIR"
+      ]
+    },
+    "2015-19-07": {
+      "sdr_count": 4,
+      "samples": [
+        "FUEL INJECTION SPIDER BRACKET, P/N 07A22996, WAS FOUND BROKEN DURING ANNUAL INSPECTION. IT BROKE AT THE 90 DEGREE BEND IN THE METAL. AD2015-",
+        "DURING NORMAL CRUISE FLIGHT PILOT REPORTED ROUGH RUNNING ENGINE AND ASSUMED A SPARK PLUG HAD FAILED. MAINTENANCE INSPECTION DETERMINED THE N"
+      ]
+    },
+    "1995-01-02": {
+      "sdr_count": 3,
+      "samples": [
+        "HUB S/N CDA3086 WAS RETURNED FOR COMPLIANCE OF AD-95-01-02 AND SB'S A182A AND A183A. AFTER REMOVAL OF THE PILOT TUBE FROM BLADE ARM NR 3, CO",
+        "CUSTOMER WORK ORDER WAS OPENED TO DYNAMIC BALANCE PROPELLERS. UPON INSPECTION OF THE AIRCRAFT, THE BLADES WERE FOUND NOT TO BE SHOT PEENED I"
+      ]
+    },
+    "2001-17-13": {
+      "sdr_count": 3,
+      "samples": [
+        "WHILE PERFORMING THE INSPECTION OF THE HEATER FUEL REGULATOR VALVE P/N A23D04 (PIPER P/N 461-731) AS REQUIRED BY AD 2001-17-13, THE VALVE WA",
+        "(CAN) WHILE CARRYING AT AD 2001-17-13 (JANAERO SOLENOID/SHUTOFF VALVE LEAK CHECK) THE HEATER FUEL PUMP WAS FOUND TO BE LEAKING OUT OF THE PO"
+      ]
+    },
+    "2003-14-03": {
+      "sdr_count": 3,
+      "samples": [
+        "FUEL LEAKING AT REGULATOR HOUSING, THIS IS THE NEW STYLE PUMP, AND IS NOT YET AFFECTED BY AD 2003-14-03. WE ARE NOTING SIMILAR LEAKS WITH SE",
+        "(CAN) DURING A ROUTINE ENGINE INSPECTION THE NR 1 ENGINE COWL WAS REMOVED TO FACILITATE THE INSPECTION ON THE ENGINE. WHEN THE COWL WAS REMO"
+      ]
+    },
+    "2004-25-16": {
+      "sdr_count": 3,
+      "samples": [
+        "(CAN) DURING AN INSPECTION NECESSARY BY AD 2004-25-16 THE FUEL REGULATOR WAS FOUND TO BE LEAKING AROUND THE SEAM. IT WAS NOT LEAKING ENOUGH ",
+        "(CAN) AD 2004-25-16, HEATER REGULATOR/CONTROL VALVE, P/N A23D04, WEEPING FUEL. ACTION TAKEN- DISABLED AT PRESENT, PARTS ON ORDER."
+      ]
+    },
+    "1998-18-12": {
+      "sdr_count": 2,
+      "samples": [
+        "CHECKED AD 98-18-12 AND PIPER SB 1035. FOUND SCREW BELOW TORQUE VALVE AFTER RE-TORQUE OF SCREWS. THE PUMP LEAKED.",
+        "PILOT REPORTED FUEL SMELL IN CABIN, LATER NOTIFIED FUEL LEAKING FROM ENGINE COMPARTMENT. TECHNICIAN FOUND LOW PRESSURE FUEL PUMP LEAKING AT "
+      ]
+    },
+    "2002-26-01": {
+      "sdr_count": 2,
+      "samples": [
+        "(CAN) DURING CLIMB, PILOTS NOTICED PARTIAL POWER LOSS ON THE LT ENGINE. THE AIRCRAFT RETURNED TO BASE AND LANDED SAFELY. MAINTENANCE INVESTI",
+        "(CAN) DURING CLIMB, PILOTS NOTICED PARTIAL POWER LOSS ON THE LT ENGINE. THE AIRCRAFT RETURNED TO BASE AND LANDED SAFELY. MAINTENANCE INVESTI"
+      ]
+    },
+    "2004-10-14": {
+      "sdr_count": 2,
+      "samples": [
+        "ON TAKEOFF THE NR 1 PROPELLER WAS DAMAGED BY ROCKS DUE TO SOFT SPOT IN GRAVEL RUNWAY. MX REPLACED PROPELLER, AND ENGINE WAS TO BE INSPECTED ",
+        "DURING THE PRE-TAXI CHECKLIST, STUDENT PILOT MISTAKENLY PLACED THE GEAR SELECTOR IN THE UP POSITION. THE NOSE GEAR RETRACTED, CAUSING THE NO"
+      ]
+    },
+    "2006-12-07": {
+      "sdr_count": 2,
+      "samples": [
+        "DURING CRUISE FLIGHT, THE PILOT REPORTED A LOUD BANG FOLLOWED BY EXCESSIVE VIBRATION, INCREASED POWER TO FULL TO MAINTAIN ALTITUDE AND MADE ",
+        "(CAN) ACFT WAS CLIMBING OUT ON A TRAINING FLIGHT. SHORTLY AFTER HEARD A LOUD BANG AND RPM DROPPED TO APPROX 1200. TURNED BACK AND LANDED SAF"
+      ]
+    },
+    "2008-08-14": {
+      "sdr_count": 2,
+      "samples": [
+        "(CAN) WHILE ACCOMPLISHING REPETITIVE INSP (50HR) FOR AD2008-08-14, FOUND BOTH ENGINE FUEL SERVO PLUGS LOOSE. BOTH PLUGS REMOVED, INSPECTED, ",
+        "PN 383943 PLUG FOUND HANGING BY SAFETY WIRE WHEN TROUBLESHOOTING LACK OF POWER FROM ENGINE. THREADS IN COVER MISSING. THIS SERVO WAS NOT INC"
+      ]
+    },
+    "2017-11-10": {
+      "sdr_count": 2,
+      "samples": [
+        "DEFECTIVE PART IS CRACKED AT A WELD AND HAD TO BE REPLACED UNDER WARRANTY. THE DEFECTIVE PART IS PART OF A KIT, PART NUMBER 05J2883. THE KIT",
+        "WHILE PERFORMING AN OIL CHANGE AND AD 17-11-10, WE DISCOVERED A CRACK IN THE WELD ASSEMBLY P/N 12509927 FOUND JUST AFTER THE WASTE GATE. INS"
+      ]
+    },
+    "2020-19-06": {
+      "sdr_count": 2,
+      "samples": [
+        "ENGINE WOULD NOT MAKE RED LINE RPM OR CYCLE. GOVERNOR REMOVED, DRIVE GEAR WOULD NOT TURN. GOVERNOR DISASSEMBLED AND FOUND BA59 BEARING FAILE",
+        "LEFT ENGINE ON AIRCRAFT WOULD NOT MAKE RPM OR CYCLE PROPELLER. BA59 BEARING FOUND IN LEFT ENGINE GOVERNOR, THIS UNIT THE RIGHT ENGINE PROPEL"
+      ]
+    },
+    "2024-05-01": {
+      "sdr_count": 2,
+      "samples": [
+        "ENGINE POWER & RPM LOSS IN FLIGHT. FUMES COMING THROUGH AIR VENT. EMERGENCY LANDING INTO KHFY. FOUND #1 PISTON CRACKED. TERMINATING ACTION F",
+        "ENGINE POWER & RPM LOSS IN FLIGHT. FUMES COMING THROUGH AIR VENT. EMERGENCY LANDING INTO KHFY. FOUND #1 PISTON CRACKED. TERMINATING ACTION F"
+      ]
+    },
+    "2024-19-10": {
+      "sdr_count": 2,
+      "samples": [
+        "WHILE COMPLYING WITH AD2024-19-10 / MSB-E4-043 (RTBORESCOPE INSPECTION), THE #2 PISTON ON THE RIGHT ENGINE WAS FOUND CRACKED. THE ENGINE WAS",
+        "WHEN COMPLYING WITH AD2024-19-10 / MSB-E4-043 (RTBORESCOPE) INSPECTION, THE #2 PISTON WAS FOUND CRACKED."
+      ]
+    },
+    "1995-24-05R1": {
+      "sdr_count": 1,
+      "samples": [
+        "DISASSEMBLED MCCAULEY PROPELLER FOR OVERHAUL - C/W AD 95-24-05R1. AFTER STRIPPING HUB, A CRACK DISCOVERED IN NR 1 BLADE SOCKET, 3 THREADS IN"
+      ]
+    },
+    "1997-21-01": {
+      "sdr_count": 1,
+      "samples": [
+        "PROPELLER INSPECTION FOUND CRACK APPROXIMATELY .820 INCH LONG, .040 INCH DEEP, TRAILING EDGE SIDE OF HUB OF NR 1 BLADE. AD 97-21-01 AND MCAU"
+      ]
+    },
+    "1996-12-04": {
+      "sdr_count": 1,
+      "samples": [
+        "SIX ENGINE PISTONS FOUND CRACKED IN PISTON PIN BOSS. CRACKS WERE ALL IN SAME AREA, UPPER PIN BOSS RUNNING PARALLEL TO PISTON PIN. ONE PISTON"
+      ]
+    },
+    "1997-21-02": {
+      "sdr_count": 1,
+      "samples": [
+        "(CAN) TEN HOURS AFTER COMPLIANCE OF FAA AD 97-15-01 (SS BY FAA AD 97-21-02), SIDE LOADING OF THE PISTON, THE AIRCRAFT OWNER COMPLAINED TO TH"
+      ]
+    },
+    "1997-15-11": {
+      "sdr_count": 1,
+      "samples": [
+        "INSPECTION FOUND PISTON PIN BROKEN AFFECTED BY AD 97-15-11."
+      ]
+    },
+    "1998-19-02": {
+      "sdr_count": 1,
+      "samples": [
+        "ENGINE DISASSEMBLED PER AD 98-19-02. FOUND NR 4 PISTON PIN BROKEN INTO TWO PIECES. REBUSHED NR 4 CONNECTING ROD, INSTALLED NEW PISTON AND RI"
+      ]
+    },
+    "1998-01-06": {
+      "sdr_count": 1,
+      "samples": [
+        "(CAN) ENGINE HAD JUST OVERHAULED AND FOUND TO BE RUNNING ROUGH IN THE LOW RPM RANGE. DIFFICULTY FOUND IN ADJUSTING IDLE MIXTURE. AFTER REVIE"
+      ]
+    },
+    "1999-19-01": {
+      "sdr_count": 1,
+      "samples": [
+        "ENGINE IN-FLIGHT FAILURE DUE TO BROKEN CRANKSHAFT. THIS CRANKSHAFT INSTALLED AS NEW ON MAY 4, 1999 TO REPLACE PREVIOUS NEW CRANKSHAFT AFFECT"
+      ]
+    },
+    "2000-15-10": {
+      "sdr_count": 1,
+      "samples": [
+        "MQY - DURING NDT INSPECTION OF RIGHT PROPELLER IAW AD 2000-15-10 AND MCCAULEY 88234, THE NR 4 PROPELLER BLADE FAILED THE EDDY CURRENT INSPEC"
+      ]
+    },
+    "2000-23-21": {
+      "sdr_count": 1,
+      "samples": [
+        "ENGINE WAS NOT MAKING FULL RPM. PROP GOV WAS REPLACED, GROUND RUN WAS NORMAL. SHORTLY AFTER TAKEOFF OIL PRESSURE FELL BELOW GREEN ARC. PILOT"
+      ]
+    },
+    "2003-13-17": {
+      "sdr_count": 1,
+      "samples": [
+        "(CAN) PROP WAS SENT IN TO US FOR AD 2003-13-17. PROP INSPECTION WAS NOT REQUIRED BY S/N, BUT IN THE AD THEY RECOMMENDED THAT ANY PROP THAT H"
+      ]
+    },
+    "2002-19-03": {
+      "sdr_count": 1,
+      "samples": [
+        "THE HARDWARE ATTACHING THE TURBOCHARGER SCAVANGE SUMP TO THE TURBOCHARGER BECAME LOOSE ALLOWING LARGE QUANITY OF OIL TO LEAK FROM THE ENGINE"
+      ]
+    },
+    "2001-23-08": {
+      "sdr_count": 1,
+      "samples": [
+        "ELIMINATED AD 2001-23-08 COMPLIANCE REQUIREMENT."
+      ]
+    },
+    "2005-14-12": {
+      "sdr_count": 1,
+      "samples": [
+        "(CAN) DURING AN INSPECTION OF THE BOLTS ACCORDING TO AD2005-14-12 ALL OF THE BOLTS FAILED THE TEST TORQUE.THE BOLTS WERE ALL OF BATCH NUMBER"
+      ]
+    },
+    "2005-26-10": {
+      "sdr_count": 1,
+      "samples": [
+        "IN RESPONSE TO AD 2005-26-10 ISSUED BY THE FAA, INSPECTED AIRCRAFT TO DETERMINE IF ANY OF SUSPECT SN CYLINDERS INSTALLED. FOUND 2 CYLINDERS "
+      ]
+    },
+    "2006-24-07": {
+      "sdr_count": 1,
+      "samples": [
+        "(CAN) PROPELLER WAS RECEIVED FOR COMPLIANCE WITH AD 2006-24-07. PROPELLER PREVIOUSLY OVERHAULED ON SEPTEMBER 20, 2000. THE PROPELLER WAS DIS"
+      ]
+    },
+    "2006-22-12": {
+      "sdr_count": 1,
+      "samples": [
+        "DURING INSPECTION OF AD 2006-22-12 TWO PROPELLER BOLTS WERE FOUND LOOSE. REPLACED PROPELLER BOLTS AND PROPELLER ASSEMBLY."
+      ]
+    },
+    "2006-18-15": {
+      "sdr_count": 1,
+      "samples": [
+        "ON JUNE 6,2007 PIPER SENECA N15156 WHILE IN CRUSE ON A TRAINING FLIGHT HAD A CATROSTRIFIC FAILRUE OF THE PROPELLER HUB CAUSING THE LOSS INFL"
+      ]
+    },
+    "2009-02-03": {
+      "sdr_count": 1,
+      "samples": [
+        "(CAN) RT ENGINE FUEL INJECTION SERVO PLUG P/N 383493 FOUND LOOSE WHILE CARRYING OUT REPETITIVE INSP IAW AD2009-02-03. PLUG SAFETY WIRE WAS I"
+      ]
+    },
+    "1997-18-02R1": {
+      "sdr_count": 1,
+      "samples": [
+        "PROPELLER SUBMITTED FOR INSPECTION IAW AD 97-18-02R1. BLADE SN A70190 FOUND CRACKED APPROX 3 INCH LONG IN V GROOVE OF BLADE SHANK. BLADE SN "
+      ]
+    },
+    "2009-19-07": {
+      "sdr_count": 1,
+      "samples": [
+        "(CAN) DURING ACCOMPLISHMENT OF AD 2009-19-07, MSB 09-1, NR 5 CYL HEAD FOUND CRACKED."
+      ]
+    },
+    "2010-11-04": {
+      "sdr_count": 1,
+      "samples": [
+        "DURING REMOVAL OF CYLINDER ASSEMBLIES FOR TOP O/H, FOUND SEVERAL LIFTERS SPALLED AND EXCESSIVE CAM LOBE WEAR. RECOMMEND THAT AD 2010-11-04 A"
+      ]
+    },
+    "2011-25-51": {
+      "sdr_count": 1,
+      "samples": [
+        "ENGINE FAILS TO START, PROP WAS LOCKED SOLID. STARTER ADAPTER REMOVED TO FIND 2 GEAR TEETH MISSING. EMERGENCY AD 2011-25-51 SEEMS TO BE RELE"
+      ]
+    },
+    "2007-04-19R1": {
+      "sdr_count": 1,
+      "samples": [
+        "CYLINDER HEAD CRACKED, CAUSED AN ENGINE POWER REDUCTION ON TAKEOFF: A SUCCESSFUL RETURN TO AIRPORT AND LANDING WAS ACCOMPLISHED. VISIBLE IN "
+      ]
+    },
+    "2005-01-14": {
+      "sdr_count": 1,
+      "samples": [
+        "(CAN) ENGINE CYLINDER COMPRESSION FOUND TO BE LOW AND GETTING LOWER EACH INSPECTION. HEADS REMOVED AND SENT FOR REPAIR. VALVE TRAIN FOUND DA"
+      ]
+    },
+    "2013-10-04": {
+      "sdr_count": 1,
+      "samples": [
+        "WHILE PERFORMING AD 2013-10-04 TO PREVENT POSSIBILITY OF AN IN-FLIGHT POWER PLANT FIRE DUE TO AN EXHAUST SYSTEM FAILURE ON N1188V A PA-31-35"
+      ]
+    },
+    "2004-05-24": {
+      "sdr_count": 1,
+      "samples": [
+        "DURING CRUISE FLIGHT, THE ENGINE QUIT WITHOUT WARNING. ACFT MADE AN OFF FIELD LANDING WITH NO DAMAGE TO THE ACFT. DURING MX, NOTED THAT THE "
+      ]
+    },
+    "2009-22-03": {
+      "sdr_count": 1,
+      "samples": [
+        "ACFT BROUGHT IN FOR AN ON WING INSPECTION UNDER AD 2009-22-03. INDICATION NOTED BY EDDY CURRENT INSPECTION. PROPELLER HUB REJECTED. THE PROP"
+      ]
+    },
+    "2017-16-11": {
+      "sdr_count": 1,
+      "samples": [
+        "DURING INSPECTION OF CONNECTING RODS FOR AD2017-16-11, MSB 632B, AN CONNECTING ROD BOLT WAS FOUND WITH INSUFFICIENT THREADS TO HOLD THE CONN"
+      ]
+    },
+    "2009-10-14": {
+      "sdr_count": 1,
+      "samples": [
+        "(CAN) DURING PROPELLER DISASSEMBLY AT OVERHAUL, TWO COUNTERWEIGHT SLUG BOLT HEADS BROKE OFF. ONE WHILE REMOVING THE LOCKWIRE AND THE OTHER W"
+      ]
+    },
+    "2015-21-01": {
+      "sdr_count": 1,
+      "samples": [
+        "ENGINE GEARBOX INPUT SPLINE SHEARED DURING STARTUP. AD 2015-21-01 \"START MONITORING SYSTEM\" PCW, BY START MONITORING SYSTEM IAW MSB-42-109-K"
+      ]
+    },
+    "2002-12-07": {
+      "sdr_count": 1,
+      "samples": [
+        "THE OWNER AND PILOT OF THE A\\C CONDUCTED AN OIL AND FILTER CHANGE. THE OWNER/PILOT THEN TOOK OFF FROM KAFJ. AFTER 15 MINUTES IN FLIGHT THE P"
+      ]
+    },
+    "2022-04-04": {
+      "sdr_count": 1,
+      "samples": [
+        "OIL FILTER ADAPTER IS AN F&M ENTERPRISES ADAPTER INSTALLED UNDER AN STC. IT IS AFFECTED BY A STRATUS MANDATORY SERVICE BULLETIN NO. SB-001, "
+      ]
+    },
+    "2022-18-02": {
+      "sdr_count": 1,
+      "samples": [
+        "PROPELLER BLADE SEPARATED FROM HUB ON TAKEOFF CAUSING ENGINE INBALANCE/FAILURE. PILOT MADE PRECAUTIONARY LANDING IN SOYBEAN FIELD ADJACENT T"
+      ]
+    },
+    "2003-22-05": {
+      "sdr_count": 1,
+      "samples": [
+        "DURING ACCOMPLISHMENT OF AD 2003-22-05 AN OUT OF LIMITS CRACK WAS FOUND IN THE #5 PROPELLER BLADE"
+      ]
+    },
+    "2021-09-04": {
+      "sdr_count": 1,
+      "samples": [
+        "DETECTED DEFECT INDICATION DURING EO 6753A070 (SB 767-53A0100 R3/AD 2021-09-04) STA 955 REAR SPAR BULKHEAD SIDE FITTING FAILSAFE STRAP ULTRA"
+      ]
+    },
+    "2026-04-11": {
+      "sdr_count": 1,
+      "samples": [
+        "DURING A 100HR INSP, WHILE INSPECTING THE OIL SUCTION SCREEN/FILTER, BRONZE CHUNKS WERE FOUND IN THE SUCTION SCREEN. PULLED THE SUCTION SCRE"
+      ]
+    }
+  },
+  "part_sdr": {
+    "AEC631397": 96,
+    "M3333": 32,
+    "AEL65102": 26,
+    "LW13388": 19,
+    "537721": 7,
+    "75060": 7,
+    "383493": 7,
+    "SL75060": 6,
+    "71907": 6,
+    "T10282": 5,
+    "AEL85099": 5,
+    "658595": 5,
+    "B3040": 4,
+    "SA629690": 4,
+    "B4500": 4,
+    "365533": 4,
+    "EQ6642": 3,
+    "RG17980": 3,
+    "RG9080": 3,
+    "631397": 3,
+    "AV2541801": 3,
+    "SA539988": 2,
+    "46C19839": 2,
+    "78008": 2,
+    "AL75060": 2,
+    "SA52000": 2,
+    "78030": 2,
+    "SA632932": 1,
+    "16498": 1,
+    "05K19987": 1,
+    "B4050": 1,
+    "653271": 1,
+    "77450": 1,
+    "78012": 1,
+    "892545": 1
+  },
+  "model_signals": {
+    "Austro Engine E4": {
+      "sdr_count": 130,
+      "cadors_count": 0
+    },
+    "Austro Engine E4-A": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Austro Engine E4-B": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Austro Engine E4-C": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Austro Engine E4P": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Bendix General": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Continental 0-300D": {
+      "sdr_count": 0,
+      "cadors_count": 17
+    },
+    "Continental 6-285-B": {
+      "sdr_count": 0,
+      "cadors_count": 77
+    },
+    "Continental A-65": {
+      "sdr_count": 0,
+      "cadors_count": 15
+    },
+    "Continental A-65-8": {
+      "sdr_count": 0,
+      "cadors_count": 107
+    },
+    "Continental A-65-8 X": {
+      "sdr_count": 0,
+      "cadors_count": 22
+    },
+    "Continental A-65-8F": {
+      "sdr_count": 0,
+      "cadors_count": 63
+    },
+    "Continental A-75-8": {
+      "sdr_count": 0,
+      "cadors_count": 10
+    },
+    "Continental A65": {
+      "sdr_count": 28,
+      "cadors_count": 0
+    },
+    "Continental A658": {
+      "sdr_count": 20,
+      "cadors_count": 0
+    },
+    "Continental A75": {
+      "sdr_count": 13,
+      "cadors_count": 0
+    },
+    "Continental C-115": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Continental C-125": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Continental C-145": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Continental C-145-2": {
+      "sdr_count": 0,
+      "cadors_count": 203
+    },
+    "Continental C-75": {
+      "sdr_count": 0,
+      "cadors_count": 5
+    },
+    "Continental C-85": {
+      "sdr_count": 0,
+      "cadors_count": 5
+    },
+    "Continental C-85-12": {
+      "sdr_count": 0,
+      "cadors_count": 104
+    },
+    "Continental C-85-12 X": {
+      "sdr_count": 0,
+      "cadors_count": 16
+    },
+    "Continental C-85-12F": {
+      "sdr_count": 0,
+      "cadors_count": 189
+    },
+    "Continental C-85-12F X": {
+      "sdr_count": 0,
+      "cadors_count": 38
+    },
+    "Continental C-85-12J": {
+      "sdr_count": 0,
+      "cadors_count": 14
+    },
+    "Continental C-85-8": {
+      "sdr_count": 0,
+      "cadors_count": 21
+    },
+    "Continental C-85-8F": {
+      "sdr_count": 0,
+      "cadors_count": 33
+    },
+    "Continental C-90": {
+      "sdr_count": 0,
+      "cadors_count": 4
+    },
+    "Continental C-90-12F": {
+      "sdr_count": 0,
+      "cadors_count": 143
+    },
+    "Continental C-90-12F X": {
+      "sdr_count": 0,
+      "cadors_count": 13
+    },
+    "Continental C-90-14F": {
+      "sdr_count": 0,
+      "cadors_count": 22
+    },
+    "Continental C-90-16F": {
+      "sdr_count": 0,
+      "cadors_count": 15
+    },
+    "Continental C-90-8F": {
+      "sdr_count": 0,
+      "cadors_count": 52
+    },
+    "Continental C1452": {
+      "sdr_count": 11,
+      "cadors_count": 0
+    },
+    "Continental C85": {
+      "sdr_count": 12,
+      "cadors_count": 0
+    },
+    "Continental C8512": {
+      "sdr_count": 15,
+      "cadors_count": 0
+    },
+    "Continental C8512F": {
+      "sdr_count": 30,
+      "cadors_count": 0
+    },
+    "Continental C90": {
+      "sdr_count": 18,
+      "cadors_count": 7
+    },
+    "Continental C9012F": {
+      "sdr_count": 19,
+      "cadors_count": 0
+    },
+    "Continental CD-135": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Continental CD-155": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Continental E-165": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Continental E-185": {
+      "sdr_count": 0,
+      "cadors_count": 4
+    },
+    "Continental E-185-8": {
+      "sdr_count": 0,
+      "cadors_count": 10
+    },
+    "Continental E-185-9": {
+      "sdr_count": 0,
+      "cadors_count": 25
+    },
+    "Continental E-225": {
+      "sdr_count": 0,
+      "cadors_count": 7
+    },
+    "Continental E-225-4": {
+      "sdr_count": 0,
+      "cadors_count": 54
+    },
+    "Continental E-225-8": {
+      "sdr_count": 0,
+      "cadors_count": 48
+    },
+    "Continental E225": {
+      "sdr_count": 13,
+      "cadors_count": 0
+    },
+    "Continental E2258": {
+      "sdr_count": 24,
+      "cadors_count": 0
+    },
+    "Continental GO-300": {
+      "sdr_count": 16,
+      "cadors_count": 4
+    },
+    "Continental GO-300-A": {
+      "sdr_count": 10,
+      "cadors_count": 24
+    },
+    "Continental GO-300-D": {
+      "sdr_count": 1,
+      "cadors_count": 16
+    },
+    "Continental GTSIO-520": {
+      "sdr_count": 69,
+      "cadors_count": 11
+    },
+    "Continental GTSIO-520-C": {
+      "sdr_count": 44,
+      "cadors_count": 50
+    },
+    "Continental GTSIO-520-D": {
+      "sdr_count": 18,
+      "cadors_count": 20
+    },
+    "Continental GTSIO-520-F": {
+      "sdr_count": 19,
+      "cadors_count": 4
+    },
+    "Continental GTSIO-520-H": {
+      "sdr_count": 105,
+      "cadors_count": 108
+    },
+    "Continental GTSIO-520-L": {
+      "sdr_count": 140,
+      "cadors_count": 91
+    },
+    "Continental GTSIO-520-M": {
+      "sdr_count": 163,
+      "cadors_count": 21
+    },
+    "Continental GTSIO-520-N": {
+      "sdr_count": 54,
+      "cadors_count": 16
+    },
+    "Continental General": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Continental IO-240": {
+      "sdr_count": 0,
+      "cadors_count": 2
+    },
+    "Continental IO-240-A": {
+      "sdr_count": 29,
+      "cadors_count": 3
+    },
+    "Continental IO-240-B": {
+      "sdr_count": 346,
+      "cadors_count": 3194
+    },
+    "Continental IO-346": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Continental IO-346-A": {
+      "sdr_count": 22,
+      "cadors_count": 16
+    },
+    "Continental IO-360": {
+      "sdr_count": 85,
+      "cadors_count": 77
+    },
+    "Continental IO-360-A": {
+      "sdr_count": 12,
+      "cadors_count": 19
+    },
+    "Continental IO-360-C": {
+      "sdr_count": 52,
+      "cadors_count": 122
+    },
+    "Continental IO-360-CCG": {
+      "sdr_count": 0,
+      "cadors_count": 12
+    },
+    "Continental IO-360-D": {
+      "sdr_count": 33,
+      "cadors_count": 81
+    },
+    "Continental IO-360-E": {
+      "sdr_count": 18,
+      "cadors_count": 0
+    },
+    "Continental IO-360-ES": {
+      "sdr_count": 176,
+      "cadors_count": 163
+    },
+    "Continental IO-360-G": {
+      "sdr_count": 55,
+      "cadors_count": 157
+    },
+    "Continental IO-360-GB": {
+      "sdr_count": 17,
+      "cadors_count": 53
+    },
+    "Continental IO-360-GB2": {
+      "sdr_count": 0,
+      "cadors_count": 14
+    },
+    "Continental IO-360-HB": {
+      "sdr_count": 37,
+      "cadors_count": 0
+    },
+    "Continental IO-360-K": {
+      "sdr_count": 26,
+      "cadors_count": 90
+    },
+    "Continental IO-360-KB": {
+      "sdr_count": 28,
+      "cadors_count": 180
+    },
+    "Continental IO-470": {
+      "sdr_count": 105,
+      "cadors_count": 89
+    },
+    "Continental IO-470-A": {
+      "sdr_count": 0,
+      "cadors_count": 23
+    },
+    "Continental IO-470-C": {
+      "sdr_count": 21,
+      "cadors_count": 37
+    },
+    "Continental IO-470-D": {
+      "sdr_count": 12,
+      "cadors_count": 38
+    },
+    "Continental IO-470-E": {
+      "sdr_count": 8,
+      "cadors_count": 49
+    },
+    "Continental IO-470-F": {
+      "sdr_count": 14,
+      "cadors_count": 99
+    },
+    "Continental IO-470-K": {
+      "sdr_count": 16,
+      "cadors_count": 9
+    },
+    "Continental IO-470-L": {
+      "sdr_count": 148,
+      "cadors_count": 308
+    },
+    "Continental IO-470-N": {
+      "sdr_count": 17,
+      "cadors_count": 76
+    },
+    "Continental IO-470-S": {
+      "sdr_count": 28,
+      "cadors_count": 91
+    },
+    "Continental IO-470-U": {
+      "sdr_count": 29,
+      "cadors_count": 8
+    },
+    "Continental IO-470-V": {
+      "sdr_count": 25,
+      "cadors_count": 15
+    },
+    "Continental IO-470-VO": {
+      "sdr_count": 32,
+      "cadors_count": 77
+    },
+    "Continental IO-520": {
+      "sdr_count": 448,
+      "cadors_count": 88
+    },
+    "Continental IO-520-A": {
+      "sdr_count": 76,
+      "cadors_count": 219
+    },
+    "Continental IO-520-B": {
+      "sdr_count": 77,
+      "cadors_count": 39
+    },
+    "Continental IO-520-BA": {
+      "sdr_count": 111,
+      "cadors_count": 82
+    },
+    "Continental IO-520-BB": {
+      "sdr_count": 390,
+      "cadors_count": 234
+    },
+    "Continental IO-520-C": {
+      "sdr_count": 335,
+      "cadors_count": 72
+    },
+    "Continental IO-520-CB": {
+      "sdr_count": 69,
+      "cadors_count": 32
+    },
+    "Continental IO-520-D": {
+      "sdr_count": 305,
+      "cadors_count": 1347
+    },
+    "Continental IO-520-DCA": {
+      "sdr_count": 0,
+      "cadors_count": 20
+    },
+    "Continental IO-520-DCF": {
+      "sdr_count": 0,
+      "cadors_count": 34
+    },
+    "Continental IO-520-E": {
+      "sdr_count": 12,
+      "cadors_count": 3
+    },
+    "Continental IO-520-F": {
+      "sdr_count": 771,
+      "cadors_count": 705
+    },
+    "Continental IO-520-FCD": {
+      "sdr_count": 0,
+      "cadors_count": 15
+    },
+    "Continental IO-520-J": {
+      "sdr_count": 10,
+      "cadors_count": 5
+    },
+    "Continental IO-520-K": {
+      "sdr_count": 14,
+      "cadors_count": 37
+    },
+    "Continental IO-520-L": {
+      "sdr_count": 264,
+      "cadors_count": 133
+    },
+    "Continental IO-520-M": {
+      "sdr_count": 188,
+      "cadors_count": 93
+    },
+    "Continental IO-520-MB": {
+      "sdr_count": 31,
+      "cadors_count": 162
+    },
+    "Continental IO-550": {
+      "sdr_count": 239,
+      "cadors_count": 121
+    },
+    "Continental IO-550-A": {
+      "sdr_count": 6,
+      "cadors_count": 15
+    },
+    "Continental IO-550-B": {
+      "sdr_count": 135,
+      "cadors_count": 164
+    },
+    "Continental IO-550-C": {
+      "sdr_count": 128,
+      "cadors_count": 117
+    },
+    "Continental IO-550-D": {
+      "sdr_count": 46,
+      "cadors_count": 284
+    },
+    "Continental IO-550-E1": {
+      "sdr_count": 0,
+      "cadors_count": 10
+    },
+    "Continental IO-550-F": {
+      "sdr_count": 81,
+      "cadors_count": 174
+    },
+    "Continental IO-550-G": {
+      "sdr_count": 25,
+      "cadors_count": 83
+    },
+    "Continental IO-550-G7": {
+      "sdr_count": 0,
+      "cadors_count": 23
+    },
+    "Continental IO-550-L": {
+      "sdr_count": 5,
+      "cadors_count": 9
+    },
+    "Continental IO-550-N": {
+      "sdr_count": 335,
+      "cadors_count": 755
+    },
+    "Continental IO-550-N2": {
+      "sdr_count": 0,
+      "cadors_count": 19
+    },
+    "Continental IO-550-N27": {
+      "sdr_count": 0,
+      "cadors_count": 56
+    },
+    "Continental IO-550-N7": {
+      "sdr_count": 0,
+      "cadors_count": 17
+    },
+    "Continental IOF-550": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Continental LTSIO-360": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Continental LTSIO-360-E": {
+      "sdr_count": 15,
+      "cadors_count": 2
+    },
+    "Continental LTSIO-360-EB": {
+      "sdr_count": 48,
+      "cadors_count": 59
+    },
+    "Continental LTSIO-360-EB1": {
+      "sdr_count": 0,
+      "cadors_count": 11
+    },
+    "Continental LTSIO-360-KB": {
+      "sdr_count": 17,
+      "cadors_count": 25
+    },
+    "Continental LTSIO-360-RB": {
+      "sdr_count": 30,
+      "cadors_count": 1
+    },
+    "Continental LTSIO-520": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Continental O-200": {
+      "sdr_count": 67,
+      "cadors_count": 68
+    },
+    "Continental O-200-A": {
+      "sdr_count": 451,
+      "cadors_count": 3692
+    },
+    "Continental O-200-A X": {
+      "sdr_count": 0,
+      "cadors_count": 61
+    },
+    "Continental O-200-A48": {
+      "sdr_count": 0,
+      "cadors_count": 58
+    },
+    "Continental O-300": {
+      "sdr_count": 37,
+      "cadors_count": 31
+    },
+    "Continental O-300-A": {
+      "sdr_count": 39,
+      "cadors_count": 313
+    },
+    "Continental O-300-A X": {
+      "sdr_count": 0,
+      "cadors_count": 10
+    },
+    "Continental O-300-B": {
+      "sdr_count": 6,
+      "cadors_count": 46
+    },
+    "Continental O-300-C": {
+      "sdr_count": 40,
+      "cadors_count": 349
+    },
+    "Continental O-300-D": {
+      "sdr_count": 89,
+      "cadors_count": 482
+    },
+    "Continental O-470": {
+      "sdr_count": 138,
+      "cadors_count": 249
+    },
+    "Continental O-470-11": {
+      "sdr_count": 0,
+      "cadors_count": 59
+    },
+    "Continental O-470-11B": {
+      "sdr_count": 0,
+      "cadors_count": 19
+    },
+    "Continental O-470-50": {
+      "sdr_count": 0,
+      "cadors_count": 92
+    },
+    "Continental O-470-A": {
+      "sdr_count": 1,
+      "cadors_count": 33
+    },
+    "Continental O-470-J": {
+      "sdr_count": 10,
+      "cadors_count": 55
+    },
+    "Continental O-470-K": {
+      "sdr_count": 53,
+      "cadors_count": 248
+    },
+    "Continental O-470-L": {
+      "sdr_count": 63,
+      "cadors_count": 317
+    },
+    "Continental O-470-LCR": {
+      "sdr_count": 0,
+      "cadors_count": 30
+    },
+    "Continental O-470-R": {
+      "sdr_count": 266,
+      "cadors_count": 1124
+    },
+    "Continental O-470-RCS": {
+      "sdr_count": 0,
+      "cadors_count": 13
+    },
+    "Continental O-470-S": {
+      "sdr_count": 72,
+      "cadors_count": 203
+    },
+    "Continental O-470-U": {
+      "sdr_count": 130,
+      "cadors_count": 413
+    },
+    "Continental O-520": {
+      "sdr_count": 8,
+      "cadors_count": 12
+    },
+    "Continental O-520-FTS": {
+      "sdr_count": 0,
+      "cadors_count": 27
+    },
+    "Continental O-520-U-TS": {
+      "sdr_count": 0,
+      "cadors_count": 22
+    },
+    "Continental O47011": {
+      "sdr_count": 24,
+      "cadors_count": 0
+    },
+    "Continental R-670": {
+      "sdr_count": 0,
+      "cadors_count": 11
+    },
+    "Continental TAE 125-01": {
+      "sdr_count": 0,
+      "cadors_count": 37
+    },
+    "Continental TAE 125-02": {
+      "sdr_count": 0,
+      "cadors_count": 43
+    },
+    "Continental TAE 125-02-114": {
+      "sdr_count": 12,
+      "cadors_count": 8
+    },
+    "Continental TAE 125-02-125": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Continental TAE 125-02-99": {
+      "sdr_count": 69,
+      "cadors_count": 66
+    },
+    "Continental TAE12501": {
+      "sdr_count": 25,
+      "cadors_count": 5
+    },
+    "Continental TAE12502": {
+      "sdr_count": 0,
+      "cadors_count": 13
+    },
+    "Continental TSIO-360": {
+      "sdr_count": 77,
+      "cadors_count": 19
+    },
+    "Continental TSIO-360-A": {
+      "sdr_count": 7,
+      "cadors_count": 28
+    },
+    "Continental TSIO-360-C": {
+      "sdr_count": 7,
+      "cadors_count": 13
+    },
+    "Continental TSIO-360-CB": {
+      "sdr_count": 17,
+      "cadors_count": 19
+    },
+    "Continental TSIO-360-CB6": {
+      "sdr_count": 0,
+      "cadors_count": 12
+    },
+    "Continental TSIO-360-E": {
+      "sdr_count": 37,
+      "cadors_count": 98
+    },
+    "Continental TSIO-360-EB": {
+      "sdr_count": 76,
+      "cadors_count": 346
+    },
+    "Continental TSIO-360-EB1": {
+      "sdr_count": 0,
+      "cadors_count": 32
+    },
+    "Continental TSIO-360-F": {
+      "sdr_count": 28,
+      "cadors_count": 51
+    },
+    "Continental TSIO-360-FB": {
+      "sdr_count": 50,
+      "cadors_count": 247
+    },
+    "Continental TSIO-360-GB": {
+      "sdr_count": 16,
+      "cadors_count": 69
+    },
+    "Continental TSIO-360-KB": {
+      "sdr_count": 57,
+      "cadors_count": 53
+    },
+    "Continental TSIO-360-LB": {
+      "sdr_count": 14,
+      "cadors_count": 60
+    },
+    "Continental TSIO-360-MB": {
+      "sdr_count": 19,
+      "cadors_count": 31
+    },
+    "Continental TSIO-360-MB1": {
+      "sdr_count": 0,
+      "cadors_count": 13
+    },
+    "Continental TSIO-360-RB": {
+      "sdr_count": 96,
+      "cadors_count": 65
+    },
+    "Continental TSIO-470": {
+      "sdr_count": 2,
+      "cadors_count": 0
+    },
+    "Continental TSIO-470-B": {
+      "sdr_count": 4,
+      "cadors_count": 12
+    },
+    "Continental TSIO-520": {
+      "sdr_count": 403,
+      "cadors_count": 128
+    },
+    "Continental TSIO-520-A": {
+      "sdr_count": 2,
+      "cadors_count": 18
+    },
+    "Continental TSIO-520-AE": {
+      "sdr_count": 16,
+      "cadors_count": 17
+    },
+    "Continental TSIO-520-AF": {
+      "sdr_count": 4,
+      "cadors_count": 19
+    },
+    "Continental TSIO-520-B": {
+      "sdr_count": 25,
+      "cadors_count": 85
+    },
+    "Continental TSIO-520-BB": {
+      "sdr_count": 10,
+      "cadors_count": 17
+    },
+    "Continental TSIO-520-BE": {
+      "sdr_count": 34,
+      "cadors_count": 29
+    },
+    "Continental TSIO-520-C": {
+      "sdr_count": 52,
+      "cadors_count": 90
+    },
+    "Continental TSIO-520-CE": {
+      "sdr_count": 10,
+      "cadors_count": 2
+    },
+    "Continental TSIO-520-E": {
+      "sdr_count": 217,
+      "cadors_count": 64
+    },
+    "Continental TSIO-520-EB": {
+      "sdr_count": 83,
+      "cadors_count": 56
+    },
+    "Continental TSIO-520-H": {
+      "sdr_count": 29,
+      "cadors_count": 105
+    },
+    "Continental TSIO-520-J": {
+      "sdr_count": 22,
+      "cadors_count": 20
+    },
+    "Continental TSIO-520-K": {
+      "sdr_count": 26,
+      "cadors_count": 2
+    },
+    "Continental TSIO-520-L": {
+      "sdr_count": 13,
+      "cadors_count": 1
+    },
+    "Continental TSIO-520-LB": {
+      "sdr_count": 2,
+      "cadors_count": 10
+    },
+    "Continental TSIO-520-M": {
+      "sdr_count": 120,
+      "cadors_count": 177
+    },
+    "Continental TSIO-520-N": {
+      "sdr_count": 70,
+      "cadors_count": 96
+    },
+    "Continental TSIO-520-NB": {
+      "sdr_count": 312,
+      "cadors_count": 475
+    },
+    "Continental TSIO-520-P": {
+      "sdr_count": 34,
+      "cadors_count": 79
+    },
+    "Continental TSIO-520-R": {
+      "sdr_count": 130,
+      "cadors_count": 149
+    },
+    "Continental TSIO-520-T": {
+      "sdr_count": 9,
+      "cadors_count": 10
+    },
+    "Continental TSIO-520-UB": {
+      "sdr_count": 31,
+      "cadors_count": 42
+    },
+    "Continental TSIO-520-VB": {
+      "sdr_count": 657,
+      "cadors_count": 122
+    },
+    "Continental TSIO-520-WB": {
+      "sdr_count": 28,
+      "cadors_count": 74
+    },
+    "Continental TSIO-550": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Continental TSIO-550-A": {
+      "sdr_count": 17,
+      "cadors_count": 28
+    },
+    "Continental TSIO-550-B": {
+      "sdr_count": 6,
+      "cadors_count": 5
+    },
+    "Continental TSIO-550-C": {
+      "sdr_count": 81,
+      "cadors_count": 109
+    },
+    "Continental TSIO-550-C1B": {
+      "sdr_count": 0,
+      "cadors_count": 16
+    },
+    "Continental TSIO-550-E": {
+      "sdr_count": 12,
+      "cadors_count": 15
+    },
+    "Continental TSIO-550-G": {
+      "sdr_count": 7,
+      "cadors_count": 7
+    },
+    "Continental TSIO-550-K": {
+      "sdr_count": 61,
+      "cadors_count": 166
+    },
+    "Continental TSIOF-550": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Continental W-670-6N": {
+      "sdr_count": 0,
+      "cadors_count": 13
+    },
+    "Hartzell General": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-13X20": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-3BTF-7A": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-8": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-82KL": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-82VF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-82VK": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-82VL-2C": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-82VL-2C1": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-82X20": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-82XF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-82XG": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-82XK": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-83X20": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-83XF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-83XK": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-92W": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-92WK": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-92Z": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-92ZK": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-A2VK-1": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-A2VK-2": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-A2XF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-A2XK": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-A2XL": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-A2YK-2": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-A3MVF-7B": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-A3V": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-A3VF-2D": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-A3VF-7": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-A3VK": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-A3XK": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-A6A-3": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-A6A-3A": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-ASBA-61-279": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3M": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3MN-3": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3P": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3R": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3T": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3TF-7": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3TF-7A": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3TN-2": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3TN-3": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3TN-3AE": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3TN-3AEY": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3TN-3C": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3TN-3D": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3TN-3DY": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3TN-3G": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3TN-3N": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3TN-5": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3TN-5DL": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3TN-5E": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3TN-5FL": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3TN-5K": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3TN-5U": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3TN-5V": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3W": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B3Z": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4M": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4MN-5": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4MN-5AL": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4MN-5B": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4MN-5BL": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4MP-3": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4MP-3A": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4MP-3B": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4MP-3C": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4MP-5": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4N-ML": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4T": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4TN": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4TN-3": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4TN-5": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4TN-5DL": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4TN-5EL": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4TN-5L": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4TN-5ML": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4TN-5NL": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B4TN-S": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B5M": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B5MA-2": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B5MA-3": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B5MA-3D": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B5MA-3M": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B5MA-5A": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B5MA-5H": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B5MP-3": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B5MP-3A": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B5MP-3C": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B5MP-3D": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B5MP-3F": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B5MP-3G": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B5MP-5": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-B5MP-5BL": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-BCTN-3B": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-BM5P-3C": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2Y": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YF-2CUF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YK": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YK-1B": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YK-1BF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YK-2CEUF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YK-2CGUF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YK-2CLEUF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YK-2CLGUF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YK-2CU": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YK-2CUF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YK-4BF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YK-4CF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YK-4FC7666A": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YK-CUF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YKR-1BF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YL-1BF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YR-1BF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YR-1RF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YR-2CGUF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YR-2CLEUF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C2YR-4CF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C3YF-1RF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C3YF-5F": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C3YR-1RF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C3YR-2LUF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-C3YR-2UF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-D3X20": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-E2YL-2BLSF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-E2YL-2BSF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-E2YL-2BTF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-E2YR-1BF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-E2YR-2RBS": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-E2YR-2RBSF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-E3YR-2AFT": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-E3YR-2ALTF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-E3YR-2ATF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-E3YR-2UF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-E4A": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-E4A-3": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-E4A-3J": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-E4N-3": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-E4N-3G": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-E5B": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-E5B-5": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-E5N-3": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-F2YL-2UF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-F2YR-1F": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-I3YR-1RF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-M2YR-2CEUF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Hartzell HC-M2YR-2CLEUF": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Kelly Aerospace General": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming 125 HP": {
+      "sdr_count": 0,
+      "cadors_count": 68
+    },
+    "Lycoming A320-E2D": {
+      "sdr_count": 0,
+      "cadors_count": 21
+    },
+    "Lycoming AEIO-320": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming AEIO-320-E1B": {
+      "sdr_count": 12,
+      "cadors_count": 8
+    },
+    "Lycoming AEIO-320-E2B": {
+      "sdr_count": 6,
+      "cadors_count": 6
+    },
+    "Lycoming AEIO-360": {
+      "sdr_count": 29,
+      "cadors_count": 11
+    },
+    "Lycoming AEIO-360-A1A": {
+      "sdr_count": 11,
+      "cadors_count": 40
+    },
+    "Lycoming AEIO-360-A1B6": {
+      "sdr_count": 191,
+      "cadors_count": 199
+    },
+    "Lycoming AEIO-360-A1E": {
+      "sdr_count": 3,
+      "cadors_count": 34
+    },
+    "Lycoming AEIO-360-B2F": {
+      "sdr_count": 15,
+      "cadors_count": 2
+    },
+    "Lycoming AEIO-360-H1A": {
+      "sdr_count": 7,
+      "cadors_count": 16
+    },
+    "Lycoming AEIO-360-H1B": {
+      "sdr_count": 8,
+      "cadors_count": 36
+    },
+    "Lycoming AEIO-390": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming AEIO-540": {
+      "sdr_count": 21,
+      "cadors_count": 47
+    },
+    "Lycoming AEIO-540-D4A": {
+      "sdr_count": 0,
+      "cadors_count": 25
+    },
+    "Lycoming AEIO-540-D4A5": {
+      "sdr_count": 75,
+      "cadors_count": 22
+    },
+    "Lycoming AEIO-540-D4D5": {
+      "sdr_count": 129,
+      "cadors_count": 173
+    },
+    "Lycoming AEIO-540-L1B5": {
+      "sdr_count": 12,
+      "cadors_count": 18
+    },
+    "Lycoming AEIO-580": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming AIO-320": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming AIO-360": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming ALF502L": {
+      "sdr_count": 11,
+      "cadors_count": 0
+    },
+    "Lycoming ALF502L2": {
+      "sdr_count": 14,
+      "cadors_count": 0
+    },
+    "Lycoming ALF502R": {
+      "sdr_count": 20,
+      "cadors_count": 0
+    },
+    "Lycoming ALF502R3A": {
+      "sdr_count": 38,
+      "cadors_count": 0
+    },
+    "Lycoming ALF502R5": {
+      "sdr_count": 830,
+      "cadors_count": 0
+    },
+    "Lycoming GO-435": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming GO-435-C2": {
+      "sdr_count": 1,
+      "cadors_count": 20
+    },
+    "Lycoming GO-435-C2B2": {
+      "sdr_count": 1,
+      "cadors_count": 9
+    },
+    "Lycoming GO-480": {
+      "sdr_count": 10,
+      "cadors_count": 5
+    },
+    "Lycoming GO-480-G1D6": {
+      "sdr_count": 16,
+      "cadors_count": 19
+    },
+    "Lycoming GSO-480": {
+      "sdr_count": 1,
+      "cadors_count": 0
+    },
+    "Lycoming General": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming HIO-360": {
+      "sdr_count": 26,
+      "cadors_count": 4
+    },
+    "Lycoming HIO-360-C1A": {
+      "sdr_count": 21,
+      "cadors_count": 3
+    },
+    "Lycoming HIO-360-D1A": {
+      "sdr_count": 84,
+      "cadors_count": 73
+    },
+    "Lycoming HIO-360-E1AD": {
+      "sdr_count": 20,
+      "cadors_count": 13
+    },
+    "Lycoming HIO-360-E1BD": {
+      "sdr_count": 2,
+      "cadors_count": 8
+    },
+    "Lycoming HIO-360-F1AD": {
+      "sdr_count": 19,
+      "cadors_count": 21
+    },
+    "Lycoming HIO-360-G1A": {
+      "sdr_count": 8,
+      "cadors_count": 35
+    },
+    "Lycoming HIO-390": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming HIO-540": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming HO-360": {
+      "sdr_count": 7,
+      "cadors_count": 0
+    },
+    "Lycoming HO-360-C1A": {
+      "sdr_count": 56,
+      "cadors_count": 33
+    },
+    "Lycoming IGO-480": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming IGO-540": {
+      "sdr_count": 3,
+      "cadors_count": 0
+    },
+    "Lycoming IGSO-480": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming IGSO-540": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming IO-320": {
+      "sdr_count": 40,
+      "cadors_count": 16
+    },
+    "Lycoming IO-320-B1A": {
+      "sdr_count": 78,
+      "cadors_count": 500
+    },
+    "Lycoming IO-320-C1A": {
+      "sdr_count": 8,
+      "cadors_count": 48
+    },
+    "Lycoming IO-320-D1A": {
+      "sdr_count": 0,
+      "cadors_count": 14
+    },
+    "Lycoming IO-320-E1A": {
+      "sdr_count": 2,
+      "cadors_count": 14
+    },
+    "Lycoming IO-320-E2A": {
+      "sdr_count": 10,
+      "cadors_count": 20
+    },
+    "Lycoming IO-320-E2D": {
+      "sdr_count": 3,
+      "cadors_count": 7
+    },
+    "Lycoming IO-360": {
+      "sdr_count": 0,
+      "cadors_count": 102
+    },
+    "Lycoming IO-360-A1A": {
+      "sdr_count": 317,
+      "cadors_count": 421
+    },
+    "Lycoming IO-360-A1B": {
+      "sdr_count": 38,
+      "cadors_count": 268
+    },
+    "Lycoming IO-360-A1B6": {
+      "sdr_count": 203,
+      "cadors_count": 285
+    },
+    "Lycoming IO-360-A1B6D": {
+      "sdr_count": 3,
+      "cadors_count": 253
+    },
+    "Lycoming IO-360-A1C": {
+      "sdr_count": 11,
+      "cadors_count": 2
+    },
+    "Lycoming IO-360-A1D6": {
+      "sdr_count": 2,
+      "cadors_count": 23
+    },
+    "Lycoming IO-360-A2B": {
+      "sdr_count": 9,
+      "cadors_count": 16
+    },
+    "Lycoming IO-360-A3B6": {
+      "sdr_count": 68,
+      "cadors_count": 32
+    },
+    "Lycoming IO-360-A3B6D": {
+      "sdr_count": 19,
+      "cadors_count": 165
+    },
+    "Lycoming IO-360-B1A": {
+      "sdr_count": 3,
+      "cadors_count": 16
+    },
+    "Lycoming IO-360-B1B": {
+      "sdr_count": 49,
+      "cadors_count": 144
+    },
+    "Lycoming IO-360-B1E": {
+      "sdr_count": 31,
+      "cadors_count": 216
+    },
+    "Lycoming IO-360-B1G6": {
+      "sdr_count": 0,
+      "cadors_count": 22
+    },
+    "Lycoming IO-360-B2B": {
+      "sdr_count": 0,
+      "cadors_count": 18
+    },
+    "Lycoming IO-360-B4A": {
+      "sdr_count": 65,
+      "cadors_count": 15
+    },
+    "Lycoming IO-360-C1C": {
+      "sdr_count": 86,
+      "cadors_count": 338
+    },
+    "Lycoming IO-360-C1C6": {
+      "sdr_count": 104,
+      "cadors_count": 132
+    },
+    "Lycoming IO-360-C1D6": {
+      "sdr_count": 13,
+      "cadors_count": 77
+    },
+    "Lycoming IO-360-C1E6": {
+      "sdr_count": 72,
+      "cadors_count": 273
+    },
+    "Lycoming IO-360-C1F": {
+      "sdr_count": 0,
+      "cadors_count": 12
+    },
+    "Lycoming IO-360-L2A": {
+      "sdr_count": 1000,
+      "cadors_count": 3970
+    },
+    "Lycoming IO-360-LYC": {
+      "sdr_count": 18,
+      "cadors_count": 0
+    },
+    "Lycoming IO-360-M1": {
+      "sdr_count": 0,
+      "cadors_count": 12
+    },
+    "Lycoming IO-360-M1A": {
+      "sdr_count": 128,
+      "cadors_count": 466
+    },
+    "Lycoming IO-360-M1BD": {
+      "sdr_count": 0,
+      "cadors_count": 13
+    },
+    "Lycoming IO-390": {
+      "sdr_count": 0,
+      "cadors_count": 18
+    },
+    "Lycoming IO-390-C3B6": {
+      "sdr_count": 1,
+      "cadors_count": 12
+    },
+    "Lycoming IO-390-X": {
+      "sdr_count": 0,
+      "cadors_count": 14
+    },
+    "Lycoming IO-540": {
+      "sdr_count": 270,
+      "cadors_count": 128
+    },
+    "Lycoming IO-540-A1A5": {
+      "sdr_count": 6,
+      "cadors_count": 30
+    },
+    "Lycoming IO-540-AA1A5": {
+      "sdr_count": 0,
+      "cadors_count": 12
+    },
+    "Lycoming IO-540-AB1A5": {
+      "sdr_count": 138,
+      "cadors_count": 330
+    },
+    "Lycoming IO-540-AC1A5": {
+      "sdr_count": 45,
+      "cadors_count": 39
+    },
+    "Lycoming IO-540-AE1A5": {
+      "sdr_count": 924,
+      "cadors_count": 956
+    },
+    "Lycoming IO-540-B1A5": {
+      "sdr_count": 15,
+      "cadors_count": 2
+    },
+    "Lycoming IO-540-C1B5": {
+      "sdr_count": 3,
+      "cadors_count": 8
+    },
+    "Lycoming IO-540-C4B5": {
+      "sdr_count": 189,
+      "cadors_count": 600
+    },
+    "Lycoming IO-540-C4D5": {
+      "sdr_count": 14,
+      "cadors_count": 0
+    },
+    "Lycoming IO-540-C4D5D": {
+      "sdr_count": 0,
+      "cadors_count": 34
+    },
+    "Lycoming IO-540-D4A5": {
+      "sdr_count": 18,
+      "cadors_count": 132
+    },
+    "Lycoming IO-540-E1A5": {
+      "sdr_count": 39,
+      "cadors_count": 18
+    },
+    "Lycoming IO-540-E1B5": {
+      "sdr_count": 87,
+      "cadors_count": 23
+    },
+    "Lycoming IO-540-G1D5": {
+      "sdr_count": 0,
+      "cadors_count": 22
+    },
+    "Lycoming IO-540-J4A5": {
+      "sdr_count": 4,
+      "cadors_count": 15
+    },
+    "Lycoming IO-540-K": {
+      "sdr_count": 0,
+      "cadors_count": 22
+    },
+    "Lycoming IO-540-K1A5": {
+      "sdr_count": 169,
+      "cadors_count": 203
+    },
+    "Lycoming IO-540-K1A5D": {
+      "sdr_count": 3,
+      "cadors_count": 13
+    },
+    "Lycoming IO-540-K1B5": {
+      "sdr_count": 104,
+      "cadors_count": 45
+    },
+    "Lycoming IO-540-K1E5": {
+      "sdr_count": 4,
+      "cadors_count": 18
+    },
+    "Lycoming IO-540-K1F5": {
+      "sdr_count": 7,
+      "cadors_count": 10
+    },
+    "Lycoming IO-540-K1G5": {
+      "sdr_count": 166,
+      "cadors_count": 44
+    },
+    "Lycoming IO-540-K1G5D": {
+      "sdr_count": 42,
+      "cadors_count": 84
+    },
+    "Lycoming IO-540-K1H5": {
+      "sdr_count": 0,
+      "cadors_count": 16
+    },
+    "Lycoming IO-540-K1J5": {
+      "sdr_count": 70,
+      "cadors_count": 25
+    },
+    "Lycoming IO-540-L1A5": {
+      "sdr_count": 11,
+      "cadors_count": 0
+    },
+    "Lycoming IO-540-L1C5": {
+      "sdr_count": 0,
+      "cadors_count": 72
+    },
+    "Lycoming IO-540-M1A5": {
+      "sdr_count": 11,
+      "cadors_count": 44
+    },
+    "Lycoming IO-540-N1A5": {
+      "sdr_count": 2,
+      "cadors_count": 29
+    },
+    "Lycoming IO-540-S1A5": {
+      "sdr_count": 32,
+      "cadors_count": 42
+    },
+    "Lycoming IO-540-T4A5D": {
+      "sdr_count": 0,
+      "cadors_count": 10
+    },
+    "Lycoming IO-540-T4B5": {
+      "sdr_count": 18,
+      "cadors_count": 17
+    },
+    "Lycoming IO-540-T4B5D": {
+      "sdr_count": 0,
+      "cadors_count": 29
+    },
+    "Lycoming IO-540-V4A5": {
+      "sdr_count": 3,
+      "cadors_count": 10
+    },
+    "Lycoming IO-540-W1A5": {
+      "sdr_count": 18,
+      "cadors_count": 16
+    },
+    "Lycoming IO-540-W1A5D": {
+      "sdr_count": 0,
+      "cadors_count": 50
+    },
+    "Lycoming IO-580": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming IO-580-B1A": {
+      "sdr_count": 0,
+      "cadors_count": 23
+    },
+    "Lycoming IO-720": {
+      "sdr_count": 13,
+      "cadors_count": 1
+    },
+    "Lycoming IO-720-A1B": {
+      "sdr_count": 50,
+      "cadors_count": 7
+    },
+    "Lycoming IO-720-B1B": {
+      "sdr_count": 10,
+      "cadors_count": 9
+    },
+    "Lycoming IVO-360": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming IVO-435": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming IVO-540": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming LF5071F": {
+      "sdr_count": 128,
+      "cadors_count": 0
+    },
+    "Lycoming LHIO-360": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming LIO-320": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming LIO-320-B1A": {
+      "sdr_count": 0,
+      "cadors_count": 11
+    },
+    "Lycoming LIO-360": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming LIO-360-C1E6": {
+      "sdr_count": 18,
+      "cadors_count": 82
+    },
+    "Lycoming LO-360": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming LO-360-A1G6": {
+      "sdr_count": 25,
+      "cadors_count": 0
+    },
+    "Lycoming LO-360-A1G6D": {
+      "sdr_count": 0,
+      "cadors_count": 37
+    },
+    "Lycoming LO-360-A1H6": {
+      "sdr_count": 95,
+      "cadors_count": 13
+    },
+    "Lycoming LO-360-E1A6": {
+      "sdr_count": 51,
+      "cadors_count": 0
+    },
+    "Lycoming LO-360-E1A6D": {
+      "sdr_count": 0,
+      "cadors_count": 21
+    },
+    "Lycoming LTIO-360": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming LTIO-540": {
+      "sdr_count": 23,
+      "cadors_count": 0
+    },
+    "Lycoming LTIO-540-F2BD": {
+      "sdr_count": 14,
+      "cadors_count": 29
+    },
+    "Lycoming LTIO-540-J2B": {
+      "sdr_count": 39,
+      "cadors_count": 2
+    },
+    "Lycoming LTIO-540-J2BD": {
+      "sdr_count": 457,
+      "cadors_count": 154
+    },
+    "Lycoming LTO-360": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming LTS101600A": {
+      "sdr_count": 31,
+      "cadors_count": 0
+    },
+    "Lycoming LTS101600A2": {
+      "sdr_count": 26,
+      "cadors_count": 0
+    },
+    "Lycoming LTS101600A3": {
+      "sdr_count": 75,
+      "cadors_count": 0
+    },
+    "Lycoming LTS101650B1": {
+      "sdr_count": 621,
+      "cadors_count": 0
+    },
+    "Lycoming LTS101700D2": {
+      "sdr_count": 118,
+      "cadors_count": 0
+    },
+    "Lycoming LTS101750B1": {
+      "sdr_count": 362,
+      "cadors_count": 0
+    },
+    "Lycoming LTS101750B2": {
+      "sdr_count": 11,
+      "cadors_count": 0
+    },
+    "Lycoming LTS101750C1": {
+      "sdr_count": 70,
+      "cadors_count": 0
+    },
+    "Lycoming O-145": {
+      "sdr_count": 1,
+      "cadors_count": 0
+    },
+    "Lycoming O-233": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming O-235": {
+      "sdr_count": 84,
+      "cadors_count": 55
+    },
+    "Lycoming O-235-C": {
+      "sdr_count": 4,
+      "cadors_count": 40
+    },
+    "Lycoming O-235-C1": {
+      "sdr_count": 17,
+      "cadors_count": 166
+    },
+    "Lycoming O-235-C1B": {
+      "sdr_count": 5,
+      "cadors_count": 28
+    },
+    "Lycoming O-235-C2C": {
+      "sdr_count": 10,
+      "cadors_count": 73
+    },
+    "Lycoming O-235-H2C": {
+      "sdr_count": 17,
+      "cadors_count": 0
+    },
+    "Lycoming O-235-K2C": {
+      "sdr_count": 17,
+      "cadors_count": 72
+    },
+    "Lycoming O-235-L2A": {
+      "sdr_count": 4,
+      "cadors_count": 25
+    },
+    "Lycoming O-235-L2C": {
+      "sdr_count": 527,
+      "cadors_count": 4687
+    },
+    "Lycoming O-235-L2CM": {
+      "sdr_count": 0,
+      "cadors_count": 138
+    },
+    "Lycoming O-235-N2C": {
+      "sdr_count": 55,
+      "cadors_count": 188
+    },
+    "Lycoming O-290": {
+      "sdr_count": 21,
+      "cadors_count": 60
+    },
+    "Lycoming O-290-D": {
+      "sdr_count": 3,
+      "cadors_count": 87
+    },
+    "Lycoming O-290-D X": {
+      "sdr_count": 0,
+      "cadors_count": 10
+    },
+    "Lycoming O-290-D2": {
+      "sdr_count": 11,
+      "cadors_count": 102
+    },
+    "Lycoming O-290-D2 X": {
+      "sdr_count": 0,
+      "cadors_count": 20
+    },
+    "Lycoming O-290-D2B": {
+      "sdr_count": 0,
+      "cadors_count": 13
+    },
+    "Lycoming O-290-G": {
+      "sdr_count": 0,
+      "cadors_count": 15
+    },
+    "Lycoming O-320": {
+      "sdr_count": 346,
+      "cadors_count": 394
+    },
+    "Lycoming O-320 X": {
+      "sdr_count": 0,
+      "cadors_count": 20
+    },
+    "Lycoming O-320-A": {
+      "sdr_count": 0,
+      "cadors_count": 12
+    },
+    "Lycoming O-320-A1A": {
+      "sdr_count": 6,
+      "cadors_count": 164
+    },
+    "Lycoming O-320-A2A": {
+      "sdr_count": 5,
+      "cadors_count": 41
+    },
+    "Lycoming O-320-A2B": {
+      "sdr_count": 73,
+      "cadors_count": 523
+    },
+    "Lycoming O-320-A2B X": {
+      "sdr_count": 0,
+      "cadors_count": 43
+    },
+    "Lycoming O-320-A2D": {
+      "sdr_count": 18,
+      "cadors_count": 69
+    },
+    "Lycoming O-320-A3B": {
+      "sdr_count": 3,
+      "cadors_count": 32
+    },
+    "Lycoming O-320-B1A": {
+      "sdr_count": 3,
+      "cadors_count": 13
+    },
+    "Lycoming O-320-B2A": {
+      "sdr_count": 3,
+      "cadors_count": 38
+    },
+    "Lycoming O-320-B2B": {
+      "sdr_count": 27,
+      "cadors_count": 150
+    },
+    "Lycoming O-320-B2C": {
+      "sdr_count": 173,
+      "cadors_count": 295
+    },
+    "Lycoming O-320-B3B": {
+      "sdr_count": 4,
+      "cadors_count": 58
+    },
+    "Lycoming O-320-D1A": {
+      "sdr_count": 24,
+      "cadors_count": 62
+    },
+    "Lycoming O-320-D1D": {
+      "sdr_count": 13,
+      "cadors_count": 41
+    },
+    "Lycoming O-320-D1F": {
+      "sdr_count": 0,
+      "cadors_count": 10
+    },
+    "Lycoming O-320-D2A": {
+      "sdr_count": 67,
+      "cadors_count": 177
+    },
+    "Lycoming O-320-D2B": {
+      "sdr_count": 2,
+      "cadors_count": 47
+    },
+    "Lycoming O-320-D2G": {
+      "sdr_count": 28,
+      "cadors_count": 144
+    },
+    "Lycoming O-320-D2H": {
+      "sdr_count": 0,
+      "cadors_count": 24
+    },
+    "Lycoming O-320-D2J": {
+      "sdr_count": 295,
+      "cadors_count": 3376
+    },
+    "Lycoming O-320-D3G": {
+      "sdr_count": 282,
+      "cadors_count": 597
+    },
+    "Lycoming O-320-E2A": {
+      "sdr_count": 88,
+      "cadors_count": 864
+    },
+    "Lycoming O-320-E2C": {
+      "sdr_count": 8,
+      "cadors_count": 45
+    },
+    "Lycoming O-320-E2D": {
+      "sdr_count": 506,
+      "cadors_count": 7513
+    },
+    "Lycoming O-320-E2D X": {
+      "sdr_count": 0,
+      "cadors_count": 16
+    },
+    "Lycoming O-320-E2G": {
+      "sdr_count": 25,
+      "cadors_count": 253
+    },
+    "Lycoming O-320-E2H": {
+      "sdr_count": 2,
+      "cadors_count": 70
+    },
+    "Lycoming O-320-E3D": {
+      "sdr_count": 120,
+      "cadors_count": 1195
+    },
+    "Lycoming O-320-E3H": {
+      "sdr_count": 1,
+      "cadors_count": 10
+    },
+    "Lycoming O-320-H2AD": {
+      "sdr_count": 332,
+      "cadors_count": 2748
+    },
+    "Lycoming O-340": {
+      "sdr_count": 4,
+      "cadors_count": 5
+    },
+    "Lycoming O-360": {
+      "sdr_count": 289,
+      "cadors_count": 111
+    },
+    "Lycoming O-360-A1A": {
+      "sdr_count": 107,
+      "cadors_count": 754
+    },
+    "Lycoming O-360-A1A X": {
+      "sdr_count": 0,
+      "cadors_count": 14
+    },
+    "Lycoming O-360-A1D": {
+      "sdr_count": 87,
+      "cadors_count": 347
+    },
+    "Lycoming O-360-A1F": {
+      "sdr_count": 3,
+      "cadors_count": 13
+    },
+    "Lycoming O-360-A1F6": {
+      "sdr_count": 91,
+      "cadors_count": 169
+    },
+    "Lycoming O-360-A1F6D": {
+      "sdr_count": 5,
+      "cadors_count": 123
+    },
+    "Lycoming O-360-A1G": {
+      "sdr_count": 16,
+      "cadors_count": 0
+    },
+    "Lycoming O-360-A1G6D": {
+      "sdr_count": 29,
+      "cadors_count": 178
+    },
+    "Lycoming O-360-A1H": {
+      "sdr_count": 31,
+      "cadors_count": 0
+    },
+    "Lycoming O-360-A1H6": {
+      "sdr_count": 169,
+      "cadors_count": 220
+    },
+    "Lycoming O-360-A1P": {
+      "sdr_count": 6,
+      "cadors_count": 73
+    },
+    "Lycoming O-360-A2A": {
+      "sdr_count": 4,
+      "cadors_count": 76
+    },
+    "Lycoming O-360-A2F": {
+      "sdr_count": 4,
+      "cadors_count": 54
+    },
+    "Lycoming O-360-A2G": {
+      "sdr_count": 1,
+      "cadors_count": 16
+    },
+    "Lycoming O-360-A3A": {
+      "sdr_count": 40,
+      "cadors_count": 268
+    },
+    "Lycoming O-360-A4A": {
+      "sdr_count": 77,
+      "cadors_count": 445
+    },
+    "Lycoming O-360-A4G": {
+      "sdr_count": 3,
+      "cadors_count": 27
+    },
+    "Lycoming O-360-A4J": {
+      "sdr_count": 5,
+      "cadors_count": 11
+    },
+    "Lycoming O-360-A4K": {
+      "sdr_count": 59,
+      "cadors_count": 539
+    },
+    "Lycoming O-360-A4M": {
+      "sdr_count": 561,
+      "cadors_count": 885
+    },
+    "Lycoming O-360-A4ML": {
+      "sdr_count": 0,
+      "cadors_count": 12
+    },
+    "Lycoming O-360-A4N": {
+      "sdr_count": 2,
+      "cadors_count": 32
+    },
+    "Lycoming O-360-B2B": {
+      "sdr_count": 0,
+      "cadors_count": 15
+    },
+    "Lycoming O-360-C1F": {
+      "sdr_count": 21,
+      "cadors_count": 29
+    },
+    "Lycoming O-360-C1G": {
+      "sdr_count": 11,
+      "cadors_count": 37
+    },
+    "Lycoming O-360-C2A": {
+      "sdr_count": 19,
+      "cadors_count": 31
+    },
+    "Lycoming O-360-C2B": {
+      "sdr_count": 17,
+      "cadors_count": 0
+    },
+    "Lycoming O-360-C2E": {
+      "sdr_count": 134,
+      "cadors_count": 74
+    },
+    "Lycoming O-360-C4P": {
+      "sdr_count": 13,
+      "cadors_count": 31
+    },
+    "Lycoming O-360-E1A6": {
+      "sdr_count": 128,
+      "cadors_count": 0
+    },
+    "Lycoming O-360-E1A6D": {
+      "sdr_count": 27,
+      "cadors_count": 386
+    },
+    "Lycoming O-360-F1A6": {
+      "sdr_count": 148,
+      "cadors_count": 266
+    },
+    "Lycoming O-360-J2A": {
+      "sdr_count": 276,
+      "cadors_count": 157
+    },
+    "Lycoming O-435": {
+      "sdr_count": 0,
+      "cadors_count": 2
+    },
+    "Lycoming O-435-C": {
+      "sdr_count": 2,
+      "cadors_count": 13
+    },
+    "Lycoming O-480": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming O-540": {
+      "sdr_count": 107,
+      "cadors_count": 80
+    },
+    "Lycoming O-540-A1A": {
+      "sdr_count": 7,
+      "cadors_count": 4
+    },
+    "Lycoming O-540-A1A5": {
+      "sdr_count": 7,
+      "cadors_count": 54
+    },
+    "Lycoming O-540-A1B5": {
+      "sdr_count": 2,
+      "cadors_count": 22
+    },
+    "Lycoming O-540-A1C5": {
+      "sdr_count": 9,
+      "cadors_count": 44
+    },
+    "Lycoming O-540-A1D5": {
+      "sdr_count": 28,
+      "cadors_count": 209
+    },
+    "Lycoming O-540-A4B5": {
+      "sdr_count": 4,
+      "cadors_count": 17
+    },
+    "Lycoming O-540-B1A5": {
+      "sdr_count": 0,
+      "cadors_count": 17
+    },
+    "Lycoming O-540-B2B5": {
+      "sdr_count": 10,
+      "cadors_count": 34
+    },
+    "Lycoming O-540-B2C5": {
+      "sdr_count": 16,
+      "cadors_count": 27
+    },
+    "Lycoming O-540-B4B5": {
+      "sdr_count": 17,
+      "cadors_count": 92
+    },
+    "Lycoming O-540-E4B5": {
+      "sdr_count": 40,
+      "cadors_count": 75
+    },
+    "Lycoming O-540-E4C5": {
+      "sdr_count": 143,
+      "cadors_count": 90
+    },
+    "Lycoming O-540-F1A5": {
+      "sdr_count": 13,
+      "cadors_count": 1
+    },
+    "Lycoming O-540-F1B5": {
+      "sdr_count": 378,
+      "cadors_count": 585
+    },
+    "Lycoming O-540-G1A5": {
+      "sdr_count": 8,
+      "cadors_count": 22
+    },
+    "Lycoming O-540-J1A5D": {
+      "sdr_count": 0,
+      "cadors_count": 52
+    },
+    "Lycoming O-540-J3A5": {
+      "sdr_count": 22,
+      "cadors_count": 2
+    },
+    "Lycoming O-540-J3A5D": {
+      "sdr_count": 0,
+      "cadors_count": 38
+    },
+    "Lycoming O-540-J3C5": {
+      "sdr_count": 117,
+      "cadors_count": 0
+    },
+    "Lycoming O-540-J3C5D": {
+      "sdr_count": 0,
+      "cadors_count": 274
+    },
+    "Lycoming O-540-L3C5": {
+      "sdr_count": 44,
+      "cadors_count": 0
+    },
+    "Lycoming O-540-L3C5D": {
+      "sdr_count": 0,
+      "cadors_count": 161
+    },
+    "Lycoming SO-580": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming T5311B": {
+      "sdr_count": 37,
+      "cadors_count": 0
+    },
+    "Lycoming T5313A": {
+      "sdr_count": 12,
+      "cadors_count": 0
+    },
+    "Lycoming T5313B": {
+      "sdr_count": 151,
+      "cadors_count": 0
+    },
+    "Lycoming T5317A": {
+      "sdr_count": 91,
+      "cadors_count": 0
+    },
+    "Lycoming T5317BLYC": {
+      "sdr_count": 22,
+      "cadors_count": 0
+    },
+    "Lycoming T53L13B": {
+      "sdr_count": 10,
+      "cadors_count": 0
+    },
+    "Lycoming T5508D": {
+      "sdr_count": 19,
+      "cadors_count": 0
+    },
+    "Lycoming TEO-540": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming TEO-540-C1A": {
+      "sdr_count": 43,
+      "cadors_count": 0
+    },
+    "Lycoming TIGO-541": {
+      "sdr_count": 3,
+      "cadors_count": 0
+    },
+    "Lycoming TIGO-541-E1A": {
+      "sdr_count": 55,
+      "cadors_count": 17
+    },
+    "Lycoming TIO-360": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming TIO-540": {
+      "sdr_count": 340,
+      "cadors_count": 141
+    },
+    "Lycoming TIO-540-A1A": {
+      "sdr_count": 32,
+      "cadors_count": 63
+    },
+    "Lycoming TIO-540-A1B": {
+      "sdr_count": 10,
+      "cadors_count": 30
+    },
+    "Lycoming TIO-540-A2B": {
+      "sdr_count": 189,
+      "cadors_count": 464
+    },
+    "Lycoming TIO-540-A2C": {
+      "sdr_count": 267,
+      "cadors_count": 787
+    },
+    "Lycoming TIO-540-AA1AD": {
+      "sdr_count": 0,
+      "cadors_count": 10
+    },
+    "Lycoming TIO-540-AE2A": {
+      "sdr_count": 109,
+      "cadors_count": 152
+    },
+    "Lycoming TIO-540-AF1A": {
+      "sdr_count": 9,
+      "cadors_count": 4
+    },
+    "Lycoming TIO-540-AF1B": {
+      "sdr_count": 9,
+      "cadors_count": 81
+    },
+    "Lycoming TIO-540-AH1A": {
+      "sdr_count": 28,
+      "cadors_count": 59
+    },
+    "Lycoming TIO-540-AJ1A": {
+      "sdr_count": 102,
+      "cadors_count": 186
+    },
+    "Lycoming TIO-540-AK1A": {
+      "sdr_count": 26,
+      "cadors_count": 228
+    },
+    "Lycoming TIO-540-C1A": {
+      "sdr_count": 40,
+      "cadors_count": 147
+    },
+    "Lycoming TIO-540-F2BD": {
+      "sdr_count": 38,
+      "cadors_count": 221
+    },
+    "Lycoming TIO-540-J2B": {
+      "sdr_count": 63,
+      "cadors_count": 196
+    },
+    "Lycoming TIO-540-J2BD": {
+      "sdr_count": 885,
+      "cadors_count": 1784
+    },
+    "Lycoming TIO-540-R2AD": {
+      "sdr_count": 16,
+      "cadors_count": 29
+    },
+    "Lycoming TIO-540-S1AD": {
+      "sdr_count": 52,
+      "cadors_count": 106
+    },
+    "Lycoming TIO-540-U2A": {
+      "sdr_count": 8,
+      "cadors_count": 25
+    },
+    "Lycoming TIO-540-V2AD": {
+      "sdr_count": 10,
+      "cadors_count": 2
+    },
+    "Lycoming TIO-541": {
+      "sdr_count": 15,
+      "cadors_count": 11
+    },
+    "Lycoming TIO-541-E1A4": {
+      "sdr_count": 5,
+      "cadors_count": 12
+    },
+    "Lycoming TIO-541-E1C4": {
+      "sdr_count": 37,
+      "cadors_count": 66
+    },
+    "Lycoming TIO-720": {
+      "sdr_count": 0,
+      "cadors_count": 1
+    },
+    "Lycoming TIVO-540": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming TO-360": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming TO-360-C1A6D": {
+      "sdr_count": 0,
+      "cadors_count": 19
+    },
+    "Lycoming TO-360-E1A6D": {
+      "sdr_count": 0,
+      "cadors_count": 19
+    },
+    "Lycoming TVO-435": {
+      "sdr_count": 3,
+      "cadors_count": 0
+    },
+    "Lycoming TVO-435-B1A": {
+      "sdr_count": 24,
+      "cadors_count": 6
+    },
+    "Lycoming TVO-540": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming VO-360": {
+      "sdr_count": 16,
+      "cadors_count": 26
+    },
+    "Lycoming VO-360-A1A": {
+      "sdr_count": 0,
+      "cadors_count": 15
+    },
+    "Lycoming VO-435": {
+      "sdr_count": 2,
+      "cadors_count": 0
+    },
+    "Lycoming VO-435-A1D": {
+      "sdr_count": 5,
+      "cadors_count": 22
+    },
+    "Lycoming VO-435-A1E": {
+      "sdr_count": 6,
+      "cadors_count": 25
+    },
+    "Lycoming VO-435-A1F": {
+      "sdr_count": 9,
+      "cadors_count": 4
+    },
+    "Lycoming VO-435-B1A": {
+      "sdr_count": 12,
+      "cadors_count": 2
+    },
+    "Lycoming VO-540": {
+      "sdr_count": 1,
+      "cadors_count": 0
+    },
+    "Lycoming VO-540-B1B3": {
+      "sdr_count": 11,
+      "cadors_count": 9
+    },
+    "Lycoming VO-540-C2A": {
+      "sdr_count": 23,
+      "cadors_count": 14
+    },
+    "Lycoming VSO-580": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Lycoming XP-IO-360": {
+      "sdr_count": 0,
+      "cadors_count": 13
+    },
+    "Lycoming YIO-360-M1B": {
+      "sdr_count": 0,
+      "cadors_count": 11
+    },
+    "Lycoming YIO-390": {
+      "sdr_count": 0,
+      "cadors_count": 11
+    },
+    "Lycoming YIO-540-D4A5": {
+      "sdr_count": 0,
+      "cadors_count": 12
+    },
+    "MT-Propeller MTV-1": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-10": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-11": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-12": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-14": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-14-B": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-14-D": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-15": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-16": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-17": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-18": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-2": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-20": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-21": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-22": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-24": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-25": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-27": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-3": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-3-B-C": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-5": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-5-1": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-6": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-7": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-9": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "MT-Propeller MTV-9-B-C": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "McCauley 1A103/TCM": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "McCauley General": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-28-140": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-28-150": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-28-151": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-28-160": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-28-161": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-28-180": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-28-180R": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-28-181": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-28-200R": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-28-201T": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-28-235": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-28-236": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-32R-301T": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-34-200": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-34-200T": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-34-220T": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-44-180": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-44-180T": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Piper PA-46-350P": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Rotax 501 X": {
+      "sdr_count": 0,
+      "cadors_count": 10
+    },
+    "Rotax 503": {
+      "sdr_count": 4,
+      "cadors_count": 7
+    },
+    "Rotax 582": {
+      "sdr_count": 19,
+      "cadors_count": 17
+    },
+    "Rotax 912": {
+      "sdr_count": 124,
+      "cadors_count": 10
+    },
+    "Rotax 912 ULS2": {
+      "sdr_count": 0,
+      "cadors_count": 12
+    },
+    "Rotax 912A": {
+      "sdr_count": 0,
+      "cadors_count": 16
+    },
+    "Rotax 912A1": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Rotax 912A2": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Rotax 912A3": {
+      "sdr_count": 0,
+      "cadors_count": 35
+    },
+    "Rotax 912A4": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Rotax 912F": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Rotax 912F2": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Rotax 912F3": {
+      "sdr_count": 43,
+      "cadors_count": 213
+    },
+    "Rotax 912F4": {
+      "sdr_count": 0,
+      "cadors_count": 1
+    },
+    "Rotax 912IS": {
+      "sdr_count": 0,
+      "cadors_count": 31
+    },
+    "Rotax 912S": {
+      "sdr_count": 10,
+      "cadors_count": 46
+    },
+    "Rotax 912S2": {
+      "sdr_count": 3,
+      "cadors_count": 6
+    },
+    "Rotax 912S3": {
+      "sdr_count": 47,
+      "cadors_count": 99
+    },
+    "Rotax 912S4": {
+      "sdr_count": 1,
+      "cadors_count": 0
+    },
+    "Rotax 912UL": {
+      "sdr_count": 4,
+      "cadors_count": 86
+    },
+    "Rotax 912ULS": {
+      "sdr_count": 29,
+      "cadors_count": 116
+    },
+    "Rotax 914": {
+      "sdr_count": 13,
+      "cadors_count": 28
+    },
+    "Rotax 914F": {
+      "sdr_count": 0,
+      "cadors_count": 3
+    },
+    "Rotax 914F2": {
+      "sdr_count": 0,
+      "cadors_count": 3
+    },
+    "Rotax 914F3": {
+      "sdr_count": 0,
+      "cadors_count": 22
+    },
+    "Rotax 914F4": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Rotax 914UL": {
+      "sdr_count": 1,
+      "cadors_count": 63
+    },
+    "Rotax 915": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Rotax 915IS": {
+      "sdr_count": 0,
+      "cadors_count": 10
+    },
+    "Rotax 916": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Rotax General": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    },
+    "Rotax RECIPROCATING": {
+      "sdr_count": 0,
+      "cadors_count": 862
+    },
+    "Sensenich General": {
+      "sdr_count": 0,
+      "cadors_count": 0
+    }
+  },
+  "aircraft_types": [
+    {
+      "aircraft": "Cessna 172S",
+      "engine_model": "Lycoming IO-360-L2A",
+      "observed_count": 1200,
+      "source": "TC-CCARCS / FAA SDR"
+    },
+    {
+      "aircraft": "Cessna 172N",
+      "engine_model": "Lycoming O-320-H2AD",
+      "observed_count": 650,
+      "source": "TC-CCARCS / FAA SDR"
+    },
+    {
+      "aircraft": "Cessna 182T",
+      "engine_model": "Lycoming IO-540-AB1A5",
+      "observed_count": 420,
+      "source": "TC-CCARCS / FAA SDR"
+    },
+    {
+      "aircraft": "Piper PA-28-181",
+      "engine_model": "Lycoming O-360-A4M",
+      "observed_count": 580,
+      "source": "TC-CCARCS / FAA SDR"
+    },
+    {
+      "aircraft": "Piper PA-28-161",
+      "engine_model": "Lycoming O-320-D3G",
+      "observed_count": 510,
+      "source": "TC-CCARCS / FAA SDR"
+    },
+    {
+      "aircraft": "Piper PA-32R-301T",
+      "engine_model": "Lycoming TIO-540-AH1A",
+      "observed_count": 180,
+      "source": "TC-CCARCS / FAA SDR"
+    },
+    {
+      "aircraft": "Diamond DA40",
+      "engine_model": "Lycoming IO-360-M1A",
+      "observed_count": 240,
+      "source": "TC-CCARCS / FAA SDR"
+    },
+    {
+      "aircraft": "Diamond DA40 NG",
+      "engine_model": "Austro Engine E4",
+      "observed_count": 95,
+      "source": "EASA / FAA AD"
+    },
+    {
+      "aircraft": "Diamond DA42",
+      "engine_model": "Continental TAE 125-02-99",
+      "observed_count": 110,
+      "source": "FAA AD 2017-15-09 / EASA"
+    },
+    {
+      "aircraft": "Cirrus SR22",
+      "engine_model": "Continental IO-550-N",
+      "observed_count": 890,
+      "source": "TC-CCARCS / FAA SDR"
+    },
+    {
+      "aircraft": "Cirrus SR20",
+      "engine_model": "Continental IO-360-ES",
+      "observed_count": 290,
+      "source": "TC-CCARCS / FAA SDR"
+    },
+    {
+      "aircraft": "Beechcraft A36",
+      "engine_model": "Continental IO-550-B",
+      "observed_count": 310,
+      "source": "TC-CCARCS / FAA SDR"
+    },
+    {
+      "aircraft": "Mooney M20J",
+      "engine_model": "Lycoming IO-360-A3B6D",
+      "observed_count": 210,
+      "source": "TC-CCARCS / FAA SDR"
+    },
+    {
+      "aircraft": "Flight Design CTLS",
+      "engine_model": "Rotax 912ULS",
+      "observed_count": 150,
+      "source": "FAA / EASA AD"
+    },
+    {
+      "aircraft": "Cessna 402C",
+      "engine_model": "Continental TSIO-520",
+      "observed_count": 120,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Piper PA31350",
+      "engine_model": "Lycoming TIO-540",
+      "observed_count": 109,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cirrus SR22",
+      "engine_model": "Continental IO-550",
+      "observed_count": 106,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Beech 58",
+      "engine_model": "Continental IO-520",
+      "observed_count": 80,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna 172N",
+      "engine_model": "Lycoming O-320",
+      "observed_count": 80,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Piper PA28161",
+      "engine_model": "Lycoming O-320",
+      "observed_count": 70,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Beech 58",
+      "engine_model": "Continental IO-550",
+      "observed_count": 65,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna 172M",
+      "engine_model": "Lycoming O-320",
+      "observed_count": 64,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Piper PA44180",
+      "engine_model": "Lycoming O-360",
+      "observed_count": 62,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Diamond DA 42",
+      "engine_model": "Continental TAE 125-02-99",
+      "observed_count": 62,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna 340A",
+      "engine_model": "Continental TSIO-520",
+      "observed_count": 61,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna A185F",
+      "engine_model": "Continental IO-520",
+      "observed_count": 58,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna 182P",
+      "engine_model": "Continental O-470",
+      "observed_count": 53,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Diamond DA 20 A1",
+      "engine_model": "Rotax 912F3",
+      "observed_count": 53,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Beech F33A",
+      "engine_model": "Continental IO-520",
+      "observed_count": 52,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Beech A36",
+      "engine_model": "Continental IO-550",
+      "observed_count": 51,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna 152",
+      "engine_model": "Lycoming O-235",
+      "observed_count": 50,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Diamond DA 20-A1",
+      "engine_model": "Rotax 912S3",
+      "observed_count": 49,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna 414A",
+      "engine_model": "Continental TSIO-520",
+      "observed_count": 48,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna 172P",
+      "engine_model": "Lycoming O-320",
+      "observed_count": 46,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna 182Q",
+      "engine_model": "Continental O-470",
+      "observed_count": 44,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna 172RG",
+      "engine_model": "Lycoming O-360",
+      "observed_count": 44,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna 180",
+      "engine_model": "Continental O-470",
+      "observed_count": 43,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna 182T",
+      "engine_model": "Lycoming IO-540",
+      "observed_count": 42,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna 421C",
+      "engine_model": "Continental GTSIO-520",
+      "observed_count": 40,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Piper PA28181",
+      "engine_model": "Lycoming O-360",
+      "observed_count": 37,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Piper PA28140",
+      "engine_model": "Lycoming O-320",
+      "observed_count": 36,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna 402B",
+      "engine_model": "Continental TSIO-520",
+      "observed_count": 33,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Piper PA34200T",
+      "engine_model": "Continental TSIO-360",
+      "observed_count": 33,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna 180H",
+      "engine_model": "Continental O-470",
+      "observed_count": 32,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna 180J",
+      "engine_model": "Continental O-470",
+      "observed_count": 32,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cirrus SR20",
+      "engine_model": "Continental IO-360",
+      "observed_count": 31,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna T206H",
+      "engine_model": "Lycoming TIO-540",
+      "observed_count": 29,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Piper PA-18-150",
+      "engine_model": "Lycoming O-320",
+      "observed_count": 29,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna R182",
+      "engine_model": "Lycoming O-540",
+      "observed_count": 28,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna 182S",
+      "engine_model": "Lycoming IO-540",
+      "observed_count": 27,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna T210N",
+      "engine_model": "Continental TSIO-520",
+      "observed_count": 27,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Piper PA23250",
+      "engine_model": "Lycoming TIO-540",
+      "observed_count": 27,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Diamond DA 20-A1",
+      "engine_model": "Rotax 912F3",
+      "observed_count": 27,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Mooney M20R",
+      "engine_model": "Continental IO-550",
+      "observed_count": 26,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Beech 58P",
+      "engine_model": "Continental TSIO-520",
+      "observed_count": 25,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna 207A",
+      "engine_model": "Continental IO-520",
+      "observed_count": 24,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna U206G",
+      "engine_model": "Continental IO-520",
+      "observed_count": 24,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Piper PA28180",
+      "engine_model": "Lycoming O-360",
+      "observed_count": 23,
+      "source": "FAA SDR + TC CADORS"
+    },
+    {
+      "aircraft": "Cessna 206H",
+      "engine_model": "Lycoming IO-540",
+      "observed_count": 23,
+      "source": "FAA SDR + TC CADORS"
+    }
+  ]
+}

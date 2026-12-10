@@ -4,11 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "still-in-force"
-version = "0.1.0"
-description = "FAA Airworthiness Directive supersession & conditional compliance graph built on Relate by Neo4j"
+version = "0.2.0"
+description = "FAA & EASA Airworthiness Directive supersession, cross-authority & conditional compliance graph built on Relate by Neo4j"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+still-in-force = "still_in_force.cli:main"
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]

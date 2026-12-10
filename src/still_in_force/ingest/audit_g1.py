@@ -113,7 +113,10 @@ def score_g1_audit_sample(sample: list[dict[str, Any]]) -> dict[str, Any]:
                 and not _TURBINE_MODEL_RE.search(f"{title} {summary}")
                 and (
                     is_piston_engine_ad(title, summary, body_snippet)
-                    or any(m.startswith(("Lycoming ", "Continental ")) and not m.endswith(" General") for m in models)
+                    or any(
+                        m.startswith(("Lycoming ", "Continental ", "Rotax ", "Piper ")) and not m.endswith(" General")
+                        for m in models
+                    )
                 )
             )
         )

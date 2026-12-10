@@ -52,3 +52,20 @@ def test_relate_client_persists_rl_file_and_creates_indexes(tmp_path: Path):
     assert db_file.exists()
     assert res[0]["rows"] == [{"number": "2026-04-11"}]
     assert Verdict.INCOMPLETE.value == "INCOMPLETE"
+
+
+def test_relate_client_retries_transient_storage_lock(monkeypatch):
+    import subprocess
+    attempts = {"n": 0}
+
+    def fake_run(cmd, input, capture_output, text):
+        attempts["n"] += 1
+        if attempts["n"] < 3:
+            return subprocess.CompletedProcess(cmd, 5, stdout="", stderr="Failed to open Relate: storage locked")
+        return subprocess.CompletedProcess(cmd, 0, stdout='{"rows": [{"ok": 1}]}\n', stderr="")
+
+    monkeypatch.setattr("still_in_force.relate_client.subprocess.run", fake_run)
+    monkeypatch.setattr("still_in_force.relate_client.time.sleep", lambda _: None)
+    client = RelateClient(":memory:")
+    assert client.execute("RETURN 1 AS ok") == [{"rows": [{"ok": 1}]}]
+    assert attempts["n"] == 3

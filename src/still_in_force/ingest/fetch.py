@@ -14,8 +14,25 @@ from pathlib import Path
 from typing import Any, Callable
 
 FR_API_BASE = "https://www.federalregister.gov/api/v1/documents.json"
-DEFAULT_TERMS = ["Lycoming", "Continental"]
-USER_AGENT = "STILL-IN-FORCE/0.1 (Relate hackathon research; polite-cached)"
+DEFAULT_TERMS = [
+    "Lycoming",
+    "Continental",
+    '"Textron Lycoming"',
+    '"Teledyne Continental"',
+    '"Avco Lycoming"',
+    '"Superior Air Parts"',
+    '"Engine Components"',
+    '"Kelly Aerospace"',
+    '"Precision Airmotive"',
+    "Rotax",
+    "Hartzell",
+    "McCauley",
+    "Sensenich",
+    '"Austro Engine"',
+    "Bendix",
+    "Reciprocating",
+]
+USER_AGENT = "STILL-IN-FORCE/0.2 (Relate hackathon research; polite-cached)"
 
 logger = logging.getLogger(__name__)
 
@@ -62,7 +79,6 @@ _NON_PISTON_TITLE_TOKENS = (
     "b/e aerospace",
     "rolls-royce plc",
     "bell helicopter",
-    "diamond aircraft",
     "turboshaft",
     "turboprop",
     "turbofan",
@@ -99,7 +115,14 @@ def fetch_ad_index(
                 ("page", str(page)),
                 ("order", "newest"),
             ]
-            for field in ("document_number", "publication_date", "title", "html_url", "full_text_xml_url"):
+            for field in (
+                "document_number",
+                "publication_date",
+                "title",
+                "html_url",
+                "full_text_xml_url",
+                "body_html_url",
+            ):
                 params.append(("fields[]", field))
             url = f"{FR_API_BASE}?{urllib.parse.urlencode(params)}"
             payload = json.loads(http_get(url).decode("utf-8"))
@@ -129,19 +152,95 @@ def fetch_ad_index(
     return list(seen.values())
 
 
+def _extract_referenced_ad_numbers(raw_texts: list[str]) -> list[str]:
+    """Find referenced AD numbers (>= 1994) mentioned alongside supersession triggers."""
+    import re
+    sup_re = re.compile(
+        r"\b(?:supersed|replac|revis|remov|amend|rescind|withdraw)\w*[^.;\n]{0,160}?"
+        r"\b((?:199[4-9]|20\d{2}|9[4-9]|0\d|1\d|2\d)-\d{2}-\d{2}(?:\s*R\d+)?)\b",
+        re.IGNORECASE,
+    )
+    found: set[str] = set()
+    for text in raw_texts:
+        for m in sup_re.finditer(text):
+            raw = re.sub(r"\s+", "", m.group(1).upper())
+            head, rest = raw.split("-", 1)
+            if len(head) == 2:
+                head = ("19" if int(head) >= 30 else "20") + head
+            norm = f"{head}-{rest}"
+            if int(norm[:4]) >= 1994:
+                found.add(norm)
+    return sorted(found)
+
+
+def _fetch_missing_referenced_ads(
+    target_ads: list[str],
+    seen_doc_nums: set[str],
+    known_ad_nums: set[str],
+    *,
+    http_get: Callable[[str], bytes],
+    sleep_fn: Callable[[float], None],
+    delay_range: tuple[float, float],
+) -> list[dict[str, Any]]:
+    """Query Federal Register API for any referenced legacy AD (>= 1994) absent from known_ad_nums."""
+    extra_docs: list[dict[str, Any]] = []
+    for ad_num in target_ads:
+        if ad_num in known_ad_nums:
+            continue
+        params = [
+            ("conditions[agencies][]", "federal-aviation-administration"),
+            ("conditions[type][]", "RULE"),
+            ("conditions[term]", f'"Airworthiness Directives" "{ad_num}"'),
+            ("per_page", "5"),
+            ("order", "newest"),
+        ]
+        for field in (
+            "document_number",
+            "publication_date",
+            "title",
+            "html_url",
+            "full_text_xml_url",
+            "body_html_url",
+        ):
+            params.append(("fields[]", field))
+        url = f"{FR_API_BASE}?{urllib.parse.urlencode(params)}"
+        try:
+            payload = json.loads(http_get(url).decode("utf-8"))
+        except Exception as exc:
+            logger.warning("Reference lookup failed for AD %s: %s", ad_num, exc)
+            continue
+        for item in payload.get("results", []):
+            doc_num = item.get("document_number")
+            if not doc_num or doc_num in seen_doc_nums or not _is_airworthiness_directive(item):
+                continue
+            item_copy = dict(item)
+            item_copy["query_term"] = f"ref:{ad_num}"
+            if "full_text_xml_url" in item_copy and not item_copy["full_text_xml_url"]:
+                item_copy["xml_url"] = None
+            else:
+                item_copy["xml_url"] = build_xml_url(item_copy)
+            seen_doc_nums.add(doc_num)
+            extra_docs.append(item_copy)
+        sleep_fn(random.uniform(*delay_range))
+    return extra_docs
+
+
 def sync_raw_corpus(
     out_dir: Path,
     *,
     search_terms: list[str] | None = None,
     max_docs: int | None = None,
+    resolve_references: bool = False,
     http_get: Callable[[str], bytes] = default_http_get,
     sleep_fn: Callable[[float], None] = time.sleep,
     delay_range: tuple[float, float] = (0.35, 0.75),
 ) -> Path:
-    """Download uncached Federal Register AD XML documents and save deterministic manifest.json."""
+    """Download uncached Federal Register AD XML/HTML documents and save deterministic manifest.json."""
     out_dir.mkdir(parents=True, exist_ok=True)
     xml_dir = out_dir / "xml"
+    html_dir = out_dir / "html"
     xml_dir.mkdir(parents=True, exist_ok=True)
+    html_dir.mkdir(parents=True, exist_ok=True)
 
     terms = list(DEFAULT_TERMS) if search_terms is None else list(search_terms)
     docs = fetch_ad_index(terms, http_get=http_get, sleep_fn=sleep_fn, delay_range=delay_range)
@@ -152,40 +251,101 @@ def sync_raw_corpus(
     manifest_docs: list[dict[str, Any]] = []
     skipped_no_xml = 0
     skipped_404 = 0
+    raw_texts_for_refs: list[str] = []
+    seen_doc_nums = {d["document_number"] for d in docs if d.get("document_number")}
 
-    for doc in docs:
+    def _download_one(doc: dict[str, Any]) -> None:
+        nonlocal skipped_no_xml, skipped_404
         doc_num = doc["document_number"]
         xml_url = doc.get("xml_url")
-        if not xml_url:
-            skipped_no_xml += 1
-            logger.info("Skipping AD %s: no full_text_xml_url available", doc_num)
-            continue
+        body_html_url = doc.get("body_html_url")
 
-        xml_path = xml_dir / f"{doc_num}.xml"
-        if not xml_path.exists():
-            try:
-                xml_bytes = http_get(xml_url)
-            except urllib.error.HTTPError as exc:
-                if exc.code == 404:
-                    skipped_404 += 1
-                    logger.warning("Skipping AD %s: XML returned HTTP 404 (%s)", doc_num, xml_url)
-                    continue
-                raise
-            xml_path.write_bytes(xml_bytes)
-            sleep_fn(random.uniform(*delay_range))
-        else:
-            xml_bytes = xml_path.read_bytes()
+        raw_bytes: bytes | None = None
+        relpath: str | None = None
+        doc_format = "xml"
 
-        manifest_docs.append({
+        if xml_url:
+            xml_path = xml_dir / f"{doc_num}.xml"
+            if xml_path.exists():
+                raw_bytes = xml_path.read_bytes()
+                relpath = f"xml/{doc_num}.xml"
+            else:
+                try:
+                    raw_bytes = http_get(xml_url)
+                    xml_path.write_bytes(raw_bytes)
+                    relpath = f"xml/{doc_num}.xml"
+                    sleep_fn(random.uniform(*delay_range))
+                except urllib.error.HTTPError as exc:
+                    if exc.code != 404:
+                        raise
+                    logger.warning("XML HTTP 404 for %s (%s)", doc_num, xml_url)
+
+        if raw_bytes is None and body_html_url:
+            doc_format = "html"
+            html_path = html_dir / f"{doc_num}.html"
+            if html_path.exists():
+                raw_bytes = html_path.read_bytes()
+                relpath = f"html/{doc_num}.html"
+            else:
+                try:
+                    raw_bytes = http_get(str(body_html_url))
+                    html_path.write_bytes(raw_bytes)
+                    relpath = f"html/{doc_num}.html"
+                    sleep_fn(random.uniform(*delay_range))
+                except urllib.error.HTTPError as exc:
+                    if exc.code == 404:
+                        skipped_404 += 1
+                        logger.warning("Skipping AD %s: HTML returned HTTP 404 (%s)", doc_num, body_html_url)
+                        return
+                    raise
+
+        if raw_bytes is None or relpath is None:
+            if not xml_url and not body_html_url:
+                skipped_no_xml += 1
+                logger.info("Skipping AD %s: no XML or body HTML URL available", doc_num)
+            else:
+                skipped_404 += 1
+            return
+
+        if resolve_references:
+            raw_texts_for_refs.append(raw_bytes.decode("utf-8", errors="ignore"))
+
+        entry: dict[str, Any] = {
             "document_number": doc_num,
             "publication_date": doc["publication_date"],
             "title": doc["title"],
             "html_url": doc["html_url"],
             "xml_url": xml_url,
+            "body_html_url": body_html_url,
+            "format": doc_format,
             "query_term": doc.get("query_term", ""),
-            "xml_relpath": f"xml/{doc_num}.xml",
-            "sha256": hashlib.sha256(xml_bytes).hexdigest(),
-        })
+            "xml_relpath": relpath,
+            "sha256": hashlib.sha256(raw_bytes).hexdigest(),
+        }
+        manifest_docs.append(entry)
+
+    for doc in docs:
+        _download_one(doc)
+
+    if resolve_references and raw_texts_for_refs:
+        import re
+        ad_hdr_re = re.compile(r"\b((?:19|20)\d{2}-\d{2}-\d{2}(?:\s*R\d+)?)\b")
+        known_ads = set()
+        for txt in raw_texts_for_refs:
+            m = ad_hdr_re.search(txt[:2500])
+            if m:
+                known_ads.add(re.sub(r"\s+", "", m.group(1).upper()))
+        ref_ads = _extract_referenced_ad_numbers(raw_texts_for_refs)
+        extra_docs = _fetch_missing_referenced_ads(
+            ref_ads,
+            seen_doc_nums,
+            known_ads,
+            http_get=http_get,
+            sleep_fn=sleep_fn,
+            delay_range=delay_range,
+        )
+        for edoc in extra_docs:
+            _download_one(edoc)
 
     manifest_path = out_dir / "manifest.json"
     manifest = {
@@ -202,12 +362,13 @@ def sync_raw_corpus(
 
 
 def main() -> None:
-    """CLI entry point for syncing the Federal Register AD XML corpus."""
-    ap = argparse.ArgumentParser(description="Fetch pinned FAA Lycoming/Continental AD XML corpus")
+    """CLI entry point for syncing the Federal Register AD XML/HTML corpus."""
+    ap = argparse.ArgumentParser(description="Fetch pinned FAA piston-engine & PMA AD corpus from Federal Register")
     ap.add_argument("--out-dir", type=Path, default=Path("data/raw"))
     ap.add_argument("--max-docs", type=int, default=None)
+    ap.add_argument("--resolve-refs", action="store_true", help="Also fetch referenced superseded AD filings (>=1994)")
     args = ap.parse_args()
-    path = sync_raw_corpus(args.out_dir, max_docs=args.max_docs)
+    path = sync_raw_corpus(args.out_dir, max_docs=args.max_docs, resolve_references=args.resolve_refs)
     data = json.loads(path.read_text(encoding="utf-8"))
     print(f"Pinned {data['count']} Federal Register AD documents -> {path}")
 

@@ -382,3 +382,58 @@ def test_revises_and_space_separated_r1_create_supersedes_and_clean_sb_and_cutof
     assert "Continental SB 23-01" in sbs
     p537 = [p for p in rec.part_conditions if p.pn == "537721"]
     assert p537 and p537[0].condition_field is None
+
+
+def test_gpotable_multipart_pma_rotax_and_c1_correction_handling(tmp_path: Path):
+    xml = """<RULE><PREAMB>
+      <DEPDOC>[Amendment 39-23515; AD 2026-22-13]</DEPDOC>
+      <SUBJECT>Airworthiness Directives; Lycoming Engines</SUBJECT>
+      <EFFDATE><P>Effective November 24, 2026.</P></EFFDATE>
+      <SUM><P>Supersedes AD 2026-17-10 for Lycoming piston engines.</P></SUM>
+    </PREAMB><SUPLINF><REGTEXT>
+      <P>Applies to Continental IO-550 with Superior Air Parts P/Ns SA52000-A1, SA52000-A20P, or SA55000-A20P installed.</P>
+      <GPOTABLE><BOXHD><CHED>Engine series</CHED><CHED>Engine model</CHED></BOXHD>
+        <ROW><ENT>TVO-435</ENT><ENT>-A1A, -B1A.</ENT></ROW>
+      </GPOTABLE>
+      <GPOTABLE><BOXHD><CHED>Muffler part No.</CHED><CHED>Muffler serial Nos.</CHED></BOXHD>
+        <ROW><ENT>A1754001-23</ENT><ENT>33553 through 33557.</ENT></ROW>
+      </GPOTABLE>
+      <P>Replace within the next 25 hours time-in-service (TIS) as terminating action.</P>
+    </REGTEXT></SUPLINF></RULE>"""
+    rec = parse_ad_xml(
+        xml,
+        {"document_number": "2026-22785", "publication_date": "2026-11-09", "html_url": "https://fr.example/22785", "query_term": "Lycoming"},
+    )
+    assert rec is not None
+    pns = {p.pn for p in rec.part_conditions}
+    assert {"SA52000-A1", "SA52000-A20P", "SA55000-A20P", "A1754001-23"}.issubset(pns)
+    assert "Lycoming TVO-435" in rec.models
+    assert rec.compliance_interval is not None and "25 hours" in rec.compliance_interval
+    assert rec.terminating_action is True
+    muffler = [p for p in rec.part_conditions if p.pn == "A1754001-23"][0]
+    assert muffler.condition_field == "serial_number" and "33553" in (muffler.serial_range or "")
+
+    # Rotax 916 full rule vs C1- correction notice deduplication
+    rotax_full = """<RULE><PREAMB>
+      <DEPDOC>[Amendment 39-23505; AD 2026-22-03]</DEPDOC>
+      <SUBJECT>Airworthiness Directives; BRP-Rotax GmbH &amp; Co KG Engines</SUBJECT>
+      <EFFDATE><P>Effective November 4, 2026.</P></EFFDATE>
+      <SUM><P>Applies to BRP-Rotax Model 915 iSc2 C24 and 916 iSc3 A reciprocating engines.</P></SUM>
+    </PREAMB><SUPLINF><REGTEXT><P>Replace valve housing.</P></REGTEXT></SUPLINF></RULE>"""
+    rotax_c1 = """<RULE><PREAMB>
+      <DEPDOC>[Amendment 39-23505; AD 2026-22-03]</DEPDOC>
+      <SUBJECT>Airworthiness Directives; BRP-Rotax GmbH &amp; Co KG Engines</SUBJECT>
+      <EFFDATE><P>Effective November 4, 2026.</P></EFFDATE>
+      <SUM><P>Correcting a Federal Register footnote.</P></SUM>
+    </PREAMB><SUPLINF><REGTEXT><P>Correct page 12.</P></REGTEXT></SUPLINF></RULE>"""
+    (tmp_path / "xml").mkdir(parents=True)
+    (tmp_path / "xml" / "2026-22307.xml").write_text(rotax_full, encoding="utf-8")
+    (tmp_path / "xml" / "C1-2026-22307.xml").write_text(rotax_c1, encoding="utf-8")
+    (tmp_path / "manifest.json").write_text(json.dumps({"documents": [
+        {"document_number": "C1-2026-22307", "publication_date": "2026-11-18", "title": "Airworthiness Directives; BRP-Rotax", "html_url": "https://fr.example/c1", "xml_relpath": "xml/C1-2026-22307.xml", "query_term": "Rotax"},
+        {"document_number": "2026-22307", "publication_date": "2026-11-02", "title": "Airworthiness Directives; BRP-Rotax", "html_url": "https://fr.example/full", "xml_relpath": "xml/2026-22307.xml", "query_term": "Rotax"},
+    ]}), encoding="utf-8")
+    parsed = parse_manifest_corpus(tmp_path)
+    assert len(parsed) == 1
+    assert parsed[0].manufacturer == "Rotax"
+    assert {"Rotax 915", "Rotax 916"}.issubset(set(parsed[0].models))

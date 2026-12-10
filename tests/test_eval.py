@@ -2,7 +2,12 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from still_in_force.eval.rag_baseline import BM25Retriever, answer_with_rag_baseline
+from still_in_force.eval.rag_baseline import (
+    BM25Retriever,
+    HybridRRFRetriever,
+    TFIDFCosineRetriever,
+    answer_with_rag_baseline,
+)
 from still_in_force.eval.run_eval import _is_rag_correct, _is_relate_correct, run_benchmark
 from still_in_force.ingest.build_graph import build_store_from_records
 from still_in_force.models import ADRecord, ComplianceFinding, ComplianceReport, PartCondition, ServiceBulletinRef, SupersessionRef, Verdict
@@ -71,13 +76,13 @@ def test_gold_questions_schema_and_distribution():
     assert gold_path.exists()
     questions = json.loads(gold_path.read_text(encoding="utf-8"))
     assert isinstance(questions, list)
-    assert len(questions) == 30
+    assert len(questions) == 55
 
     expected_counts = {
-        "supersession_trap": 10,
-        "multihop_sb_part": 8,
-        "as_of_historical": 6,
-        "epistemic_refusal": 6,
+        "supersession_trap": 17,
+        "multihop_sb_part": 16,
+        "as_of_historical": 11,
+        "epistemic_refusal": 11,
     }
     cat_counts = Counter(q["category"] for q in questions)
     assert dict(cat_counts) == expected_counts
@@ -100,7 +105,7 @@ def test_gold_questions_schema_and_distribution():
             has_ad = bool(q.get("expected_ad"))
             has_ads = bool(q.get("expected_ads"))
             assert has_ad or has_ads, f"{q['id']} has {q['expected_verdict']} without expected_ad/expected_ads"
-        assert any(q.get(k) for k in ("model", "part", "ad_number"))
+        assert any(q.get(k) for k in ("model", "part", "ad_number", "aircraft"))
 
 
 def test_eval_scoring_supports_expected_ads_and_rejects_non_unknown_wildcards():
@@ -186,3 +191,19 @@ def test_run_benchmark_computes_spec_5_2_safety_rates(tmp_path: Path):
     assert summary["rag_false_active_on_superseded_rate"] == 1.0
     assert summary["relate_unsafe_guess_on_incomplete_rate"] == 0.0
     assert summary["rag_unsafe_guess_on_incomplete_rate"] == 1.0
+    assert summary["vector_rag_unsafe_guess_on_incomplete_rate"] == 1.0
+    assert summary["hybrid_rag_unsafe_guess_on_incomplete_rate"] == 1.0
+
+
+def test_tfidf_vector_and_hybrid_rrf_retrievers_rank_matching_doc(tmp_path: Path):
+    corpus = tmp_path / "corpus.jsonl"
+    corpus.write_text(
+        json.dumps({"ad_number": "2024-21-02", "title": "Lycoming O-360 Rod", "summary": "LW-13923 connecting rod", "body_snippet": "LW-13923", "models": ["Lycoming O-360"]}) + "\n"
+        + json.dumps({"ad_number": "2026-22-03", "title": "BRP-Rotax 916", "summary": "valve housing", "body_snippet": "916 iSc2", "models": ["Rotax 916"]}) + "\n",
+        encoding="utf-8",
+    )
+    bm25 = BM25Retriever(corpus)
+    vec = TFIDFCosineRetriever(corpus)
+    hyb = HybridRRFRetriever(bm25, vec)
+    assert vec.search("Rotax 916 valve housing")[0]["ad_number"] == "2026-22-03"
+    assert hyb.search("LW-13923 Lycoming O-360")[0]["ad_number"] == "2024-21-02"

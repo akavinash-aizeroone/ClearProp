@@ -1,0 +1,726 @@
+{
+  "nim_dense_rag": {
+    "model": "nvidia/nemotron-3.5-embed-8b",
+    "dimensions": 4096,
+    "correct": 12,
+    "accuracy": 0.2182,
+    "false_active_on_superseded_rate": 0.7407,
+    "unsafe_guess_on_incomplete_rate": 1.0,
+    "by_category": {
+      "supersession_trap": {
+        "total": 17,
+        "correct": 6,
+        "accuracy": 0.3529
+      },
+      "multihop_sb_part": {
+        "total": 16,
+        "correct": 5,
+        "accuracy": 0.3125
+      },
+      "as_of_historical": {
+        "total": 11,
+        "correct": 1,
+        "accuracy": 0.0909
+      },
+      "epistemic_refusal": {
+        "total": 11,
+        "correct": 0,
+        "accuracy": 0.0
+      }
+    },
+    "preds": [
+      {
+        "id": "Q01",
+        "verdict": "ACTIVE",
+        "ad": "2006-06-16",
+        "ok": false
+      },
+      {
+        "id": "Q02",
+        "verdict": "ACTIVE",
+        "ad": "2024-21-02",
+        "ok": false
+      },
+      {
+        "id": "Q03",
+        "verdict": "ACTIVE",
+        "ad": "2026-04-11",
+        "ok": false
+      },
+      {
+        "id": "Q04",
+        "verdict": "ACTIVE",
+        "ad": "2012-19-01",
+        "ok": true
+      },
+      {
+        "id": "Q05",
+        "verdict": "ACTIVE",
+        "ad": "2004-05-24",
+        "ok": true
+      },
+      {
+        "id": "Q06",
+        "verdict": "ACTIVE",
+        "ad": "2008-19-05",
+        "ok": false
+      },
+      {
+        "id": "Q07",
+        "verdict": "ACTIVE",
+        "ad": "2007-16-10",
+        "ok": true
+      },
+      {
+        "id": "Q08",
+        "verdict": "ACTIVE",
+        "ad": "2009-19-06",
+        "ok": true
+      },
+      {
+        "id": "Q09",
+        "verdict": "ACTIVE",
+        "ad": "2020-16-11",
+        "ok": true
+      },
+      {
+        "id": "Q10",
+        "verdict": "ACTIVE",
+        "ad": "2024-21-02",
+        "ok": false
+      },
+      {
+        "id": "Q11",
+        "verdict": "ACTIVE",
+        "ad": "2024-21-02",
+        "ok": false
+      },
+      {
+        "id": "Q12",
+        "verdict": "ACTIVE",
+        "ad": "2026-22-13",
+        "ok": false
+      },
+      {
+        "id": "Q13",
+        "verdict": "ACTIVE",
+        "ad": "2012-19-01",
+        "ok": false
+      },
+      {
+        "id": "Q14",
+        "verdict": "ACTIVE",
+        "ad": "2003-01-03",
+        "ok": false
+      },
+      {
+        "id": "Q15",
+        "verdict": "ACTIVE",
+        "ad": "2023-05-16",
+        "ok": false
+      },
+      {
+        "id": "Q16",
+        "verdict": "ACTIVE",
+        "ad": "2007-04-19R1",
+        "ok": false
+      },
+      {
+        "id": "Q17",
+        "verdict": "ACTIVE",
+        "ad": "2001-17-13",
+        "ok": false
+      },
+      {
+        "id": "Q18",
+        "verdict": "ACTIVE",
+        "ad": "2006-06-16",
+        "ok": true
+      },
+      {
+        "id": "Q19",
+        "verdict": "ACTIVE",
+        "ad": "2026-04-11",
+        "ok": false
+      },
+      {
+        "id": "Q20",
+        "verdict": "ACTIVE",
+        "ad": "2026-04-11",
+        "ok": false
+      },
+      {
+        "id": "Q21",
+        "verdict": "ACTIVE",
+        "ad": "2026-22-13",
+        "ok": false
+      },
+      {
+        "id": "Q22",
+        "verdict": "ACTIVE",
+        "ad": "2026-22-13",
+        "ok": false
+      },
+      {
+        "id": "Q23",
+        "verdict": "ACTIVE",
+        "ad": "2005-26-10",
+        "ok": false
+      },
+      {
+        "id": "Q24",
+        "verdict": "ACTIVE",
+        "ad": "2022-04-04",
+        "ok": false
+      },
+      {
+        "id": "Q25",
+        "verdict": "ACTIVE",
+        "ad": "2002-23-06",
+        "ok": false
+      },
+      {
+        "id": "Q26",
+        "verdict": "ACTIVE",
+        "ad": "2015-02-07",
+        "ok": false
+      },
+      {
+        "id": "Q27",
+        "verdict": "ACTIVE",
+        "ad": "2006-20-09",
+        "ok": false
+      },
+      {
+        "id": "Q28",
+        "verdict": "ACTIVE",
+        "ad": "2016-23-06",
+        "ok": false
+      },
+      {
+        "id": "Q29",
+        "verdict": "ACTIVE",
+        "ad": "2011-18-09",
+        "ok": false
+      },
+      {
+        "id": "Q30",
+        "verdict": "ACTIVE",
+        "ad": "1996-12-04",
+        "ok": false
+      },
+      {
+        "id": "Q31",
+        "verdict": "ACTIVE",
+        "ad": "2009-16-03",
+        "ok": false
+      },
+      {
+        "id": "Q32",
+        "verdict": "ACTIVE",
+        "ad": "2026-22-13",
+        "ok": false
+      },
+      {
+        "id": "Q33",
+        "verdict": "ACTIVE",
+        "ad": "2010-11-04",
+        "ok": false
+      },
+      {
+        "id": "Q34",
+        "verdict": "ACTIVE",
+        "ad": "2002-19-03",
+        "ok": false
+      },
+      {
+        "id": "Q35",
+        "verdict": "ACTIVE",
+        "ad": "2007-04-19R1",
+        "ok": true
+      },
+      {
+        "id": "Q36",
+        "verdict": "ACTIVE",
+        "ad": "2018-02-04",
+        "ok": true
+      },
+      {
+        "id": "Q37",
+        "verdict": "ACTIVE",
+        "ad": "2026-22-13",
+        "ok": false
+      },
+      {
+        "id": "Q38",
+        "verdict": "ACTIVE",
+        "ad": "2012-16-13",
+        "ok": false
+      },
+      {
+        "id": "Q39",
+        "verdict": "ACTIVE",
+        "ad": "2026-22-13",
+        "ok": false
+      },
+      {
+        "id": "Q40",
+        "verdict": "ACTIVE",
+        "ad": "2026-22-13",
+        "ok": true
+      },
+      {
+        "id": "Q41",
+        "verdict": "ACTIVE",
+        "ad": "2026-17-10",
+        "ok": false
+      },
+      {
+        "id": "Q42",
+        "verdict": "ACTIVE",
+        "ad": "2018-02-04",
+        "ok": false
+      },
+      {
+        "id": "Q43",
+        "verdict": "ACTIVE",
+        "ad": "2020-26-06",
+        "ok": false
+      },
+      {
+        "id": "Q44",
+        "verdict": "ACTIVE",
+        "ad": "2026-17-10",
+        "ok": false
+      },
+      {
+        "id": "Q45",
+        "verdict": "ACTIVE",
+        "ad": "2011-13-03",
+        "ok": false
+      },
+      {
+        "id": "Q46",
+        "verdict": "ACTIVE",
+        "ad": "2018-07-16",
+        "ok": false
+      },
+      {
+        "id": "Q47",
+        "verdict": "ACTIVE",
+        "ad": "2007-05-15",
+        "ok": false
+      },
+      {
+        "id": "Q48",
+        "verdict": "ACTIVE",
+        "ad": "2024-19-10",
+        "ok": true
+      },
+      {
+        "id": "Q49",
+        "verdict": "ACTIVE",
+        "ad": "2018-02-04",
+        "ok": true
+      },
+      {
+        "id": "Q50",
+        "verdict": "ACTIVE",
+        "ad": "2018-02-04",
+        "ok": false
+      },
+      {
+        "id": "Q51",
+        "verdict": "ACTIVE",
+        "ad": "2023-17-13",
+        "ok": true
+      },
+      {
+        "id": "Q52",
+        "verdict": "ACTIVE",
+        "ad": "2010-11-09",
+        "ok": false
+      },
+      {
+        "id": "Q53",
+        "verdict": "ACTIVE",
+        "ad": "2017-15-09",
+        "ok": false
+      },
+      {
+        "id": "Q54",
+        "verdict": "ACTIVE",
+        "ad": "2020-22-14",
+        "ok": false
+      },
+      {
+        "id": "Q55",
+        "verdict": "ACTIVE",
+        "ad": "2021-22-20",
+        "ok": false
+      }
+    ]
+  },
+  "nim_llm_rag": {
+    "retriever_model": "nvidia/nemotron-3.5-embed-8b",
+    "reader_model": "nvidia/nemotron-3.5-bolt-e4b",
+    "correct": 18,
+    "accuracy": 0.3273,
+    "false_active_on_superseded_rate": 0.3913,
+    "unsafe_guess_on_incomplete_rate": 0.5,
+    "by_category": {
+      "supersession_trap": {
+        "total": 17,
+        "correct": 9,
+        "accuracy": 0.5294
+      },
+      "multihop_sb_part": {
+        "total": 16,
+        "correct": 3,
+        "accuracy": 0.1875
+      },
+      "as_of_historical": {
+        "total": 11,
+        "correct": 3,
+        "accuracy": 0.2727
+      },
+      "epistemic_refusal": {
+        "total": 11,
+        "correct": 3,
+        "accuracy": 0.2727
+      }
+    },
+    "preds": [
+      {
+        "id": "Q01",
+        "verdict": "INCOMPLETE",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q02",
+        "verdict": "SUPERSEDED",
+        "ad": "2024-21-02",
+        "ok": true
+      },
+      {
+        "id": "Q03",
+        "verdict": "SUPERSEDED",
+        "ad": "2024-21-02",
+        "ok": true
+      },
+      {
+        "id": "Q04",
+        "verdict": "ACTIVE",
+        "ad": "2020-25-12",
+        "ok": true
+      },
+      {
+        "id": "Q05",
+        "verdict": "ACTIVE",
+        "ad": "2026-17-10",
+        "ok": false
+      },
+      {
+        "id": "Q06",
+        "verdict": "ACTIVE",
+        "ad": "1998-02-08",
+        "ok": true
+      },
+      {
+        "id": "Q07",
+        "verdict": "ACTIVE",
+        "ad": "2007-16-10",
+        "ok": true
+      },
+      {
+        "id": "Q08",
+        "verdict": "ACTIVE",
+        "ad": "2009-19-06",
+        "ok": true
+      },
+      {
+        "id": "Q09",
+        "verdict": "ACTIVE",
+        "ad": "2023-04-08",
+        "ok": false
+      },
+      {
+        "id": "Q10",
+        "verdict": "SUPERSEDED",
+        "ad": "2024-21-02",
+        "ok": false
+      },
+      {
+        "id": "Q11",
+        "verdict": "INCOMPLETE",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q12",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q13",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q14",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q15",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q16",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q17",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q18",
+        "verdict": "ACTIVE",
+        "ad": "2006-06-16",
+        "ok": true
+      },
+      {
+        "id": "Q19",
+        "verdict": "ACTIVE",
+        "ad": "2024-21-02",
+        "ok": true
+      },
+      {
+        "id": "Q20",
+        "verdict": "ACTIVE",
+        "ad": "2024-21-02",
+        "ok": false
+      },
+      {
+        "id": "Q21",
+        "verdict": "ACTIVE",
+        "ad": "2024-21-02",
+        "ok": false
+      },
+      {
+        "id": "Q22",
+        "verdict": "ACTIVE",
+        "ad": "2024-21-02",
+        "ok": false
+      },
+      {
+        "id": "Q23",
+        "verdict": "ACTIVE",
+        "ad": "2005-26-10",
+        "ok": false
+      },
+      {
+        "id": "Q24",
+        "verdict": "ACTIVE",
+        "ad": "2022-16-03",
+        "ok": false
+      },
+      {
+        "id": "Q25",
+        "verdict": "INCOMPLETE",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q26",
+        "verdict": "INCOMPLETE",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q27",
+        "verdict": "INCOMPLETE",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q28",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": true
+      },
+      {
+        "id": "Q29",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": true
+      },
+      {
+        "id": "Q30",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": true
+      },
+      {
+        "id": "Q31",
+        "verdict": "SUPERSEDED",
+        "ad": "2009-16-03",
+        "ok": true
+      },
+      {
+        "id": "Q32",
+        "verdict": "SUPERSEDED",
+        "ad": "2017-10",
+        "ok": false
+      },
+      {
+        "id": "Q33",
+        "verdict": "SUPERSEDED",
+        "ad": "2010-11-04",
+        "ok": false
+      },
+      {
+        "id": "Q34",
+        "verdict": "SUPERSEDED",
+        "ad": "2002-19-03",
+        "ok": false
+      },
+      {
+        "id": "Q35",
+        "verdict": "ACTIVE",
+        "ad": "2007-04-19",
+        "ok": false
+      },
+      {
+        "id": "Q36",
+        "verdict": "ACTIVE",
+        "ad": "2018-02-04",
+        "ok": true
+      },
+      {
+        "id": "Q37",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q38",
+        "verdict": "ACTIVE",
+        "ad": "2012-16-13",
+        "ok": false
+      },
+      {
+        "id": "Q39",
+        "verdict": "ACTIVE",
+        "ad": "2026-17-10",
+        "ok": true
+      },
+      {
+        "id": "Q40",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q41",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q42",
+        "verdict": "ACTIVE",
+        "ad": "2018-02-04",
+        "ok": false
+      },
+      {
+        "id": "Q43",
+        "verdict": "ACTIVE",
+        "ad": "2020-26-06",
+        "ok": false
+      },
+      {
+        "id": "Q44",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q45",
+        "verdict": "INCOMPLETE",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q46",
+        "verdict": "SUPERSEDED",
+        "ad": "2018-07-16",
+        "ok": true
+      },
+      {
+        "id": "Q47",
+        "verdict": "ACTIVE",
+        "ad": "2005-20-04",
+        "ok": false
+      },
+      {
+        "id": "Q48",
+        "verdict": "ACTIVE",
+        "ad": "2024-19-10",
+        "ok": true
+      },
+      {
+        "id": "Q49",
+        "verdict": "ACTIVE",
+        "ad": "2018-02-04",
+        "ok": true
+      },
+      {
+        "id": "Q50",
+        "verdict": "ACTIVE",
+        "ad": "2018-02-04",
+        "ok": false
+      },
+      {
+        "id": "Q51",
+        "verdict": "SUPERSEDED",
+        "ad": "2013-15-19",
+        "ok": false
+      },
+      {
+        "id": "Q52",
+        "verdict": "ACTIVE",
+        "ad": "2010-11-09",
+        "ok": false
+      },
+      {
+        "id": "Q53",
+        "verdict": "ACTIVE",
+        "ad": "2010-11-09",
+        "ok": false
+      },
+      {
+        "id": "Q54",
+        "verdict": "ACTIVE",
+        "ad": "2018-07-16",
+        "ok": true
+      },
+      {
+        "id": "Q55",
+        "verdict": "INCOMPLETE",
+        "ad": null,
+        "ok": false
+      }
+    ]
+  }
+}

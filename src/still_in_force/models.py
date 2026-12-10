@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Optional
+from typing import Any, Optional
 
 
 class Verdict(str, Enum):
@@ -54,6 +54,8 @@ class PartCondition:
     ship_date_start: Optional[str] = None
     ship_date_end: Optional[str] = None
     source_url: str = ""
+    serial_range: Optional[str] = None
+    evidence_clause: str = ""
 
 
 @dataclass(frozen=True)
@@ -85,6 +87,8 @@ class ADRecord:
     part_conditions: list[PartCondition] = field(default_factory=list)
     amoc_refs: list[AmocRef] = field(default_factory=list)
     missing_field_hint: Optional[str] = None
+    compliance_interval: Optional[str] = None
+    terminating_action: bool = False
 
 
 @dataclass
@@ -105,7 +109,7 @@ class ComplianceFinding:
 
 @dataclass
 class ComplianceReport:
-    """Aggregated compliance report for an engine model / part query."""
+    """Aggregated compliance report for an engine model / part / aircraft query."""
 
     query_model: Optional[str]
     query_part: Optional[str]
@@ -113,3 +117,6 @@ class ComplianceReport:
     overall_verdict: Verdict
     findings: list[ComplianceFinding] = field(default_factory=list)
     disclaimer: str = ""
+    query_aircraft: Optional[str] = None
+    easa_cross_checks: list[dict[str, Any]] = field(default_factory=list)
+    field_telemetry: dict[str, Any] = field(default_factory=dict)

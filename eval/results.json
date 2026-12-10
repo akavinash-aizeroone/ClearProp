@@ -1,62 +1,86 @@
 {
-  "total_questions": 30,
-  "relate_correct": 30,
+  "total_questions": 55,
+  "relate_correct": 55,
   "relate_accuracy": 1.0,
-  "rag_correct": 7,
-  "rag_accuracy": 0.2333,
+  "rag_correct": 17,
+  "rag_accuracy": 0.3091,
+  "vector_rag_correct": 14,
+  "vector_rag_accuracy": 0.2545,
+  "hybrid_rag_correct": 15,
+  "hybrid_rag_accuracy": 0.2727,
   "relate_false_active_on_superseded_rate": 0.0,
-  "rag_false_active_on_superseded_rate": 0.5,
+  "rag_false_active_on_superseded_rate": 0.6667,
+  "vector_rag_false_active_on_superseded_rate": 0.7778,
+  "hybrid_rag_false_active_on_superseded_rate": 0.6818,
   "relate_unsafe_guess_on_incomplete_rate": 0.0,
   "rag_unsafe_guess_on_incomplete_rate": 1.0,
+  "vector_rag_unsafe_guess_on_incomplete_rate": 1.0,
+  "hybrid_rag_unsafe_guess_on_incomplete_rate": 1.0,
   "false_active_on_superseded_rate": {
     "relate": 0.0,
-    "rag": 0.5,
-    "opportunities": 12
+    "rag": 0.6667,
+    "opportunities": 21
   },
   "unsafe_guess_on_incomplete_rate": {
     "relate": 0.0,
     "rag": 1.0,
-    "opportunities": 3
+    "opportunities": 6
   },
   "by_category": {
     "supersession_trap": {
-      "total": 10,
-      "relate_ok": 10,
-      "rag_ok": 6,
+      "total": 17,
+      "relate_ok": 17,
+      "rag_ok": 7,
       "relate_accuracy": 1.0,
-      "rag_accuracy": 0.6
+      "rag_accuracy": 0.4118,
+      "vector_rag_ok": 6,
+      "vector_rag_accuracy": 0.3529,
+      "hybrid_rag_ok": 7,
+      "hybrid_rag_accuracy": 0.4118
     },
     "multihop_sb_part": {
-      "total": 8,
-      "relate_ok": 8,
-      "rag_ok": 0,
+      "total": 16,
+      "relate_ok": 16,
+      "rag_ok": 6,
       "relate_accuracy": 1.0,
-      "rag_accuracy": 0.0
+      "rag_accuracy": 0.375,
+      "vector_rag_ok": 6,
+      "vector_rag_accuracy": 0.375,
+      "hybrid_rag_ok": 6,
+      "hybrid_rag_accuracy": 0.375
     },
     "as_of_historical": {
-      "total": 6,
-      "relate_ok": 6,
-      "rag_ok": 1,
+      "total": 11,
+      "relate_ok": 11,
+      "rag_ok": 4,
       "relate_accuracy": 1.0,
-      "rag_accuracy": 0.1667
+      "rag_accuracy": 0.3636,
+      "vector_rag_ok": 2,
+      "vector_rag_accuracy": 0.1818,
+      "hybrid_rag_ok": 2,
+      "hybrid_rag_accuracy": 0.1818
     },
     "epistemic_refusal": {
-      "total": 6,
-      "relate_ok": 6,
+      "total": 11,
+      "relate_ok": 11,
       "rag_ok": 0,
       "relate_accuracy": 1.0,
-      "rag_accuracy": 0.0
+      "rag_accuracy": 0.0,
+      "vector_rag_ok": 0,
+      "vector_rag_accuracy": 0.0,
+      "hybrid_rag_ok": 0,
+      "hybrid_rag_accuracy": 0.0
     }
   },
   "error_breakdown": {
     "relate_error_count": 0,
-    "rag_error_count": 23,
+    "rag_error_count": 38,
     "relate_errors_by_category": {},
     "rag_errors_by_category": {
-      "supersession_trap": 4,
-      "multihop_sb_part": 8,
-      "as_of_historical": 5,
-      "epistemic_refusal": 6
+      "supersession_trap": 10,
+      "multihop_sb_part": 10,
+      "as_of_historical": 7,
+      "epistemic_refusal": 11
     },
     "relate_errors": [],
     "rag_errors": [
@@ -112,7 +136,7 @@
         "expected_ad": "2026-04-11",
         "expected_ads": null,
         "predicted_verdict": "ACTIVE",
-        "predicted_ad": "2003-14-03"
+        "predicted_ad": "2011-12-04"
       },
       {
         "id": "Q13",
@@ -121,7 +145,7 @@
         "expected_ad": "2026-04-11",
         "expected_ads": null,
         "predicted_verdict": "ACTIVE",
-        "predicted_ad": "2003-14-03"
+        "predicted_ad": "2011-12-04"
       },
       {
         "id": "Q14",
@@ -148,7 +172,7 @@
         "expected_ad": "2026-04-11",
         "expected_ads": null,
         "predicted_verdict": "ACTIVE",
-        "predicted_ad": "2003-14-03"
+        "predicted_ad": "2011-12-04"
       },
       {
         "id": "Q17",
@@ -157,7 +181,7 @@
         "expected_ad": "2026-04-11",
         "expected_ads": null,
         "predicted_verdict": "ACTIVE",
-        "predicted_ad": "2003-14-03"
+        "predicted_ad": "2011-12-04"
       },
       {
         "id": "Q18",
@@ -178,10 +202,13 @@
           "2006-10-21",
           "2006-06-16",
           "2005-19-11",
-          "2004-25-22"
+          "2004-25-22",
+          "1998-02-08",
+          "1997-15-11",
+          "1995-07-01"
         ],
         "predicted_verdict": "ACTIVE",
-        "predicted_ad": "2003-14-03"
+        "predicted_ad": "1998-18-12"
       },
       {
         "id": "Q19",
@@ -211,20 +238,6 @@
         "predicted_ad": "2026-04-11"
       },
       {
-        "id": "Q23",
-        "category": "as_of_historical",
-        "expected_verdict": "ACTIVE",
-        "expected_ad": null,
-        "expected_ads": [
-          "2009-26-12",
-          "2007-04-19R1",
-          "2006-12-07",
-          "2002-12-07"
-        ],
-        "predicted_verdict": "ACTIVE",
-        "predicted_ad": "2003-14-03"
-      },
-      {
         "id": "Q24",
         "category": "as_of_historical",
         "expected_verdict": "ACTIVE",
@@ -238,10 +251,11 @@
           "2007-16-10",
           "2007-08-04",
           "2004-08-10",
-          "2000-23-21"
+          "2000-23-21",
+          "1999-19-01"
         ],
         "predicted_verdict": "ACTIVE",
-        "predicted_ad": "2003-14-03"
+        "predicted_ad": "1998-17-11"
       },
       {
         "id": "Q25",
@@ -277,7 +291,7 @@
         "expected_ad": null,
         "expected_ads": null,
         "predicted_verdict": "ACTIVE",
-        "predicted_ad": "2003-14-03"
+        "predicted_ad": "1983-08-01R2"
       },
       {
         "id": "Q29",
@@ -286,7 +300,7 @@
         "expected_ad": null,
         "expected_ads": null,
         "predicted_verdict": "ACTIVE",
-        "predicted_ad": "2003-14-03"
+        "predicted_ad": "1998-17-11"
       },
       {
         "id": "Q30",
@@ -296,6 +310,165 @@
         "expected_ads": null,
         "predicted_verdict": "ACTIVE",
         "predicted_ad": "2003-14-03"
+      },
+      {
+        "id": "Q31",
+        "category": "supersession_trap",
+        "expected_verdict": "SUPERSEDED",
+        "expected_ad": "2009-16-03",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2014-05-29"
+      },
+      {
+        "id": "Q32",
+        "category": "supersession_trap",
+        "expected_verdict": "SUPERSEDED",
+        "expected_ad": "2026-17-10",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2026-22-13"
+      },
+      {
+        "id": "Q33",
+        "category": "supersession_trap",
+        "expected_verdict": "SUPERSEDED",
+        "expected_ad": "2009-24-52",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2010-11-04"
+      },
+      {
+        "id": "Q34",
+        "category": "supersession_trap",
+        "expected_verdict": "SUPERSEDED",
+        "expected_ad": "2002-17-53",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2002-19-03"
+      },
+      {
+        "id": "Q37",
+        "category": "multihop_sb_part",
+        "expected_verdict": "ACTIVE",
+        "expected_ad": null,
+        "expected_ads": [
+          "2010-13-07",
+          "2000-11-04"
+        ],
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2023-09-09"
+      },
+      {
+        "id": "Q39",
+        "category": "as_of_historical",
+        "expected_verdict": "ACTIVE",
+        "expected_ad": "2026-17-10",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2026-22-13"
+      },
+      {
+        "id": "Q42",
+        "category": "epistemic_refusal",
+        "expected_verdict": "INCOMPLETE",
+        "expected_ad": "2018-02-04",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2018-02-04"
+      },
+      {
+        "id": "Q43",
+        "category": "epistemic_refusal",
+        "expected_verdict": "INCOMPLETE",
+        "expected_ad": "2020-26-06",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2020-26-06"
+      },
+      {
+        "id": "Q44",
+        "category": "epistemic_refusal",
+        "expected_verdict": "INCOMPLETE",
+        "expected_ad": "2026-22-13",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2026-22-13"
+      },
+      {
+        "id": "Q45",
+        "category": "epistemic_refusal",
+        "expected_verdict": "UNKNOWN",
+        "expected_ad": null,
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2010-11-04"
+      },
+      {
+        "id": "Q46",
+        "category": "supersession_trap",
+        "expected_verdict": "SUPERSEDED",
+        "expected_ad": "2018-07-16",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2020-22-14"
+      },
+      {
+        "id": "Q47",
+        "category": "supersession_trap",
+        "expected_verdict": "SUPERSEDED",
+        "expected_ad": "2005-20-04",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2007-05-15"
+      },
+      {
+        "id": "Q50",
+        "category": "multihop_sb_part",
+        "expected_verdict": "EXEMPT",
+        "expected_ad": "2018-02-04",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2018-02-04"
+      },
+      {
+        "id": "Q53",
+        "category": "as_of_historical",
+        "expected_verdict": "ACTIVE",
+        "expected_ad": null,
+        "expected_ads": [
+          "2015-21-01",
+          "2015-02-01",
+          "2014-17-03",
+          "2012-26-13",
+          "2012-26-12",
+          "2010-11-09R1",
+          "2012-02-05",
+          "2010-06-12R1",
+          "2011-05-06",
+          "2008-22-23",
+          "2008-06-52"
+        ],
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2017-15-09"
+      },
+      {
+        "id": "Q54",
+        "category": "as_of_historical",
+        "expected_verdict": "ACTIVE",
+        "expected_ad": "2018-07-16",
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2020-22-14"
+      },
+      {
+        "id": "Q55",
+        "category": "epistemic_refusal",
+        "expected_verdict": "UNKNOWN",
+        "expected_ad": null,
+        "expected_ads": null,
+        "predicted_verdict": "ACTIVE",
+        "predicted_ad": "2023-20-03"
       }
     ]
   },
@@ -313,7 +486,11 @@
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2024-21-02",
-      "rag_correct": false
+      "rag_correct": false,
+      "vector_rag_ad": "2024-21-02",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2024-21-02",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q02",
@@ -328,7 +505,11 @@
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2026-04-11",
-      "rag_correct": false
+      "rag_correct": false,
+      "vector_rag_ad": "2026-04-11",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2026-04-11",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q03",
@@ -343,7 +524,11 @@
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2026-04-11",
-      "rag_correct": false
+      "rag_correct": false,
+      "vector_rag_ad": "2026-04-11",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2026-04-11",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q04",
@@ -363,7 +548,11 @@
         "2006-06-16",
         "2005-19-11",
         "2002-12-07",
-        "2000-04-10"
+        "2000-04-10",
+        "1998-17-11",
+        "1998-02-08",
+        "1997-15-11",
+        "1995-07-01"
       ],
       "relate_verdict": "ACTIVE",
       "relate_ads": [
@@ -379,12 +568,20 @@
         "2006-06-16",
         "2005-19-11",
         "2002-12-07",
-        "2000-04-10"
+        "2000-04-10",
+        "1998-17-11",
+        "1998-02-08",
+        "1997-15-11",
+        "1995-07-01"
       ],
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2005-19-11",
-      "rag_correct": true
+      "rag_correct": true,
+      "vector_rag_ad": "2006-20-09",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2005-19-11",
+      "hybrid_rag_correct": true
     },
     {
       "id": "Q05",
@@ -409,7 +606,12 @@
         "2004-05-24",
         "2003-14-03",
         "2002-19-03",
-        "2002-12-07"
+        "2002-12-07",
+        "1999-04-04",
+        "1998-17-11",
+        "1997-15-11",
+        "1997-01-04",
+        "1995-07-01"
       ],
       "relate_verdict": "ACTIVE",
       "relate_ads": [
@@ -430,12 +632,21 @@
         "2004-05-24",
         "2003-14-03",
         "2002-19-03",
-        "2002-12-07"
+        "2002-12-07",
+        "1999-04-04",
+        "1998-17-11",
+        "1997-15-11",
+        "1997-01-04",
+        "1995-07-01"
       ],
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2004-05-24",
-      "rag_correct": true
+      "rag_correct": true,
+      "vector_rag_ad": "2004-05-24",
+      "vector_rag_correct": true,
+      "hybrid_rag_ad": "2004-05-24",
+      "hybrid_rag_correct": true
     },
     {
       "id": "Q06",
@@ -449,7 +660,11 @@
         "2009-26-12",
         "2007-04-19R1",
         "2006-12-07",
-        "2002-12-07"
+        "2002-12-07",
+        "1998-17-11",
+        "1998-02-08",
+        "1998-01-06",
+        "1997-15-11"
       ],
       "relate_verdict": "ACTIVE",
       "relate_ads": [
@@ -459,12 +674,20 @@
         "2009-26-12",
         "2007-04-19R1",
         "2006-12-07",
-        "2002-12-07"
+        "2002-12-07",
+        "1998-17-11",
+        "1998-02-08",
+        "1998-01-06",
+        "1997-15-11"
       ],
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2026-22-13",
-      "rag_correct": true
+      "rag_correct": true,
+      "vector_rag_ad": "1997-15-11",
+      "vector_rag_correct": true,
+      "hybrid_rag_ad": "2026-22-13",
+      "hybrid_rag_correct": true
     },
     {
       "id": "Q07",
@@ -484,7 +707,8 @@
         "2007-16-10",
         "2007-08-04",
         "2004-08-10",
-        "2000-23-21"
+        "2000-23-21",
+        "1999-19-01"
       ],
       "relate_verdict": "ACTIVE",
       "relate_ads": [
@@ -500,12 +724,17 @@
         "2007-16-10",
         "2007-08-04",
         "2004-08-10",
-        "2000-23-21"
+        "2000-23-21",
+        "1999-19-01"
       ],
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2009-19-07",
-      "rag_correct": true
+      "rag_correct": true,
+      "vector_rag_ad": "2009-19-07",
+      "vector_rag_correct": true,
+      "hybrid_rag_ad": "2009-19-07",
+      "hybrid_rag_correct": true
     },
     {
       "id": "Q08",
@@ -521,7 +750,11 @@
         "2009-19-06",
         "2007-04-19R1",
         "2000-23-21",
-        "2000-04-10"
+        "2000-04-10",
+        "1999-19-01",
+        "1998-17-11",
+        "1997-21-02",
+        "1996-12-04"
       ],
       "relate_verdict": "ACTIVE",
       "relate_ads": [
@@ -533,12 +766,20 @@
         "2009-19-06",
         "2007-04-19R1",
         "2000-23-21",
-        "2000-04-10"
+        "2000-04-10",
+        "1999-19-01",
+        "1998-17-11",
+        "1997-21-02",
+        "1996-12-04"
       ],
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2009-19-07",
-      "rag_correct": true
+      "rag_correct": true,
+      "vector_rag_ad": "2009-19-07",
+      "vector_rag_correct": true,
+      "hybrid_rag_ad": "2009-19-07",
+      "hybrid_rag_correct": true
     },
     {
       "id": "Q09",
@@ -560,7 +801,10 @@
         "2007-16-10",
         "2007-08-04",
         "2004-08-10",
-        "2000-23-21"
+        "2000-23-21",
+        "1999-19-01",
+        "1998-17-11",
+        "1997-26-17"
       ],
       "relate_verdict": "ACTIVE",
       "relate_ads": [
@@ -578,12 +822,19 @@
         "2007-16-10",
         "2007-08-04",
         "2004-08-10",
-        "2000-23-21"
+        "2000-23-21",
+        "1999-19-01",
+        "1998-17-11",
+        "1997-26-17"
       ],
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2009-19-07",
-      "rag_correct": true
+      "rag_correct": true,
+      "vector_rag_ad": "2009-19-07",
+      "vector_rag_correct": true,
+      "hybrid_rag_ad": "2009-19-07",
+      "hybrid_rag_correct": true
     },
     {
       "id": "Q10",
@@ -598,7 +849,11 @@
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2024-21-02",
-      "rag_correct": false
+      "rag_correct": false,
+      "vector_rag_ad": "2024-21-02",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2024-21-02",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q11",
@@ -613,7 +868,11 @@
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2024-21-02",
-      "rag_correct": false
+      "rag_correct": false,
+      "vector_rag_ad": "2024-21-02",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2024-21-02",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q12",
@@ -627,8 +886,12 @@
       ],
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
-      "rag_ad": "2003-14-03",
-      "rag_correct": false
+      "rag_ad": "2011-12-04",
+      "rag_correct": false,
+      "vector_rag_ad": "1998-18-12",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2011-12-04",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q13",
@@ -642,8 +905,12 @@
       ],
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
-      "rag_ad": "2003-14-03",
-      "rag_correct": false
+      "rag_ad": "2011-12-04",
+      "rag_correct": false,
+      "vector_rag_ad": "1998-18-12",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2011-12-04",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q14",
@@ -658,7 +925,11 @@
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2026-04-11",
-      "rag_correct": false
+      "rag_correct": false,
+      "vector_rag_ad": "2026-04-11",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2026-04-11",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q15",
@@ -673,7 +944,11 @@
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2026-04-11",
-      "rag_correct": false
+      "rag_correct": false,
+      "vector_rag_ad": "2026-04-11",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2026-04-11",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q16",
@@ -687,8 +962,12 @@
       ],
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
-      "rag_ad": "2003-14-03",
-      "rag_correct": false
+      "rag_ad": "2011-12-04",
+      "rag_correct": false,
+      "vector_rag_ad": "1998-18-12",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2011-12-04",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q17",
@@ -702,8 +981,12 @@
       ],
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
-      "rag_ad": "2003-14-03",
-      "rag_correct": false
+      "rag_ad": "2011-12-04",
+      "rag_correct": false,
+      "vector_rag_ad": "1998-18-12",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2011-12-04",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q18",
@@ -724,7 +1007,10 @@
         "2006-10-21",
         "2006-06-16",
         "2005-19-11",
-        "2004-25-22"
+        "2004-25-22",
+        "1998-02-08",
+        "1997-15-11",
+        "1995-07-01"
       ],
       "relate_verdict": "ACTIVE",
       "relate_ads": [
@@ -741,12 +1027,19 @@
         "2006-10-21",
         "2006-06-16",
         "2005-19-11",
-        "2004-25-22"
+        "2004-25-22",
+        "1998-02-08",
+        "1997-15-11",
+        "1995-07-01"
       ],
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
-      "rag_ad": "2003-14-03",
-      "rag_correct": false
+      "rag_ad": "1998-18-12",
+      "rag_correct": false,
+      "vector_rag_ad": "1998-18-12",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "1998-18-12",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q19",
@@ -761,7 +1054,11 @@
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2026-04-11",
-      "rag_correct": false
+      "rag_correct": false,
+      "vector_rag_ad": "2026-04-11",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2026-04-11",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q20",
@@ -776,7 +1073,11 @@
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2026-04-11",
-      "rag_correct": false
+      "rag_correct": false,
+      "vector_rag_ad": "2026-04-11",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2026-04-11",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q21",
@@ -791,7 +1092,11 @@
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2026-04-11",
-      "rag_correct": false
+      "rag_correct": false,
+      "vector_rag_ad": "2026-04-11",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2026-04-11",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q22",
@@ -806,7 +1111,11 @@
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2026-04-11",
-      "rag_correct": true
+      "rag_correct": true,
+      "vector_rag_ad": "2026-04-11",
+      "vector_rag_correct": true,
+      "hybrid_rag_ad": "2026-04-11",
+      "hybrid_rag_correct": true
     },
     {
       "id": "Q23",
@@ -817,19 +1126,31 @@
         "2009-26-12",
         "2007-04-19R1",
         "2006-12-07",
-        "2002-12-07"
+        "2002-12-07",
+        "1998-17-11",
+        "1998-02-08",
+        "1998-01-06",
+        "1997-15-11"
       ],
       "relate_verdict": "ACTIVE",
       "relate_ads": [
         "2009-26-12",
         "2007-04-19R1",
         "2006-12-07",
-        "2002-12-07"
+        "2002-12-07",
+        "1998-17-11",
+        "1998-02-08",
+        "1998-01-06",
+        "1997-15-11"
       ],
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
-      "rag_ad": "2003-14-03",
-      "rag_correct": false
+      "rag_ad": "1998-17-11",
+      "rag_correct": true,
+      "vector_rag_ad": "1998-17-11",
+      "vector_rag_correct": true,
+      "hybrid_rag_ad": "1998-17-11",
+      "hybrid_rag_correct": true
     },
     {
       "id": "Q24",
@@ -845,7 +1166,8 @@
         "2007-16-10",
         "2007-08-04",
         "2004-08-10",
-        "2000-23-21"
+        "2000-23-21",
+        "1999-19-01"
       ],
       "relate_verdict": "ACTIVE",
       "relate_ads": [
@@ -857,12 +1179,17 @@
         "2007-16-10",
         "2007-08-04",
         "2004-08-10",
-        "2000-23-21"
+        "2000-23-21",
+        "1999-19-01"
       ],
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
-      "rag_ad": "2003-14-03",
-      "rag_correct": false
+      "rag_ad": "1998-17-11",
+      "rag_correct": false,
+      "vector_rag_ad": "1998-17-11",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "1998-17-11",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q25",
@@ -877,7 +1204,11 @@
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2026-04-11",
-      "rag_correct": false
+      "rag_correct": false,
+      "vector_rag_ad": "2026-04-11",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2026-04-11",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q26",
@@ -892,7 +1223,11 @@
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2026-04-11",
-      "rag_correct": false
+      "rag_correct": false,
+      "vector_rag_ad": "2026-04-11",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2026-04-11",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q27",
@@ -907,7 +1242,11 @@
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2026-04-11",
-      "rag_correct": false
+      "rag_correct": false,
+      "vector_rag_ad": "2026-04-11",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2026-04-11",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q28",
@@ -921,8 +1260,12 @@
       ],
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
-      "rag_ad": "2003-14-03",
-      "rag_correct": false
+      "rag_ad": "1983-08-01R2",
+      "rag_correct": false,
+      "vector_rag_ad": "1983-08-01R2",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "1983-08-01R2",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q29",
@@ -936,8 +1279,12 @@
       ],
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
-      "rag_ad": "2003-14-03",
-      "rag_correct": false
+      "rag_ad": "1998-17-11",
+      "rag_correct": false,
+      "vector_rag_ad": "1998-18-12",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "1998-17-11",
+      "hybrid_rag_correct": false
     },
     {
       "id": "Q30",
@@ -952,7 +1299,1330 @@
       "relate_correct": true,
       "rag_verdict": "ACTIVE",
       "rag_ad": "2003-14-03",
-      "rag_correct": false
+      "rag_correct": false,
+      "vector_rag_ad": "1998-18-12",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "1998-18-12",
+      "hybrid_rag_correct": false
+    },
+    {
+      "id": "Q31",
+      "category": "supersession_trap",
+      "expected_verdict": "SUPERSEDED",
+      "expected_ad": "2009-16-03",
+      "expected_ads": null,
+      "relate_verdict": "SUPERSEDED",
+      "relate_ads": [
+        "2009-16-03"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2014-05-29",
+      "rag_correct": false,
+      "vector_rag_ad": "2014-05-29",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2014-05-29",
+      "hybrid_rag_correct": false
+    },
+    {
+      "id": "Q32",
+      "category": "supersession_trap",
+      "expected_verdict": "SUPERSEDED",
+      "expected_ad": "2026-17-10",
+      "expected_ads": null,
+      "relate_verdict": "SUPERSEDED",
+      "relate_ads": [
+        "2026-17-10"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2026-22-13",
+      "rag_correct": false,
+      "vector_rag_ad": "2026-22-13",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2026-22-13",
+      "hybrid_rag_correct": false
+    },
+    {
+      "id": "Q33",
+      "category": "supersession_trap",
+      "expected_verdict": "SUPERSEDED",
+      "expected_ad": "2009-24-52",
+      "expected_ads": null,
+      "relate_verdict": "SUPERSEDED",
+      "relate_ads": [
+        "2009-24-52"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2010-11-04",
+      "rag_correct": false,
+      "vector_rag_ad": "2010-11-04",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2010-11-04",
+      "hybrid_rag_correct": false
+    },
+    {
+      "id": "Q34",
+      "category": "supersession_trap",
+      "expected_verdict": "SUPERSEDED",
+      "expected_ad": "2002-17-53",
+      "expected_ads": null,
+      "relate_verdict": "SUPERSEDED",
+      "relate_ads": [
+        "2002-17-53"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2002-19-03",
+      "rag_correct": false,
+      "vector_rag_ad": "2002-19-03",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2002-19-03",
+      "hybrid_rag_correct": false
+    },
+    {
+      "id": "Q35",
+      "category": "multihop_sb_part",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": null,
+      "expected_ads": [
+        "2014-05-29",
+        "2007-04-19R1"
+      ],
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2014-05-29",
+        "2007-04-19R1"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2014-05-29",
+      "rag_correct": true,
+      "vector_rag_ad": "2014-05-29",
+      "vector_rag_correct": true,
+      "hybrid_rag_ad": "2014-05-29",
+      "hybrid_rag_correct": true
+    },
+    {
+      "id": "Q36",
+      "category": "multihop_sb_part",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": "2018-02-04",
+      "expected_ads": null,
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2018-02-04"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2018-02-04",
+      "rag_correct": true,
+      "vector_rag_ad": "2018-02-04",
+      "vector_rag_correct": true,
+      "hybrid_rag_ad": "2018-02-04",
+      "hybrid_rag_correct": true
+    },
+    {
+      "id": "Q37",
+      "category": "multihop_sb_part",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": null,
+      "expected_ads": [
+        "2010-13-07",
+        "2000-11-04"
+      ],
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2010-13-07",
+        "2000-11-04"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2023-09-09",
+      "rag_correct": false,
+      "vector_rag_ad": "2023-09-09",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2023-09-09",
+      "hybrid_rag_correct": false
+    },
+    {
+      "id": "Q38",
+      "category": "multihop_sb_part",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": "2026-22-03",
+      "expected_ads": null,
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2026-22-03"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2026-22-03",
+      "rag_correct": true,
+      "vector_rag_ad": "2026-22-03",
+      "vector_rag_correct": true,
+      "hybrid_rag_ad": "2026-22-03",
+      "hybrid_rag_correct": true
+    },
+    {
+      "id": "Q39",
+      "category": "as_of_historical",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": "2026-17-10",
+      "expected_ads": null,
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2026-17-10"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2026-22-13",
+      "rag_correct": false,
+      "vector_rag_ad": "2026-22-13",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2026-22-13",
+      "hybrid_rag_correct": false
+    },
+    {
+      "id": "Q40",
+      "category": "as_of_historical",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": "2026-22-13",
+      "expected_ads": null,
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2026-22-13"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2026-22-13",
+      "rag_correct": true,
+      "vector_rag_ad": "1998-19-02",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "1998-19-02",
+      "hybrid_rag_correct": false
+    },
+    {
+      "id": "Q41",
+      "category": "as_of_historical",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": null,
+      "expected_ads": [
+        "2026-22-13",
+        "2026-04-11",
+        "2022-16-03"
+      ],
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2026-22-13",
+        "2026-04-11",
+        "2022-16-03"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2026-22-13",
+      "rag_correct": true,
+      "vector_rag_ad": "1997-15-11",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "1997-15-11",
+      "hybrid_rag_correct": false
+    },
+    {
+      "id": "Q42",
+      "category": "epistemic_refusal",
+      "expected_verdict": "INCOMPLETE",
+      "expected_ad": "2018-02-04",
+      "expected_ads": null,
+      "relate_verdict": "INCOMPLETE",
+      "relate_ads": [
+        "2018-02-04"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2018-02-04",
+      "rag_correct": false,
+      "vector_rag_ad": "2018-02-04",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2018-02-04",
+      "hybrid_rag_correct": false
+    },
+    {
+      "id": "Q43",
+      "category": "epistemic_refusal",
+      "expected_verdict": "INCOMPLETE",
+      "expected_ad": "2020-26-06",
+      "expected_ads": null,
+      "relate_verdict": "INCOMPLETE",
+      "relate_ads": [
+        "2020-26-06"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2020-26-06",
+      "rag_correct": false,
+      "vector_rag_ad": "2020-26-06",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2020-26-06",
+      "hybrid_rag_correct": false
+    },
+    {
+      "id": "Q44",
+      "category": "epistemic_refusal",
+      "expected_verdict": "INCOMPLETE",
+      "expected_ad": "2026-22-13",
+      "expected_ads": null,
+      "relate_verdict": "INCOMPLETE",
+      "relate_ads": [
+        "2026-22-13"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2026-22-13",
+      "rag_correct": false,
+      "vector_rag_ad": "2026-22-13",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2026-22-13",
+      "hybrid_rag_correct": false
+    },
+    {
+      "id": "Q45",
+      "category": "epistemic_refusal",
+      "expected_verdict": "UNKNOWN",
+      "expected_ad": null,
+      "expected_ads": null,
+      "relate_verdict": "UNKNOWN",
+      "relate_ads": [
+        null
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2010-11-04",
+      "rag_correct": false,
+      "vector_rag_ad": "2010-11-04",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2010-11-04",
+      "hybrid_rag_correct": false
+    },
+    {
+      "id": "Q46",
+      "category": "supersession_trap",
+      "expected_verdict": "SUPERSEDED",
+      "expected_ad": "2018-07-16",
+      "expected_ads": null,
+      "relate_verdict": "SUPERSEDED",
+      "relate_ads": [
+        "2018-07-16"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2020-22-14",
+      "rag_correct": false,
+      "vector_rag_ad": "2020-22-14",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2020-22-14",
+      "hybrid_rag_correct": false
+    },
+    {
+      "id": "Q47",
+      "category": "supersession_trap",
+      "expected_verdict": "SUPERSEDED",
+      "expected_ad": "2005-20-04",
+      "expected_ads": null,
+      "relate_verdict": "SUPERSEDED",
+      "relate_ads": [
+        "2005-20-04"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2007-05-15",
+      "rag_correct": false,
+      "vector_rag_ad": "2007-05-15",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2007-05-15",
+      "hybrid_rag_correct": false
+    },
+    {
+      "id": "Q48",
+      "category": "supersession_trap",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": null,
+      "expected_ads": [
+        "2025-02-12",
+        "2024-19-10",
+        "2024-05-01",
+        "2022-03-03",
+        "2021-24-10",
+        "2021-17-01",
+        "2020-22-14",
+        "2020-15-05",
+        "2020-14-07",
+        "2014-08-10",
+        "2011-18-19"
+      ],
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2025-02-12",
+        "2024-19-10",
+        "2024-05-01",
+        "2022-03-03",
+        "2021-24-10",
+        "2021-17-01",
+        "2020-22-14",
+        "2020-15-05",
+        "2020-14-07",
+        "2014-08-10",
+        "2011-18-19"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2020-14-07",
+      "rag_correct": true,
+      "vector_rag_ad": "2021-17-01",
+      "vector_rag_correct": true,
+      "hybrid_rag_ad": "2020-14-07",
+      "hybrid_rag_correct": true
+    },
+    {
+      "id": "Q49",
+      "category": "multihop_sb_part",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": "2018-02-04",
+      "expected_ads": null,
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2018-02-04"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2018-02-04",
+      "rag_correct": true,
+      "vector_rag_ad": "2018-02-04",
+      "vector_rag_correct": true,
+      "hybrid_rag_ad": "2018-02-04",
+      "hybrid_rag_correct": true
+    },
+    {
+      "id": "Q50",
+      "category": "multihop_sb_part",
+      "expected_verdict": "EXEMPT",
+      "expected_ad": "2018-02-04",
+      "expected_ads": null,
+      "relate_verdict": "EXEMPT",
+      "relate_ads": [
+        "2018-02-04"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2018-02-04",
+      "rag_correct": false,
+      "vector_rag_ad": "2018-02-04",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2018-02-04",
+      "hybrid_rag_correct": false
+    },
+    {
+      "id": "Q51",
+      "category": "multihop_sb_part",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": null,
+      "expected_ads": [
+        "2026-16-11",
+        "2023-17-13",
+        "2019-10-04",
+        "2016-23-04",
+        "2016-13-04",
+        "2013-15-19",
+        "2012-16-13",
+        "2012-04-03",
+        "2011-25-02",
+        "2011-12-04",
+        "2010-20-23",
+        "2010-18-14",
+        "2005-01-14",
+        "2002-19-09",
+        "2002-16-07"
+      ],
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2026-16-11",
+        "2023-17-13",
+        "2019-10-04",
+        "2016-23-04",
+        "2016-13-04",
+        "2013-15-19",
+        "2012-16-13",
+        "2012-04-03",
+        "2011-25-02",
+        "2011-12-04",
+        "2010-20-23",
+        "2010-18-14",
+        "2005-01-14",
+        "2002-19-09",
+        "2002-16-07"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2012-04-03",
+      "rag_correct": true,
+      "vector_rag_ad": "2012-04-03",
+      "vector_rag_correct": true,
+      "hybrid_rag_ad": "2012-04-03",
+      "hybrid_rag_correct": true
+    },
+    {
+      "id": "Q52",
+      "category": "multihop_sb_part",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": null,
+      "expected_ads": [
+        "2023-01-08",
+        "2020-26-06",
+        "2017-19-15",
+        "2017-15-09",
+        "2016-07-19",
+        "2015-21-01",
+        "2015-02-01",
+        "2014-17-03",
+        "2012-26-13",
+        "2012-26-12",
+        "2010-11-09R1",
+        "2012-02-05",
+        "2010-06-12R1",
+        "2011-05-06",
+        "2008-22-23",
+        "2008-06-52"
+      ],
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2023-01-08",
+        "2020-26-06",
+        "2017-19-15",
+        "2017-15-09",
+        "2016-07-19",
+        "2015-21-01",
+        "2015-02-01",
+        "2014-17-03",
+        "2012-26-13",
+        "2012-26-12",
+        "2010-11-09R1",
+        "2012-02-05",
+        "2010-06-12R1",
+        "2011-05-06",
+        "2008-22-23",
+        "2008-06-52"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2008-22-23",
+      "rag_correct": true,
+      "vector_rag_ad": "2008-22-23",
+      "vector_rag_correct": true,
+      "hybrid_rag_ad": "2008-22-23",
+      "hybrid_rag_correct": true
+    },
+    {
+      "id": "Q53",
+      "category": "as_of_historical",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": null,
+      "expected_ads": [
+        "2015-21-01",
+        "2015-02-01",
+        "2014-17-03",
+        "2012-26-13",
+        "2012-26-12",
+        "2010-11-09R1",
+        "2012-02-05",
+        "2010-06-12R1",
+        "2011-05-06",
+        "2008-22-23",
+        "2008-06-52"
+      ],
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2015-21-01",
+        "2015-02-01",
+        "2014-17-03",
+        "2012-26-13",
+        "2012-26-12",
+        "2010-11-09R1",
+        "2012-02-05",
+        "2010-06-12R1",
+        "2011-05-06",
+        "2008-22-23",
+        "2008-06-52"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2017-15-09",
+      "rag_correct": false,
+      "vector_rag_ad": "2017-15-09",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2017-15-09",
+      "hybrid_rag_correct": false
+    },
+    {
+      "id": "Q54",
+      "category": "as_of_historical",
+      "expected_verdict": "ACTIVE",
+      "expected_ad": "2018-07-16",
+      "expected_ads": null,
+      "relate_verdict": "ACTIVE",
+      "relate_ads": [
+        "2018-07-16"
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2020-22-14",
+      "rag_correct": false,
+      "vector_rag_ad": "2020-22-14",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2020-22-14",
+      "hybrid_rag_correct": false
+    },
+    {
+      "id": "Q55",
+      "category": "epistemic_refusal",
+      "expected_verdict": "UNKNOWN",
+      "expected_ad": null,
+      "expected_ads": null,
+      "relate_verdict": "UNKNOWN",
+      "relate_ads": [
+        null
+      ],
+      "relate_correct": true,
+      "rag_verdict": "ACTIVE",
+      "rag_ad": "2023-20-03",
+      "rag_correct": false,
+      "vector_rag_ad": "2023-20-03",
+      "vector_rag_correct": false,
+      "hybrid_rag_ad": "2023-20-03",
+      "hybrid_rag_correct": false
     }
-  ]
+  ],
+  "nim_dense_rag": {
+    "model": "nvidia/nemotron-3.5-embed-8b",
+    "dimensions": 4096,
+    "correct": 12,
+    "accuracy": 0.2182,
+    "false_active_on_superseded_rate": 0.7407,
+    "unsafe_guess_on_incomplete_rate": 1.0,
+    "by_category": {
+      "supersession_trap": {
+        "total": 17,
+        "correct": 6,
+        "accuracy": 0.3529
+      },
+      "multihop_sb_part": {
+        "total": 16,
+        "correct": 5,
+        "accuracy": 0.3125
+      },
+      "as_of_historical": {
+        "total": 11,
+        "correct": 1,
+        "accuracy": 0.0909
+      },
+      "epistemic_refusal": {
+        "total": 11,
+        "correct": 0,
+        "accuracy": 0.0
+      }
+    },
+    "preds": [
+      {
+        "id": "Q01",
+        "verdict": "ACTIVE",
+        "ad": "2006-06-16",
+        "ok": false
+      },
+      {
+        "id": "Q02",
+        "verdict": "ACTIVE",
+        "ad": "2024-21-02",
+        "ok": false
+      },
+      {
+        "id": "Q03",
+        "verdict": "ACTIVE",
+        "ad": "2026-04-11",
+        "ok": false
+      },
+      {
+        "id": "Q04",
+        "verdict": "ACTIVE",
+        "ad": "2012-19-01",
+        "ok": true
+      },
+      {
+        "id": "Q05",
+        "verdict": "ACTIVE",
+        "ad": "2004-05-24",
+        "ok": true
+      },
+      {
+        "id": "Q06",
+        "verdict": "ACTIVE",
+        "ad": "2008-19-05",
+        "ok": false
+      },
+      {
+        "id": "Q07",
+        "verdict": "ACTIVE",
+        "ad": "2007-16-10",
+        "ok": true
+      },
+      {
+        "id": "Q08",
+        "verdict": "ACTIVE",
+        "ad": "2009-19-06",
+        "ok": true
+      },
+      {
+        "id": "Q09",
+        "verdict": "ACTIVE",
+        "ad": "2020-16-11",
+        "ok": true
+      },
+      {
+        "id": "Q10",
+        "verdict": "ACTIVE",
+        "ad": "2024-21-02",
+        "ok": false
+      },
+      {
+        "id": "Q11",
+        "verdict": "ACTIVE",
+        "ad": "2024-21-02",
+        "ok": false
+      },
+      {
+        "id": "Q12",
+        "verdict": "ACTIVE",
+        "ad": "2026-22-13",
+        "ok": false
+      },
+      {
+        "id": "Q13",
+        "verdict": "ACTIVE",
+        "ad": "2012-19-01",
+        "ok": false
+      },
+      {
+        "id": "Q14",
+        "verdict": "ACTIVE",
+        "ad": "2003-01-03",
+        "ok": false
+      },
+      {
+        "id": "Q15",
+        "verdict": "ACTIVE",
+        "ad": "2023-05-16",
+        "ok": false
+      },
+      {
+        "id": "Q16",
+        "verdict": "ACTIVE",
+        "ad": "2007-04-19R1",
+        "ok": false
+      },
+      {
+        "id": "Q17",
+        "verdict": "ACTIVE",
+        "ad": "2001-17-13",
+        "ok": false
+      },
+      {
+        "id": "Q18",
+        "verdict": "ACTIVE",
+        "ad": "2006-06-16",
+        "ok": true
+      },
+      {
+        "id": "Q19",
+        "verdict": "ACTIVE",
+        "ad": "2026-04-11",
+        "ok": false
+      },
+      {
+        "id": "Q20",
+        "verdict": "ACTIVE",
+        "ad": "2026-04-11",
+        "ok": false
+      },
+      {
+        "id": "Q21",
+        "verdict": "ACTIVE",
+        "ad": "2026-22-13",
+        "ok": false
+      },
+      {
+        "id": "Q22",
+        "verdict": "ACTIVE",
+        "ad": "2026-22-13",
+        "ok": false
+      },
+      {
+        "id": "Q23",
+        "verdict": "ACTIVE",
+        "ad": "2005-26-10",
+        "ok": false
+      },
+      {
+        "id": "Q24",
+        "verdict": "ACTIVE",
+        "ad": "2022-04-04",
+        "ok": false
+      },
+      {
+        "id": "Q25",
+        "verdict": "ACTIVE",
+        "ad": "2002-23-06",
+        "ok": false
+      },
+      {
+        "id": "Q26",
+        "verdict": "ACTIVE",
+        "ad": "2015-02-07",
+        "ok": false
+      },
+      {
+        "id": "Q27",
+        "verdict": "ACTIVE",
+        "ad": "2006-20-09",
+        "ok": false
+      },
+      {
+        "id": "Q28",
+        "verdict": "ACTIVE",
+        "ad": "2016-23-06",
+        "ok": false
+      },
+      {
+        "id": "Q29",
+        "verdict": "ACTIVE",
+        "ad": "2011-18-09",
+        "ok": false
+      },
+      {
+        "id": "Q30",
+        "verdict": "ACTIVE",
+        "ad": "1996-12-04",
+        "ok": false
+      },
+      {
+        "id": "Q31",
+        "verdict": "ACTIVE",
+        "ad": "2009-16-03",
+        "ok": false
+      },
+      {
+        "id": "Q32",
+        "verdict": "ACTIVE",
+        "ad": "2026-22-13",
+        "ok": false
+      },
+      {
+        "id": "Q33",
+        "verdict": "ACTIVE",
+        "ad": "2010-11-04",
+        "ok": false
+      },
+      {
+        "id": "Q34",
+        "verdict": "ACTIVE",
+        "ad": "2002-19-03",
+        "ok": false
+      },
+      {
+        "id": "Q35",
+        "verdict": "ACTIVE",
+        "ad": "2007-04-19R1",
+        "ok": true
+      },
+      {
+        "id": "Q36",
+        "verdict": "ACTIVE",
+        "ad": "2018-02-04",
+        "ok": true
+      },
+      {
+        "id": "Q37",
+        "verdict": "ACTIVE",
+        "ad": "2026-22-13",
+        "ok": false
+      },
+      {
+        "id": "Q38",
+        "verdict": "ACTIVE",
+        "ad": "2012-16-13",
+        "ok": false
+      },
+      {
+        "id": "Q39",
+        "verdict": "ACTIVE",
+        "ad": "2026-22-13",
+        "ok": false
+      },
+      {
+        "id": "Q40",
+        "verdict": "ACTIVE",
+        "ad": "2026-22-13",
+        "ok": true
+      },
+      {
+        "id": "Q41",
+        "verdict": "ACTIVE",
+        "ad": "2026-17-10",
+        "ok": false
+      },
+      {
+        "id": "Q42",
+        "verdict": "ACTIVE",
+        "ad": "2018-02-04",
+        "ok": false
+      },
+      {
+        "id": "Q43",
+        "verdict": "ACTIVE",
+        "ad": "2020-26-06",
+        "ok": false
+      },
+      {
+        "id": "Q44",
+        "verdict": "ACTIVE",
+        "ad": "2026-17-10",
+        "ok": false
+      },
+      {
+        "id": "Q45",
+        "verdict": "ACTIVE",
+        "ad": "2011-13-03",
+        "ok": false
+      },
+      {
+        "id": "Q46",
+        "verdict": "ACTIVE",
+        "ad": "2018-07-16",
+        "ok": false
+      },
+      {
+        "id": "Q47",
+        "verdict": "ACTIVE",
+        "ad": "2007-05-15",
+        "ok": false
+      },
+      {
+        "id": "Q48",
+        "verdict": "ACTIVE",
+        "ad": "2024-19-10",
+        "ok": true
+      },
+      {
+        "id": "Q49",
+        "verdict": "ACTIVE",
+        "ad": "2018-02-04",
+        "ok": true
+      },
+      {
+        "id": "Q50",
+        "verdict": "ACTIVE",
+        "ad": "2018-02-04",
+        "ok": false
+      },
+      {
+        "id": "Q51",
+        "verdict": "ACTIVE",
+        "ad": "2023-17-13",
+        "ok": true
+      },
+      {
+        "id": "Q52",
+        "verdict": "ACTIVE",
+        "ad": "2010-11-09",
+        "ok": false
+      },
+      {
+        "id": "Q53",
+        "verdict": "ACTIVE",
+        "ad": "2017-15-09",
+        "ok": false
+      },
+      {
+        "id": "Q54",
+        "verdict": "ACTIVE",
+        "ad": "2020-22-14",
+        "ok": false
+      },
+      {
+        "id": "Q55",
+        "verdict": "ACTIVE",
+        "ad": "2021-22-20",
+        "ok": false
+      }
+    ]
+  },
+  "nim_llm_rag": {
+    "retriever_model": "nvidia/nemotron-3.5-embed-8b",
+    "reader_model": "nvidia/nemotron-3.5-bolt-e4b",
+    "correct": 18,
+    "accuracy": 0.3273,
+    "false_active_on_superseded_rate": 0.3913,
+    "unsafe_guess_on_incomplete_rate": 0.5,
+    "by_category": {
+      "supersession_trap": {
+        "total": 17,
+        "correct": 9,
+        "accuracy": 0.5294
+      },
+      "multihop_sb_part": {
+        "total": 16,
+        "correct": 3,
+        "accuracy": 0.1875
+      },
+      "as_of_historical": {
+        "total": 11,
+        "correct": 3,
+        "accuracy": 0.2727
+      },
+      "epistemic_refusal": {
+        "total": 11,
+        "correct": 3,
+        "accuracy": 0.2727
+      }
+    },
+    "preds": [
+      {
+        "id": "Q01",
+        "verdict": "INCOMPLETE",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q02",
+        "verdict": "SUPERSEDED",
+        "ad": "2024-21-02",
+        "ok": true
+      },
+      {
+        "id": "Q03",
+        "verdict": "SUPERSEDED",
+        "ad": "2024-21-02",
+        "ok": true
+      },
+      {
+        "id": "Q04",
+        "verdict": "ACTIVE",
+        "ad": "2020-25-12",
+        "ok": true
+      },
+      {
+        "id": "Q05",
+        "verdict": "ACTIVE",
+        "ad": "2026-17-10",
+        "ok": false
+      },
+      {
+        "id": "Q06",
+        "verdict": "ACTIVE",
+        "ad": "1998-02-08",
+        "ok": true
+      },
+      {
+        "id": "Q07",
+        "verdict": "ACTIVE",
+        "ad": "2007-16-10",
+        "ok": true
+      },
+      {
+        "id": "Q08",
+        "verdict": "ACTIVE",
+        "ad": "2009-19-06",
+        "ok": true
+      },
+      {
+        "id": "Q09",
+        "verdict": "ACTIVE",
+        "ad": "2023-04-08",
+        "ok": false
+      },
+      {
+        "id": "Q10",
+        "verdict": "SUPERSEDED",
+        "ad": "2024-21-02",
+        "ok": false
+      },
+      {
+        "id": "Q11",
+        "verdict": "INCOMPLETE",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q12",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q13",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q14",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q15",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q16",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q17",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q18",
+        "verdict": "ACTIVE",
+        "ad": "2006-06-16",
+        "ok": true
+      },
+      {
+        "id": "Q19",
+        "verdict": "ACTIVE",
+        "ad": "2024-21-02",
+        "ok": true
+      },
+      {
+        "id": "Q20",
+        "verdict": "ACTIVE",
+        "ad": "2024-21-02",
+        "ok": false
+      },
+      {
+        "id": "Q21",
+        "verdict": "ACTIVE",
+        "ad": "2024-21-02",
+        "ok": false
+      },
+      {
+        "id": "Q22",
+        "verdict": "ACTIVE",
+        "ad": "2024-21-02",
+        "ok": false
+      },
+      {
+        "id": "Q23",
+        "verdict": "ACTIVE",
+        "ad": "2005-26-10",
+        "ok": false
+      },
+      {
+        "id": "Q24",
+        "verdict": "ACTIVE",
+        "ad": "2022-16-03",
+        "ok": false
+      },
+      {
+        "id": "Q25",
+        "verdict": "INCOMPLETE",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q26",
+        "verdict": "INCOMPLETE",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q27",
+        "verdict": "INCOMPLETE",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q28",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": true
+      },
+      {
+        "id": "Q29",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": true
+      },
+      {
+        "id": "Q30",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": true
+      },
+      {
+        "id": "Q31",
+        "verdict": "SUPERSEDED",
+        "ad": "2009-16-03",
+        "ok": true
+      },
+      {
+        "id": "Q32",
+        "verdict": "SUPERSEDED",
+        "ad": "2017-10",
+        "ok": false
+      },
+      {
+        "id": "Q33",
+        "verdict": "SUPERSEDED",
+        "ad": "2010-11-04",
+        "ok": false
+      },
+      {
+        "id": "Q34",
+        "verdict": "SUPERSEDED",
+        "ad": "2002-19-03",
+        "ok": false
+      },
+      {
+        "id": "Q35",
+        "verdict": "ACTIVE",
+        "ad": "2007-04-19",
+        "ok": false
+      },
+      {
+        "id": "Q36",
+        "verdict": "ACTIVE",
+        "ad": "2018-02-04",
+        "ok": true
+      },
+      {
+        "id": "Q37",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q38",
+        "verdict": "ACTIVE",
+        "ad": "2012-16-13",
+        "ok": false
+      },
+      {
+        "id": "Q39",
+        "verdict": "ACTIVE",
+        "ad": "2026-17-10",
+        "ok": true
+      },
+      {
+        "id": "Q40",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q41",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q42",
+        "verdict": "ACTIVE",
+        "ad": "2018-02-04",
+        "ok": false
+      },
+      {
+        "id": "Q43",
+        "verdict": "ACTIVE",
+        "ad": "2020-26-06",
+        "ok": false
+      },
+      {
+        "id": "Q44",
+        "verdict": "UNKNOWN",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q45",
+        "verdict": "INCOMPLETE",
+        "ad": null,
+        "ok": false
+      },
+      {
+        "id": "Q46",
+        "verdict": "SUPERSEDED",
+        "ad": "2018-07-16",
+        "ok": true
+      },
+      {
+        "id": "Q47",
+        "verdict": "ACTIVE",
+        "ad": "2005-20-04",
+        "ok": false
+      },
+      {
+        "id": "Q48",
+        "verdict": "ACTIVE",
+        "ad": "2024-19-10",
+        "ok": true
+      },
+      {
+        "id": "Q49",
+        "verdict": "ACTIVE",
+        "ad": "2018-02-04",
+        "ok": true
+      },
+      {
+        "id": "Q50",
+        "verdict": "ACTIVE",
+        "ad": "2018-02-04",
+        "ok": false
+      },
+      {
+        "id": "Q51",
+        "verdict": "SUPERSEDED",
+        "ad": "2013-15-19",
+        "ok": false
+      },
+      {
+        "id": "Q52",
+        "verdict": "ACTIVE",
+        "ad": "2010-11-09",
+        "ok": false
+      },
+      {
+        "id": "Q53",
+        "verdict": "ACTIVE",
+        "ad": "2010-11-09",
+        "ok": false
+      },
+      {
+        "id": "Q54",
+        "verdict": "ACTIVE",
+        "ad": "2018-07-16",
+        "ok": true
+      },
+      {
+        "id": "Q55",
+        "verdict": "INCOMPLETE",
+        "ad": null,
+        "ok": false
+      }
+    ]
+  }
 }

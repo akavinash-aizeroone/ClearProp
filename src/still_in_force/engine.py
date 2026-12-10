@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from datetime import date
 from typing import Any
 
@@ -12,8 +13,57 @@ _AD_RULES_QUERY = (
     "WHERE coalesce(c.source_ad, ad.number) = ad.number AND ($part IS NULL OR p.pn = $part) "
     "RETURN ad.number AS ad_number, p.pn AS pn, c.condition_field AS condition_field, "
     "toString(c.cutoff_date) AS cutoff_date, c.comparator AS comparator, "
-    "c.ship_date_start AS ship_date_start, c.ship_date_end AS ship_date_end"
+    "c.ship_date_start AS ship_date_start, c.ship_date_end AS ship_date_end, "
+    "c.serial_range AS serial_range"
 )
+
+_MODEL_MATCH_EXPR = (
+    "(toLower(m.name) = toLower($model) "
+    "OR toLower(m.name) ENDS WITH (' ' + toLower($model)) "
+    "OR toLower(m.name) STARTS WITH (toLower($model) + '-') "
+    "OR toLower(m.name) CONTAINS (' ' + toLower($model) + '-') "
+    "OR toLower($model) STARTS WITH (toLower(m.name) + '-') "
+    "OR (toLower(m.name) STARTS WITH 'rotax 91' "
+    "AND (toLower(m.name) ENDS WITH '2a' OR toLower(m.name) ENDS WITH '2f' OR toLower(m.name) ENDS WITH '2s' OR toLower(m.name) ENDS WITH '4f') "
+    "AND toLower($model) IN [toLower(m.name) + '1', toLower(m.name) + '2', toLower(m.name) + '3', toLower(m.name) + '4']))"
+)
+
+
+def _normalize_model_query(raw: str | None) -> str | None:
+    """Normalize real-world legacy manufacturer aliases, FAA SDR codes, and spacing/zero-O typos in queries."""
+    if not raw or not raw.strip():
+        return None
+    s = re.sub(r"\s+", " ", raw.strip()).rstrip("*")
+    s = re.sub(r"^(?:Avco|Textron)\s+Lycoming\b", "Lycoming", s, flags=re.IGNORECASE)
+    s = re.sub(r"^LYC\b", "Lycoming", s, flags=re.IGNORECASE)
+    s = re.sub(r"^Teledyne\s+Continental(?:\s+Motors)?\b", "Continental", s, flags=re.IGNORECASE)
+    s = re.sub(r"^Continental\s+(?:Motors|Aerospace(?:\s+Technologies)?)\b", "Continental", s, flags=re.IGNORECASE)
+    s = re.sub(r"^(?:CONT|TCM|TELED)\b", "Continental", s, flags=re.IGNORECASE)
+    s = re.sub(r"^(?:Bombardier|BRP)[-\s]*(?:Rotax|Powertrain)\b", "Rotax", s, flags=re.IGNORECASE)
+    s = re.sub(r"^Rotax\s+ROTAX", "Rotax ", s, flags=re.IGNORECASE)
+    s = re.sub(r"^(?:Thielert|THIELT|Technify(?:\s+Motors)?)\b", "Continental", s, flags=re.IGNORECASE)
+    s = re.sub(r"^AUSTRO\b(?!\s+Engine\b)", "Austro Engine", s, flags=re.IGNORECASE)
+    s = re.sub(r"^HARTZL\b", "Hartzell", s, flags=re.IGNORECASE)
+    s = re.sub(r"^MCAULY\b", "McCauley", s, flags=re.IGNORECASE)
+    s = re.sub(r"^SNSNCH\b", "Sensenich", s, flags=re.IGNORECASE)
+    s = re.sub(r"\s+SERIES$", "", s, flags=re.IGNORECASE)
+    # Registry typo '0-320' -> 'O-320'
+    s = re.sub(r"\b0-(\d{3,4})\b", r"O-\1", s)
+    # Spaced/compact Thielert diesel 'TAE1250299' or 'TAE 125-02-99' -> 'TAE 125-02-99'
+    s = re.sub(r"\bTAE\s*(\d{3})-?(\d{2})-?(\d{2,3})\b", r"TAE \1-\2-\3", s, flags=re.IGNORECASE)
+    # Hyphenate compact or spaced piston model codes: 'IO 520' -> 'IO-520', 'O360J2A' -> 'O-360-J2A'
+    s = re.sub(
+        r"\b(AEIO|AIO|GO|GSO|GTSIO|HIO|HO|IGSO|IGO|IO|IOF|IVO|LHIO|LIO|LO|LTIO|LTSIO|LTO|O|SO|TEO|TIGO|TIO|TIVO|TO|TSIO|TSIOF|TVO|VO|VSO)(?:[-\s]+)?(\d{3,4})(?:-?([A-Z]\w*))?\b",
+        lambda m: f"{m.group(1)}-{m.group(2)}" + (f"-{m.group(3)}" if m.group(3) else ""),
+        s,
+        flags=re.IGNORECASE,
+    )
+    # Compact Hartzell propeller codes: 'HCC2YK2' / 'HCC2YR1BF' -> 'HC-C2YK-2' / 'HC-C2YR-1BF'
+    s = re.sub(r"\bHC([CEFM]\d[A-Z]{2})-?([A-Z0-9]+)\b", r"HC-\1-\2", s, flags=re.IGNORECASE)
+    s = re.sub(r"\bHC([CEFM]\d[A-Z]+)\b", r"HC-\1", s, flags=re.IGNORECASE)
+    # Collapse space in Rotax variants like '912 ULS' -> '912ULS'
+    s = re.sub(r"\b(91[2456])\s+(ULS|UL|IS|ISC\d?|A\d?|F\d?|S\d?)\b", r"\1\2", s, flags=re.IGNORECASE)
+    return s
 
 
 def _parse_iso_date(raw: str, field_name: str) -> date:
@@ -30,9 +80,208 @@ def _make_report(
     as_of: str,
     overall: Verdict,
     findings: list[ComplianceFinding],
+    *,
+    aircraft: str | None = None,
+    easa_cross_checks: list[dict[str, Any]] | None = None,
+    field_telemetry: dict[str, Any] | None = None,
 ) -> ComplianceReport:
     """Build a ComplianceReport with the mandatory safety disclaimer attached."""
-    return ComplianceReport(model, part, as_of, overall, findings, SAFETY_DISCLAIMER)
+    return ComplianceReport(
+        model,
+        part,
+        as_of,
+        overall,
+        findings,
+        SAFETY_DISCLAIMER,
+        query_aircraft=aircraft,
+        easa_cross_checks=easa_cross_checks or [],
+        field_telemetry=field_telemetry or {},
+    )
+
+
+def _sanitize_lucene_query(raw: str) -> str:
+    """Escape Lucene special tokens while preserving meaningful alphanumeric search terms."""
+    tokens = re.findall(r"[A-Za-z0-9]+", raw or "")
+    return " ".join(tokens)
+
+
+def resolve_aircraft_engine(client: RelateClient, aircraft: str) -> list[dict[str, Any]]:
+    """Resolve an AircraftType name (exact or substring) to powered piston EngineModels."""
+    clean = (aircraft or "").strip()
+    if not clean:
+        return []
+    exact = client.execute(
+        "MATCH (ac:AircraftType)-[r:POWERED_BY]->(m:EngineModel) "
+        "WHERE toLower(ac.name) = toLower($aircraft) "
+        "RETURN ac.name AS aircraft, m.name AS engine_model, "
+        "coalesce(r.observed_count, 0) AS observed_count, coalesce(r.source, '') AS source "
+        "ORDER BY observed_count DESC",
+        {"aircraft": clean},
+    )[0]["rows"]
+    if exact:
+        return exact
+    return client.execute(
+        "MATCH (ac:AircraftType)-[r:POWERED_BY]->(m:EngineModel) "
+        "WHERE toLower(ac.name) CONTAINS toLower($aircraft) "
+        "RETURN ac.name AS aircraft, m.name AS engine_model, "
+        "coalesce(r.observed_count, 0) AS observed_count, coalesce(r.source, '') AS source "
+        "ORDER BY observed_count DESC",
+        {"aircraft": clean},
+    )[0]["rows"]
+
+
+def cross_authority_easa(
+    client: RelateClient,
+    *,
+    model: str | None = None,
+    ad_numbers: list[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Find EASA ADs and SIBs linked by EngineModel match or FAA AD mirror."""
+    norm_model = _normalize_model_query(model)
+    seen: dict[str, dict[str, Any]] = {}
+    if norm_model:
+        rows = client.execute(
+            f"MATCH (e:AuthorityDirective)-[:APPLIES_TO]->(m:EngineModel) "
+            f"WHERE {_MODEL_MATCH_EXPR} "
+            "RETURN DISTINCT e.ad_number AS ad_number, e.kind AS kind, e.effective_str AS effective, "
+            "e.subject AS subject, e.superseded_by_faa AS superseded_by_faa, "
+            "e.superseded_by_easa AS superseded_by_easa, e.source_url AS source_url "
+            "ORDER BY effective DESC, ad_number DESC LIMIT 12",
+            {"model": norm_model},
+        )[0]["rows"]
+        for r in rows:
+            seen[str(r["ad_number"])] = r
+    if ad_numbers:
+        rows = client.execute(
+            "MATCH (e:AuthorityDirective)-[:MIRRORS]->(a:AD) "
+            "WHERE a.number IN $ads "
+            "RETURN DISTINCT e.ad_number AS ad_number, e.kind AS kind, e.effective_str AS effective, "
+            "e.subject AS subject, e.superseded_by_faa AS superseded_by_faa, "
+            "e.superseded_by_easa AS superseded_by_easa, e.source_url AS source_url, "
+            "a.number AS mirrors_faa "
+            "ORDER BY effective DESC, ad_number DESC LIMIT 12",
+            {"ads": ad_numbers},
+        )[0]["rows"]
+        for r in rows:
+            seen.setdefault(str(r["ad_number"]), r)
+    return list(seen.values())[:12]
+
+
+def get_field_telemetry(
+    client: RelateClient,
+    *,
+    model: str | None = None,
+    part: str | None = None,
+    ad_numbers: list[str] | None = None,
+) -> dict[str, Any]:
+    """Retrieve aggregated FAA SDR and TC CADORS field signals linked to queried entities."""
+    telemetry: dict[str, Any] = {}
+    norm_model = _normalize_model_query(model)
+    if norm_model:
+        mrows = client.execute(
+            f"MATCH (m:EngineModel) WHERE {_MODEL_MATCH_EXPR} "
+            "RETURN sum(coalesce(m.sdr_count, 0)) AS sdr_count, sum(coalesce(m.cadors_count, 0)) AS cadors_count",
+            {"model": norm_model},
+        )[0]["rows"]
+        if mrows and (mrows[0].get("sdr_count") or mrows[0].get("cadors_count")):
+            telemetry["model_sdr_count"] = int(mrows[0]["sdr_count"] or 0)
+            telemetry["model_cadors_count"] = int(mrows[0]["cadors_count"] or 0)
+    if part:
+        prows = client.execute(
+            "MATCH (p:Part {pn: $part}) RETURN coalesce(p.sdr_count, 0) AS sdr_count",
+            {"part": part.strip().upper()},
+        )[0]["rows"]
+        if prows and prows[0].get("sdr_count"):
+            telemetry["part_sdr_count"] = int(prows[0]["sdr_count"])
+    if ad_numbers:
+        arows = client.execute(
+            "MATCH (d:DefectSignal)-[:CORROBORATES]->(a:AD) WHERE a.number IN $ads "
+            "RETURN a.number AS ad_number, d.sdr_count AS sdr_count, d.sample AS sample "
+            "ORDER BY d.sdr_count DESC LIMIT 5",
+            {"ads": ad_numbers},
+        )[0]["rows"]
+        if arows:
+            telemetry["ad_sdr_signals"] = arows
+    return telemetry
+
+
+def search_directives_fulltext(
+    client: RelateClient,
+    query: str,
+    *,
+    as_of: str = "2026-11-28",
+    limit: int = 12,
+) -> dict[str, Any]:
+    """Search FAA & EASA directives via Relate native FULLTEXT index, then filter supersessions in-graph."""
+    _parse_iso_date(as_of, "as_of")
+    clean_q = _sanitize_lucene_query(query)
+    if not clean_q:
+        return {"query": query, "as_of": as_of, "active_hits": [], "superseded_traps_filtered": [], "easa_hits": []}
+
+    rows = client.execute(
+        "CALL db.index.fulltext.queryNodes('ad_text_ft', $q) YIELD node, score "
+        "WITH node AS ad, score "
+        "WHERE coalesce(ad.in_corpus, true) = true AND ad.effective <= date($asOf) "
+        "OPTIONAL MATCH sp = (newer:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad) "
+        "WHERE all(x IN nodes(sp) WHERE x.effective <= date($asOf)) "
+        "WITH ad, score, collect(DISTINCT newer.number) AS superseded_by "
+        "RETURN ad.number AS ad_number, toString(ad.effective) AS effective, ad.title AS title, "
+        "ad.source_url AS source_url, coalesce(ad.sdr_count, 0) AS sdr_count, "
+        "score, superseded_by "
+        "ORDER BY score DESC LIMIT $limit",
+        {"q": clean_q, "asOf": as_of, "limit": int(limit)},
+    )[0]["rows"]
+
+    active_hits = [r for r in rows if not r.get("superseded_by")]
+    superseded_traps = [r for r in rows if r.get("superseded_by")]
+
+    easa_hits = client.execute(
+        "CALL db.index.fulltext.queryNodes('easa_text_ft', $q) YIELD node, score "
+        "RETURN node.ad_number AS ad_number, node.kind AS kind, node.effective_str AS effective, "
+        "node.subject AS subject, node.superseded_by_faa AS superseded_by_faa, "
+        "node.superseded_by_easa AS superseded_by_easa, node.source_url AS source_url, score "
+        "ORDER BY score DESC LIMIT 6",
+        {"q": clean_q},
+    )[0]["rows"]
+
+    return {
+        "query": query,
+        "as_of": as_of,
+        "active_hits": active_hits,
+        "superseded_traps_filtered": superseded_traps,
+        "easa_hits": easa_hits,
+    }
+
+
+def _serial_in_numeric_ranges(serial_number: str, serial_range: str | None) -> bool | None:
+    """Return True/False if both serial and range are pure numeric bounds; None if non-numeric/ambiguous."""
+    if not serial_range:
+        return None
+    s_clean = serial_number.strip()
+    if not re.fullmatch(r"\d+", s_clean):
+        return None
+    s_val = int(s_clean)
+
+    cleaned = re.sub(r"\b(?:serial\s+numbers?|S/Ns?|No\.?s?|and)\b", " ", serial_range, flags=re.IGNORECASE)
+    chunks = [c.strip() for c in re.split(r"[;,]", cleaned) if c.strip()]
+    if not chunks:
+        return None
+
+    intervals: list[tuple[int, int]] = []
+    for chunk in chunks:
+        rng = re.fullmatch(r"(\d+)\s*(?:through|thru|to|-)\s*(\d+)", chunk, re.IGNORECASE)
+        if rng:
+            lo, hi = int(rng.group(1)), int(rng.group(2))
+            intervals.append((min(lo, hi), max(lo, hi)))
+            continue
+        single = re.fullmatch(r"(\d+)", chunk)
+        if single:
+            v = int(single.group(1))
+            intervals.append((v, v))
+            continue
+        return None
+
+    return any(lo <= s_val <= hi for lo, hi in intervals)
 
 
 def _eval_part_condition(
@@ -77,6 +326,12 @@ def _eval_part_condition(
     if cond_field == "serial_number":
         if not serial_number:
             return Verdict.INCOMPLETE, "serial_number", f"AD {rule.get('ad_number')} applicability depends on engine/component serial number."
+        sn_range = rule.get("serial_range")
+        in_rng = _serial_in_numeric_ranges(serial_number, sn_range)
+        if in_rng is False:
+            return Verdict.EXEMPT, None, f"Serial number {serial_number} is outside affected serial ranges ({sn_range})."
+        if in_rng is True:
+            return Verdict.ACTIVE, None, f"Serial number {serial_number} falls inside affected serial range ({sn_range})."
         return Verdict.ACTIVE, None, f"Serial number {serial_number} supplied; manual serial table check required per AD text."
 
     return Verdict.ACTIVE, None, "Applicable under current AD scope."
@@ -136,7 +391,7 @@ def _check_corpus_selectors(
     """Return an UNKNOWN report if a provided model or part selector is absent from the corpus."""
     if model:
         model_exists = client.execute(
-            "MATCH (m:EngineModel) WHERE toLower(m.name) CONTAINS toLower($model) RETURN m.name AS name",
+            f"MATCH (m:EngineModel) WHERE {_MODEL_MATCH_EXPR} RETURN m.name AS name",
             {"model": model},
         )[0]["rows"]
         if not model_exists:
@@ -145,7 +400,7 @@ def _check_corpus_selectors(
                 part,
                 as_of,
                 Verdict.UNKNOWN,
-                [ComplianceFinding(Verdict.UNKNOWN, ad_number, reason=f"Engine model '{model}' not found in pinned Lycoming/Continental FAA AD corpus.")],
+                [ComplianceFinding(Verdict.UNKNOWN, ad_number, reason=f"Engine model '{model}' not found in pinned FAA piston-engine AD corpus.")],
             )
 
     if part:
@@ -156,7 +411,7 @@ def _check_corpus_selectors(
                 part,
                 as_of,
                 Verdict.UNKNOWN,
-                [ComplianceFinding(Verdict.UNKNOWN, ad_number, reason=f"Part P/N '{part}' not found in pinned Lycoming/Continental FAA AD corpus.")],
+                [ComplianceFinding(Verdict.UNKNOWN, ad_number, reason=f"Part P/N '{part}' not found in pinned FAA piston-engine AD corpus.")],
             )
 
     return None
@@ -203,7 +458,8 @@ def _check_single_ad(
     """Evaluate a direct single-AD lookup including supersession and conditional part gates."""
     rows = client.execute(
         "MATCH (ad:AD {number: $ad}) "
-        "OPTIONAL MATCH (newer:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad) WHERE newer.effective <= date($asOf) "
+        "OPTIONAL MATCH p1 = (newer:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad) "
+        "  WHERE all(x IN nodes(p1) WHERE x.effective <= date($asOf)) "
         "OPTIONAL MATCH (amender:AD)-[:AMENDS]->(ad) WHERE amender.effective <= date($asOf) "
         "OPTIONAL MATCH (ad)-[:MANDATES]->(sb:ServiceBulletin) "
         "OPTIONAL MATCH (sb)-[c:CALLS_OUT]->(p:Part) WHERE c IS NULL OR coalesce(c.source_ad, ad.number) = ad.number "
@@ -220,7 +476,7 @@ def _check_single_ad(
             part,
             as_of,
             Verdict.UNKNOWN,
-            [ComplianceFinding(Verdict.UNKNOWN, ad_number, reason=f"AD {ad_number} is absent from the pinned Lycoming/Continental FAA corpus.")],
+            [ComplianceFinding(Verdict.UNKNOWN, ad_number, reason=f"AD {ad_number} is absent from the pinned FAA piston-engine corpus.")],
         )
 
     selector_unknown = _check_corpus_selectors(client, model=model, part=part, as_of=as_of, ad_number=ad_number)
@@ -267,8 +523,8 @@ def _check_single_ad(
 
     if model:
         applies_model = client.execute(
-            "MATCH (ad:AD {number: $ad})-[:APPLIES_TO]->(m:EngineModel) "
-            "WHERE toLower(m.name) CONTAINS toLower($model) RETURN m.name AS name",
+            f"MATCH (ad:AD {{number: $ad}})-[:APPLIES_TO]->(m:EngineModel) "
+            f"WHERE {_MODEL_MATCH_EXPR} RETURN m.name AS name",
             {"ad": ad_number, "model": model},
         )[0]["rows"]
         if not applies_model:
@@ -322,8 +578,8 @@ def _check_model_or_part(
     cypher = (
         "MATCH (ad:AD) "
         "WHERE ad.effective <= date($asOf) AND coalesce(ad.in_corpus, true) = true "
-        "  AND NOT EXISTS { (newer:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad) WHERE newer.effective <= date($asOf) } "
-        + ("AND EXISTS { (ad)-[:APPLIES_TO]->(m:EngineModel) WHERE toLower(m.name) CONTAINS toLower($model) } " if model else "")
+        "  AND NOT EXISTS { MATCH sp = (newer:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad) WHERE all(x IN nodes(sp) WHERE x.effective <= date($asOf)) } "
+        + (f"AND EXISTS {{ (ad)-[:APPLIES_TO]->(m:EngineModel) WHERE {_MODEL_MATCH_EXPR} }} " if model else "")
         + ("AND EXISTS { (ad)-[:MANDATES]->(:ServiceBulletin)-[c:CALLS_OUT]->(p:Part) WHERE p.pn = $part AND coalesce(c.source_ad, ad.number) = ad.number } " if part else "")
         + "OPTIONAL MATCH (amender:AD)-[:AMENDS]->(ad) WHERE amender.effective <= date($asOf) "
         + "OPTIONAL MATCH (ad)-[:MANDATES]->(sb:ServiceBulletin) "
@@ -340,12 +596,28 @@ def _check_model_or_part(
         params["part"] = part
     active_rows = client.execute(cypher, params)[0]["rows"]
     if not active_rows:
+        # Entity exists in corpus (_check_corpus_selectors passed), so inspect why no AD is active as of asOf
+        any_rows = client.execute(
+            "MATCH (ad:AD) WHERE coalesce(ad.in_corpus, true) = true "
+            + (f"AND EXISTS {{ (ad)-[:APPLIES_TO]->(m:EngineModel) WHERE {_MODEL_MATCH_EXPR} }} " if model else "")
+            + ("AND EXISTS { (ad)-[:MANDATES]->(:ServiceBulletin)-[c:CALLS_OUT]->(p:Part) WHERE p.pn = $part AND coalesce(c.source_ad, ad.number) = ad.number } " if part else "")
+            + "RETURN ad.number AS ad_number, toString(ad.effective) AS effective LIMIT 5",
+            params,
+        )[0]["rows"]
+        if any_rows:
+            return _make_report(
+                model,
+                part,
+                as_of,
+                Verdict.EXEMPT,
+                [ComplianceFinding(Verdict.EXEMPT, None, reason=f"All matching FAA directives for model={model}, part={part} in records are rescinded or not yet effective as of {as_of}.")],
+            )
         return _make_report(
             model,
             part,
             as_of,
-            Verdict.UNKNOWN,
-            [ComplianceFinding(Verdict.UNKNOWN, None, reason=f"No active AD matches model={model}, part={part} as of {as_of} in corpus.")],
+            Verdict.EXEMPT,
+            [ComplianceFinding(Verdict.EXEMPT, None, reason=f"No matching directive connects engine model={model} with part={part} in these FAA records.")],
         )
 
     findings: list[ComplianceFinding] = []
@@ -390,6 +662,7 @@ def check_compliance(
     model: str | None = None,
     part: str | None = None,
     ad_number: str | None = None,
+    aircraft: str | None = None,
     installed_at: str | None = None,
     shipped_at: str | None = None,
     serial_number: str | None = None,
@@ -402,9 +675,23 @@ def check_compliance(
     if shipped_at:
         _parse_iso_date(shipped_at, "shipped_at")
 
-    model = model.strip() if model and model.strip() else None
+    aircraft_clean = aircraft.strip() if aircraft and aircraft.strip() else None
+    model = _normalize_model_query(model)
     part = part.strip().upper() if part and part.strip() else None
     ad_number = ad_number.strip().upper() if ad_number and ad_number.strip() else None
+
+    if aircraft_clean and not model:
+        resolved = resolve_aircraft_engine(client, aircraft_clean)
+        if not resolved:
+            return _make_report(
+                model,
+                part,
+                as_of,
+                Verdict.UNKNOWN,
+                [ComplianceFinding(Verdict.UNKNOWN, ad_number, reason=f"Aircraft type '{aircraft_clean}' not found in pinned piston aircraft-to-engine registry.")],
+                aircraft=aircraft_clean,
+            )
+        model = resolved[0]["engine_model"]
 
     if not any((model, part, ad_number)):
         return _make_report(
@@ -412,10 +699,11 @@ def check_compliance(
             part,
             as_of,
             Verdict.UNKNOWN,
-            [ComplianceFinding(Verdict.UNKNOWN, None, reason="At least one of model, part, or ad_number must be provided.")],
+            [ComplianceFinding(Verdict.UNKNOWN, None, reason="At least one of model, part, ad_number, or aircraft must be provided.")],
+            aircraft=aircraft_clean,
         )
     if ad_number:
-        return _check_single_ad(
+        rep = _check_single_ad(
             client,
             ad_number,
             model=model,
@@ -425,15 +713,23 @@ def check_compliance(
             serial_number=serial_number,
             as_of=as_of,
         )
-    return _check_model_or_part(
-        client,
-        model=model,
-        part=part,
-        installed_at=installed_at,
-        shipped_at=shipped_at,
-        serial_number=serial_number,
-        as_of=as_of,
-    )
+    else:
+        rep = _check_model_or_part(
+            client,
+            model=model,
+            part=part,
+            installed_at=installed_at,
+            shipped_at=shipped_at,
+            serial_number=serial_number,
+            as_of=as_of,
+        )
+
+    finding_ads = [f.ad_number for f in rep.findings if f.ad_number]
+    rep.query_aircraft = aircraft_clean
+    if rep.overall_verdict != Verdict.UNKNOWN:
+        rep.easa_cross_checks = cross_authority_easa(client, model=model, ad_numbers=finding_ads)
+        rep.field_telemetry = get_field_telemetry(client, model=model, part=part, ad_numbers=finding_ads)
+    return rep
 
 
 def trace_ad(client: RelateClient, ad_number: str) -> dict[str, Any]:
@@ -454,11 +750,11 @@ def trace_ad(client: RelateClient, ad_number: str) -> dict[str, Any]:
         return {"found": False, "ad_number": ad_number}
 
     ancestors = client.execute(
-        "MATCH (ad:AD {number: $ad})-[:SUPERSEDES*1..6]->(old:AD) RETURN DISTINCT old.number AS old_ad ORDER BY old_ad DESC",
+        "MATCH (ad:AD {number: $ad})-[:SUPERSEDES|RESCINDS|AMENDS*1..6]->(old:AD) RETURN DISTINCT old.number AS old_ad ORDER BY old_ad DESC",
         {"ad": ad_number},
     )[0]["rows"]
     replacements = client.execute(
-        "MATCH (newer:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad:AD {number: $ad}) RETURN DISTINCT newer.number AS newer_ad ORDER BY newer_ad DESC",
+        "MATCH (newer:AD)-[:SUPERSEDES|RESCINDS|AMENDS*1..6]->(ad:AD {number: $ad}) RETURN DISTINCT newer.number AS newer_ad ORDER BY newer_ad DESC",
         {"ad": ad_number},
     )[0]["rows"]
 
