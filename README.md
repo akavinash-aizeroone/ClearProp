@@ -39,6 +39,13 @@ flowchart LR
   - `INCOMPLETE`: Refuses to guess when required applicability metadata (`shipped_at`, `installed_at`, or `serial_number`) is omitted.
   - `UNKNOWN`: Refuses to extrapolate when the queried AD, aircraft, engine model, or part number is absent from the pinned corpus.
 
+## Where the Data Lives
+
+- **Primary Persistent Relate Store:** `data/still_in_force.rl` (`1,249,280` bytes / `~1.2 MB`, committed directly to git for immediate inspection with `relate serve` or `make test`).
+- **Browser WASM Seed Snapshot:** `docs/graph_seed.json` (`1,470,244` bytes / `~1.4 MB`, booted client-side by `@relate/relate-wasm@1.6.0` in `docs/relate-worker.js`).
+- **Multi-Authority & Telemetry Datasets:** `data/easa_piston.json` (`296` EASA directives), `data/casa_piston.json` (`48` CASA instruments), `data/field_signals.json` (`40` SDR/CADORS/AAIB/GA-Survey clusters), `data/ecfr_anchors.json` (14 CFR §§ 39/43/91), `data/ad_embeddings.json` (`256` 64-D vectors), and `data/eval_corpus.jsonl`.
+- **Markdown Vault Export:** Run `make vault` to generate `2,569` interlinked Markdown notes in `data/markdown_vault/`.
+
 ## Quickstart (Reproducible)
 
 ### Prerequisites
@@ -46,19 +53,22 @@ flowchart LR
 - **Python:** `Python >= 3.11` (`pytest` required for the test suite)
 - **No API Keys Required:** Runs 100% deterministically and offline against `data/still_in_force.rl` and `docs/vendor/relate-wasm/` with no paid API keys required.
 
-1. **Verify Relate & run the full 81-test suite + 67-question benchmark + Gate G1 audit + Vault export:**
+1. **Clone & Verify Relate + Run Full 81-Test Suite + 67-Question Benchmark + Gate G1 Audit + Vault Export:**
    ```bash
+   git clone https://github.com/akavinash-aizeroone/ClearProp.git
+   cd ClearProp
    relate --version
    make test && make eval && make audit && make vault
    ```
-2. **Run deterministic CLI checks, logbook parsing, fleet batch audits, hybrid vector+BM25 search, radar & EASA/CASA cross-checks:**
+2. **Run Deterministic CLI Checks, Logbook Parsing, Fleet Batch Audits, Hybrid Vector+BM25 Search, Radar & EASA/CASA Cross-Checks:**
    ```bash
    PYTHONPATH=src python3 -m still_in_force info
-   PYTHONPATH=src python3 -m still_in_force check --part LW-13923 --shipped-at 2018-06-01 --receipt
+   PYTHONPATH=src python3 -m still_in_force check --part LW-13923 --shipped-at 2018-06-01 --receipt --logbook
    PYTHONPATH=src python3 -m still_in_force check --paste "N172SP Cessna 172S, Lyc IO-360-L2A, P/N LW-13923, SHIP 2018-06-01"
    PYTHONPATH=src python3 -m still_in_force check --part LW-13923                    # emits INCOMPLETE refusal
    PYTHONPATH=src python3 -m still_in_force check --aircraft "Diamond DA42"
-   PYTHONPATH=src python3 -m still_in_force search "connecting rod bushing failure" --hybrid
+   PYTHONPATH=src python3 -m still_in_force fleet --paste $'N172SP, Cessna 172S, Lycoming IO-360-L2A, LW-13923, , 2018-06-01\nN42DA, Diamond DA42, , , , '
+   PYTHONPATH=src python3 -m still_in_force search --query "connecting rod bushing failure" --hybrid
    PYTHONPATH=src python3 -m still_in_force radar --limit 5
    PYTHONPATH=src python3 -m still_in_force easa --model "Lycoming O-360"            # EASA + CASA directives
    PYTHONPATH=src python3 -m still_in_force trace --ad 2026-04-11
@@ -108,6 +118,61 @@ flowchart LR
 
 Re-run `make eval` (updates `eval/results.json`) or inspect individual comparisons with `PYTHONPATH=src python3 -m still_in_force compare --question-id Q01`.
 
+## Domain MCP Tools (`still-in-force-mcp`) & Provenance Receipts
+
+Running `make serve-mcp` (configured in `.mcp.json`) launches a zero-dependency JSON-RPC 2.0 MCP stdio server exposing **8 deterministic aviation tools** alongside `relate serve --database data/still_in_force.rl --mcp stdio`:
+
+| MCP Tool | Purpose |
+|---|---|
+| `check_airworthiness` | Evaluates aircraft/engine/part/AD compliance with `ACTIVE`/`SUPERSEDED`/`EXEMPT`/`INCOMPLETE`/`UNKNOWN` verdicts, urgency tiers, boundary advisories, EASA/CASA links, and optional SHA-256 PROV-O receipts |
+| `trace_supersession_chain` | Traces cycle-safe multi-hop replacement ancestry (`SUPERSEDES`/`RESCINDS`/`AMENDS`), Service Bulletins, Parts, and AMOCs |
+| `search_directives_fulltext` | Hybrid `ad_emb_idx` 64-D vector + Lucene `ad_text_ft`/`easa_text_ft` RRF search with automatic superseded-trap exclusion |
+| `cross_check_easa` | Resolves mirrored European EASA and Australian CASA directives & SIBs |
+| `get_field_failure_signals` | Queries linked FAA SDR + Transport Canada CADORS accident/fatality defect telemetry |
+| `batch_audit_fleet` | Audits an entire fleet CSV or logbook batch offline with grounding counts |
+| `parse_logbook_entry` | Deterministically extracts tail number, airframe, engine model, P/N, S/N, and ship/install dates from mechanic shorthand |
+| `get_pre_ad_signal_radar` | Ranks 40 exposure-normalized pre-AD defect clusters per 100k flight hours across FAA 2025 GA Survey, SDR, CADORS, and UK AAIB |
+
+Every compliance determination can emit a deterministic **W3C PROV-O JSON receipt (`still-in-force/prov-o-receipt/v1`)** anchored to **14 CFR §§ 39, 43.9, and 91.417 (`data/ecfr_anchors.json`)** with a SHA-256 digest and printable **§ 91.417 AD Compliance Logbook** worksheet.
+
+## Repository Structure
+
+```text
+ClearProp/
+├── Makefile                        # fetch | enrich | audit | graph | vault | test | eval | serve | serve-mcp
+├── .mcp.json                       # Native Relate MCP + 8-tool still-in-force-mcp config
+├── pyproject.toml                  # Python >= 3.11 packaging & console entrypoint
+├── data/
+│   ├── still_in_force.rl           # Committed Relate v1.4.0 store (~1.2 MB)
+│   ├── easa_piston.json            # 296 EASA piston/propeller directives & SIBs
+│   ├── casa_piston.json            # 48 Australian CASA piston/propeller instruments
+│   ├── field_signals.json          # 40 exposure-normalized SDR/CADORS/AAIB/GA-Survey signal clusters
+│   ├── ecfr_anchors.json           # 14 CFR §§ 39, 43, 91 regulatory text anchors
+│   ├── ad_embeddings.json          # 256 64-D JL-projected Mistral AD vectors
+│   └── eval_corpus.jsonl           # 256 parsed FAA AD corpus records for baseline retrieval
+├── docs/
+│   ├── index.html                  # Zero-install Left-Rail Relate WASM 1.6.0 explorer (GitHub Pages)
+│   ├── relate-worker.js            # Dedicated Web Worker running in-memory RelateDb()
+│   ├── graph_seed.json             # Compact deterministic graph snapshot loaded by WASM worker
+│   ├── clearprop-mark.svg          # Geometric ClearProp emblem
+│   └── vendor/relate-wasm/         # Vendored @relate/relate-wasm@1.6.0 runtime
+├── eval/
+│   ├── gold_questions.json         # 55 verified gold questions (traps, multi-hop, as_of, refusals)
+│   ├── adversarial_questions.json  # 12 adversarial stress questions (Q56–Q67)
+│   ├── nim_baseline_cache.json     # Cached NVIDIA NIM dense + LLM baseline outputs
+│   └── results.json                # Reproducible 6-system evaluation summary
+├── src/still_in_force/
+│   ├── engine.py                   # Cycle-safe Cypher traversals, epistemic verdicts, EASA/SDR queries
+│   ├── compliance_ops.py           # Hybrid vector+BM25 RRF search, fleet batch, radar, PROV-O receipts
+│   ├── mcp_server.py               # 8-tool JSON-RPC 2.0 stdio MCP server
+│   ├── cli.py                      # check | trace | search | easa | fleet | radar | vault | compare | info
+│   ├── relate_client.py            # Parameterized Relate CLI (--mode envelope) wrapper
+│   ├── models.py                   # Typed graph records, part rule conditions & findings
+│   ├── ingest/                     # fetch.py, parser.py, enrich_authorities.py, logbook_parser.py, audit_g1.py, build_graph.py
+│   └── eval/                       # rag_baseline.py (BM25/TF-IDF/RRF/NIM), run_eval.py (CI + McNemar)
+└── tests/                          # 81 pytest tests + fixtures (audit_sample_50.json, ad_2026_04_11.xml)
+```
+
 ## Relate Capabilities, Third-Party Tools & AI Tools Used
 
 - **Relate by Neo4j (`v1.4.0` CLI + `@relate/relate-wasm@1.6.0`):**
@@ -128,3 +193,7 @@ Re-run `make eval` (updates `eval/results.json`) or inspect individual compariso
 
 - All code, tests, evaluation fixtures, and the committed `.rl` graph bundle in this repository were built during the **Relate by Neo4j Hackathon** Contest Period (November 11 – December 11, 2026).
 - External inputs consist solely of public Federal Register XML/eCFR documents, public EASA/CASA/FAA SDR/TC CADORS/UK AAIB/GA Survey aviation datasets, Relate CLI (`v1.4.0`), `@relate/relate-wasm@1.6.0`, and `pytest`.
+
+## License
+
+Released under the [MIT License](LICENSE).

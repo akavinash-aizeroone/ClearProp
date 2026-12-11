@@ -138,10 +138,10 @@ Clean commands runnable immediately after cloning + installing `relate`:
 
 ---
 
-## 7. Standalone Repository Layout (`ClearProp`)
+## 7. Standalone Repository Layout (`ClearProp/`)
 
 ```text
-still-in-force/
+ClearProp/
 ├── Makefile                        # make fetch | make graph | make test | make eval | make serve
 ├── README.md                       # FAA disclaimer, .rl mode justification, benchmark table, reproducible quickstart
 ├── pyproject.toml                  # Clean Python 3.11+ package metadata (pytest)
