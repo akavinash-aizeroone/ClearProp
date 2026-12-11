@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ClearProp — Aviation Safety Graph (Still-In-Force · Relate WASM)</title>
+  <title>ClearProp — Airplane Safety Recall &amp; Rule Checker (Relate WASM)</title>
   <link rel="icon" type="image/svg+xml" href="./clearprop-mark.svg">
   <style>
     :root {
@@ -11,49 +11,66 @@
       --surface: #FFFFFF;
       --surface-subtle: #F2F1EC;
       --rule: #E3E1DA;
+      --rule-strong: #C9C5B8;
       --navy: #002B43;
+      --navy-soft: #E9EFF4;
       --ink: #161A1E;
-      --muted: #525A65;
-      --green-bg: #EAF4EC; --green-ink: #1B5427; --green-bd: #C4DFC9;
-      --amber-bg: #FBF4DE; --amber-ink: #734B00; --amber-bd: #E6D4A1;
-      --red-bg: #FDECEE;   --red-ink: #8E2321;   --red-bd: #F0C2C4;
-      --blue-bg: #E8F2F8;  --blue-ink: #0F4C75;  --blue-bd: #C2DBE9;
+      --muted: #4A525D;
+      --green-bg: #EAF4EC; --green-ink: #155123; --green-bd: #B6D8BE;
+      --amber-bg: #FBF4DE; --amber-ink: #6D4600; --amber-bd: #E2CE94;
+      --red-bg: #FDECEE;   --red-ink: #8C1F1D;   --red-bd: #ECC0C2;
+      --blue-bg: #E8F2F8;  --blue-ink: #0F4C75;  --blue-bd: #BDD8E8;
       --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
       --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
       --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-lg: 20px;
+      --radius-md: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       background: var(--paper);
       color: var(--ink);
       font-family: var(--sans);
       font-size: 15px;
-      line-height: 1.5;
+      line-height: 1.54;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
 
+    button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--navy);
+      outline-offset: 2px;
+    }
+
+    /* Top Bar */
     .topbar {
-      background: rgba(247, 246, 242, 0.92);
+      background: rgba(247, 246, 242, 0.94);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--rule);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
+    }
+    @media (max-width: 760px) {
+      .topbar { position: relative; }
     }
     .topbar-inner {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 9px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 10px;
       flex-wrap: wrap;
+    }
+    @media (max-width: 600px) {
+      .topbar-inner { padding: 10px 14px; gap: 8px; }
     }
     .brand-lockup {
       display: flex;
@@ -61,30 +78,75 @@
       gap: 10px;
     }
     .brand-mark {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       flex-shrink: 0;
       display: block;
     }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.4;
+    }
     .brand-name {
       font-family: var(--display);
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
-      letter-spacing: 0.02em;
+      letter-spacing: -0.01em;
       color: var(--navy);
     }
     .brand-tag {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
     }
-    .nav-status {
+    .nav-controls {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 12.5px;
-      color: var(--muted);
       flex-wrap: wrap;
     }
+    .depth-toggle {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .depth-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-apple);
+    }
+    .depth-toggle button.active {
+      background: var(--surface);
+      color: var(--navy);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09);
+    }
+    .tour-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--navy);
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.16s ease, transform 0.16s var(--ease-apple);
+    }
+    .tour-trigger:hover { opacity: 0.9; }
+    .tour-trigger:active { transform: scale(0.98); }
+
     .wasm-pill {
       display: inline-flex;
       align-items: center;
@@ -93,7 +155,7 @@
       color: var(--green-ink);
       border: 1px solid var(--green-bd);
       border-radius: 999px;
-      padding: 3px 10px;
+      padding: 4px 10px;
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 700;
@@ -106,277 +168,514 @@
     .live-pill {
       display: inline-flex;
       align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .live-pill input { width: 13px; height: 13px; accent-color: var(--navy); cursor: pointer; }
+    @media (max-width: 600px) { .live-pill { display: none; } }
+
+    /* Journey Rail */
+    .journey-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+      position: sticky;
+      top: 56px;
+      z-index: 25;
+    }
+    .journey-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .journey-inner::-webkit-scrollbar { display: none; }
+    .journey-step {
+      display: inline-flex;
+      align-items: center;
       gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-apple);
+    }
+    .journey-step:hover { border-color: var(--navy); color: var(--navy); }
+    .journey-step.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+    .journey-num {
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .corpus-inline {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      padding-left: 12px;
+    }
+    @media (max-width: 960px) {
+      .corpus-inline { display: none; }
+      .journey-bar { top: 0; position: relative; }
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 24px 68px;
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 14px 14px 56px; }
+    }
+
+    /* Guided Moment-of-Glory Spotlight Card */
+    .tour-banner {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 12px 30px rgba(0, 43, 67, 0.14);
+    }
+    .tour-banner.hidden { display: none; }
+    .tour-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #93E2B1;
+      font-weight: 700;
+    }
+    .tour-title {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 3px;
+      color: #FFFFFF;
+    }
+    .tour-desc {
+      font-size: 13.5px;
+      color: #D7E4EC;
+      margin-top: 4px;
+      max-width: 680px;
+    }
+    .tour-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tour-btn-try {
+      background: #146C2E;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tour-btn-try:hover { opacity: 0.92; }
+    .tour-btn-nav {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tour-btn-nav:hover { background: rgba(255, 255, 255, 0.24); }
+    .tour-btn-close {
+      background: transparent;
+      color: #B4C8D4;
+      border: none;
+      padding: 8px 6px;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Hero + Plain-English Onboarding Strip */
+    .hero {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 14px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
       background: var(--surface);
       border: 1px solid var(--rule);
       border-radius: 999px;
       padding: 4px 12px;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--navy);
+      margin-bottom: 8px;
+    }
+    @media (max-width: 600px) { .hero-eyebrow { border-radius: 14px; padding: 6px 12px; } }
+    .hero-tour-link {
+      border: none;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: border-color 0.2s var(--ease-apple);
     }
-    .live-pill:hover { border-color: var(--navy); }
-    .live-pill input {
-      width: 14px;
-      height: 14px;
-      accent-color: var(--navy);
-      cursor: pointer;
-    }
-
-    .wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 30px 24px 64px;
-    }
-
-    .hero {
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto 24px;
-    }
+    .hero-tour-link:hover { background: var(--navy); color: #FFFFFF; }
     .hero h1 {
       font-family: var(--display);
-      font-size: 38px;
+      font-size: clamp(26px, 3.6vw, 38px);
       font-weight: 700;
       letter-spacing: -0.028em;
       line-height: 1.08;
       color: var(--navy);
     }
     .hero p {
-      margin-top: 10px;
-      font-size: 16px;
+      margin-top: 7px;
+      font-size: 15px;
       color: var(--muted);
-      line-height: 1.48;
+      line-height: 1.46;
     }
 
-    .segmented-wrap {
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 780px) {
+      .pillars-grid { grid-template-columns: 1fr; }
+    }
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
       display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .pillar-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+    }
+    .pillar-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .pillar-copy {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.42;
+    }
+
+    /* Interactive Jargon Decoder Chips */
+    .decoder-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
       margin-bottom: 16px;
     }
-    .segmented {
-      display: inline-flex;
+    .decoder-chips {
+      display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 4px;
-      padding: 4px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--rule);
-      border-radius: 999px;
+      align-items: center;
+      gap: 6px;
     }
-    .segmented button {
-      border: none;
-      background: transparent;
+    .decoder-lbl {
+      font-size: 12px;
+      font-weight: 600;
       color: var(--muted);
-      font-family: var(--sans);
-      font-size: 12.5px;
-      font-weight: 500;
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.22s var(--ease-apple), color 0.22s var(--ease-apple), box-shadow 0.22s var(--ease-apple);
+      margin-right: 4px;
     }
-    .segmented button:hover { color: var(--navy); }
-    .segmented button.primary {
+    .decoder-chip {
+      border: 1px solid var(--rule);
       background: var(--surface);
       color: var(--navy);
-      font-weight: 600;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .decoder-chip:hover, .decoder-chip.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+    .decoder-answer {
+      max-width: 780px;
+      width: 100%;
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-bd);
+      color: var(--blue-ink);
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-size: 13px;
+      text-align: center;
+      display: none;
+    }
+    .decoder-answer.open { display: block; }
+
+    /* Scenario Story Cards */
+    .section-block {
+      margin-bottom: 24px;
+      scroll-margin-top: 112px;
+      transition: box-shadow 0.25s var(--ease-apple);
+    }
+    .is-spotlighted {
+      box-shadow: 0 0 0 3px var(--navy), 0 18px 42px rgba(0, 43, 67, 0.12) !important;
+      border-radius: var(--radius-lg);
     }
 
-    .inspector-bar {
+    .scenario-strip-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 1020px) { .scenario-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 600px)  { .scenario-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .scenario-card {
+      text-align: left;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      border-radius: 13px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-apple);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .scenario-card:hover {
+      border-color: var(--navy);
+      transform: translateY(-1px);
+    }
+    .scenario-card.primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(0, 43, 67, 0.14);
+    }
+    .sc-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .scenario-card.primary .sc-tag { color: #93E2B1; }
+    .sc-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .scenario-card.primary .sc-title { color: #FFFFFF; }
+    .sc-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .scenario-card.primary .sc-sub { color: #CBD5E1; }
+
+    /* Progressive 2-Tier Inspector Bar */
+    .inspector-shell {
       background: var(--surface);
       border: 1px solid var(--rule);
       border-radius: 18px;
-      padding: 6px;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
-      align-items: stretch;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04), 0 14px 36px rgba(0, 0, 0, 0.05);
-      margin-bottom: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 4px 18px rgba(0, 43, 67, 0.05);
     }
-    .inspector-cta {
-      grid-row: 1 / 3;
-      grid-column: 5;
+    .inspector-primary-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1.1fr 1fr auto;
+      gap: 8px;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) {
+      .inspector-primary-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .inspector-primary-row { grid-template-columns: 1fr; }
+    }
+    .field-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 8px 12px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .field-box:focus-within {
+      border-color: var(--navy);
+      background: var(--surface);
+    }
+    .field-box label {
       display: flex;
       align-items: center;
-      padding-left: 6px;
-    }
-    @media (max-width: 1020px) {
-      .inspector-bar {
-        grid-template-columns: 1fr 1fr;
-        gap: 6px;
-        padding: 10px;
-      }
-      .inspector-cta { grid-row: auto; grid-column: 1 / -1; padding-left: 0; }
-      .inspector-cta button { width: 100%; }
-    }
-    @media (max-width: 600px) {
-      .inspector-bar { grid-template-columns: 1fr; }
-    }
-    .field-cell {
-      padding: 7px 12px;
-      border-right: 1px solid var(--rule);
-      min-width: 0;
-    }
-    .field-cell.top-row { border-bottom: 1px solid var(--rule); }
-    .field-cell.row-end { border-right: none; }
-    @media (max-width: 1020px) {
-      .field-cell, .field-cell.top-row { border-right: none; border-bottom: none; background: var(--paper); border-radius: 10px; }
-    }
-    .field-cell label {
-      display: block;
+      justify-content: space-between;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.03em;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 2px;
+      color: var(--navy);
+      margin-bottom: 3px;
     }
-    .field-cell input {
+    .field-hint {
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .field-box input {
       width: 100%;
       border: none;
       background: transparent;
       font-family: var(--sans);
-      font-size: 13.5px;
-      font-weight: 500;
+      font-size: 14px;
+      font-weight: 600;
       color: var(--ink);
       outline: none;
     }
-    .field-cell input::placeholder { color: #68707A; font-weight: 400; }
-    .field-cell:focus-within label { color: var(--navy); }
-    .inspector-cta button {
+    .field-box input::placeholder { color: #525A65; font-weight: 400; }
+
+    .cta-group {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+    .btn-primary-check {
       background: var(--navy);
       color: #FFFFFF;
       border: none;
-      border-radius: 13px;
-      padding: 13px 20px;
+      border-radius: 12px;
+      padding: 0 22px;
+      min-height: 48px;
       font-family: var(--sans);
-      font-size: 13.5px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.16s var(--ease-apple), opacity 0.16s ease;
+      transition: opacity 0.16s ease, transform 0.15s var(--ease-apple);
     }
-    .inspector-cta button:hover { opacity: 0.92; }
-    .inspector-cta button:active { transform: scale(0.98); }
-
-    /* Time-travel & Native Fulltext strip */
-    .utility-strip {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-    @media (max-width: 860px) {
-      .utility-strip { grid-template-columns: 1fr; }
-    }
-    .utility-card {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      border-radius: 14px;
-      padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .utility-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .utility-title {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--navy);
-    }
-    .preset-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .preset-btn {
-      border: 1px solid var(--rule);
+    .btn-primary-check:hover { opacity: 0.92; }
+    .btn-primary-check:active { transform: scale(0.98); }
+    .btn-reset {
       background: var(--paper);
-      color: var(--navy);
-      border-radius: 999px;
-      padding: 3px 9px;
-      font-family: var(--mono);
-      font-size: 11px;
-      cursor: pointer;
-    }
-    .preset-btn:hover { border-color: var(--navy); }
-    .slider-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .slider-row input[type="range"] {
-      flex: 1;
-      accent-color: var(--navy);
-      cursor: pointer;
-    }
-    .slider-date {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--navy);
-      min-width: 90px;
-      text-align: right;
-    }
-    .ft-row {
-      display: flex;
-      gap: 8px;
-    }
-    .ft-row input {
-      flex: 1;
+      color: var(--muted);
       border: 1px solid var(--rule);
-      background: var(--paper);
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-family: var(--sans);
-      font-size: 13.5px;
-      color: var(--ink);
-      outline: none;
-    }
-    .ft-row input:focus { border-color: var(--navy); background: var(--surface); }
-    .ft-row button {
-      border: 1px solid var(--navy);
-      background: var(--surface);
-      color: var(--navy);
-      border-radius: 10px;
-      padding: 7px 14px;
+      border-radius: 12px;
+      padding: 0 13px;
+      min-height: 48px;
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
     }
-    .ft-row button:hover { background: var(--navy); color: #FFFFFF; }
+    .btn-reset:hover { border-color: var(--navy); color: var(--navy); }
 
+    .inspector-secondary-row {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--rule);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 960px) { .inspector-secondary-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .inspector-secondary-row { grid-template-columns: 1fr; } }
+
+    .context-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    /* Main Verdict & Duel Stage */
     .stage-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
       gap: 20px;
       align-items: start;
+      margin-bottom: 24px;
     }
-    @media (max-width: 860px) {
+    @media (max-width: 920px) {
       .stage-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
     .card-answer {
       background: var(--surface);
       border: 1px solid var(--rule);
-      border-radius: 20px;
-      padding: 24px 26px;
-      box-shadow: 0 2px 12px rgba(0, 43, 67, 0.04);
-      animation: settle 0.34s var(--ease-apple);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: 0 4px 18px rgba(0, 43, 67, 0.05);
+      animation: settle 0.3s var(--ease-apple);
     }
     .side-stack {
       display: flex;
@@ -386,33 +685,32 @@
     .card-trap {
       background: var(--surface-subtle);
       border: 1px solid var(--rule);
-      border-radius: 20px;
+      border-radius: var(--radius-lg);
       padding: 20px 22px;
-      animation: settle 0.34s var(--ease-apple);
     }
     .card-panel {
       background: var(--surface);
       border: 1px solid var(--rule);
-      border-radius: 20px;
+      border-radius: var(--radius-lg);
       padding: 20px 22px;
     }
     @keyframes settle {
-      from { opacity: 0.65; transform: translateY(4px); }
+      from { opacity: 0.7; transform: translateY(4px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
     .kicker {
       font-family: var(--mono);
       font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      font-weight: 700;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--muted);
     }
     .card-heading {
       font-family: var(--display);
       font-size: 19px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: -0.015em;
       color: var(--navy);
       margin-top: 2px;
@@ -421,13 +719,13 @@
       font-size: 13px;
       color: var(--muted);
       margin-top: 4px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .verdict-hero {
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
       border: 1px solid var(--rule);
     }
     .verdict-hero.v-ACTIVE { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-ink); }
@@ -445,20 +743,19 @@
     .latency-tag {
       font-family: var(--mono);
       font-size: 11px;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--surface);
       color: var(--navy);
       border: 1px solid var(--rule);
     }
-
     .badge {
       display: inline-flex;
       align-items: center;
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       padding: 3px 10px;
       border-radius: 999px;
@@ -467,28 +764,117 @@
     .badge-SUPERSEDED, .badge-UNKNOWN, .badge-OUTDATED { background: var(--red-bg); color: var(--red-ink); border: 1px solid var(--red-bd); }
     .badge-INCOMPLETE { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid var(--amber-bd); }
     .badge-EXEMPT { background: var(--blue-bg); color: var(--blue-ink); border: 1px solid var(--blue-bd); }
+    .badge-BFF { background: var(--red-bg); color: var(--red-ink); border: 1px solid var(--red-bd); }
+    .badge-RECURRING, .badge-AMENDED, .badge-GAP { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid var(--amber-bd); }
+    .badge-CASA { background: var(--blue-bg); color: var(--blue-ink); border: 1px solid var(--blue-bd); }
 
     .verdict-title {
       font-family: var(--display);
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.018em;
       margin-top: 8px;
-      line-height: 1.25;
+      line-height: 1.2;
     }
     .verdict-copy {
-      font-size: 13.5px;
-      margin-top: 4px;
-      opacity: 0.94;
+      font-size: 14px;
+      margin-top: 5px;
+      line-height: 1.45;
     }
 
-    /* SVG Provenance Subgraph Canvas */
+    .challenge-box {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--amber-bd);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--ink);
+    }
+    .challenge-box-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber-ink);
+      margin-bottom: 6px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+    .btn-chip {
+      border: 1px solid var(--navy);
+      background: var(--surface);
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-chip:hover { background: var(--navy); color: #FFFFFF; }
+
+    .proof-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn-subtle {
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--navy);
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-subtle:hover { border-color: var(--navy); background: var(--paper); }
+
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+    .delta-pill {
+      display: block;
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+      border: 1px solid var(--amber-bd);
+      border-radius: 12px;
+      padding: 9px 13px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .advisory-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      color: var(--amber-ink);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    /* Interactive Rule Family Tree / Provenance Subgraph */
     .graph-box {
       background: var(--paper);
       border: 1px solid var(--rule);
-      border-radius: 14px;
-      padding: 12px;
+      border-radius: 16px;
+      padding: 14px;
       margin-bottom: 16px;
+      scroll-margin-top: 112px;
     }
     .graph-box-head {
       display: flex;
@@ -498,32 +884,62 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+    .story-steps-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .story-node-btn {
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .story-node-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
     .svg-scroll {
       width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 6px;
     }
-    .graph-box svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
+    .mobile-scroll-cue { display: none; font-family: var(--mono); font-size: 11px; color: var(--navy); font-weight: 600; }
+    .graph-box svg { width: 100%; height: auto; display: block; }
     @media (max-width: 680px) {
-      .svg-scroll svg { min-width: 640px; }
+      .svg-scroll svg { min-width: 620px; }
+      .mobile-scroll-cue { display: inline-block; }
     }
     .svg-node { cursor: pointer; }
-    .svg-node:hover rect { stroke-width: 2; }
+    .svg-node:hover rect { stroke-width: 2.2; }
+    .svg-node.is-selected rect { stroke-width: 2.8; }
     .node-inspector {
-      margin-top: 8px;
-      padding: 8px 10px;
+      margin-top: 10px;
+      padding: 10px 12px;
       border-radius: 10px;
       background: var(--surface);
       border: 1px solid var(--rule);
-      font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 13px;
       color: var(--ink);
     }
+    .node-inspector-mono {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
 
+    /* Findings */
     .finding {
       padding: 14px 0;
       border-top: 1px solid var(--rule);
@@ -551,7 +967,6 @@
       font-size: 14px;
       color: var(--ink);
     }
-
     .chain-row {
       display: flex;
       flex-wrap: wrap;
@@ -579,7 +994,6 @@
       color: var(--green-ink);
       font-weight: 700;
     }
-
     .action-meta {
       display: flex;
       flex-wrap: wrap;
@@ -606,6 +1020,16 @@
     }
     .ext-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+    /* Trap Duel Card */
+    .duel-banner {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
     .trap-alert {
       border-radius: 12px;
       padding: 12px 14px;
@@ -640,116 +1064,181 @@
       margin-top: 4px;
     }
 
+    /* Chapter 4 & 5 Dedicated Interactive Studios */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .studio-grid { grid-template-columns: 1fr; } }
+
+    .studio-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-margin-top: 112px;
+    }
+    .studio-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tm-presets {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    @media (max-width: 520px) { .tm-presets { grid-template-columns: 1fr; } }
+    .tm-explain {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .preset-btn {
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+    .slider-date {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      min-width: 96px;
+      text-align: right;
+    }
+    .ft-row { display: flex; gap: 8px; }
+    .ft-row input {
+      flex: 1;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+    }
+    .ft-row input:focus { border-color: var(--navy); background: var(--surface); }
+    .ft-row button {
+      border: 1px solid var(--navy);
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ft-row button:hover { opacity: 0.9; }
+
+    /* Logbook & Fleet Hangar Section */
+    .hangar-studio {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      scroll-margin-top: 112px;
+    }
+    .hangar-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+    }
+    @media (max-width: 860px) { .hangar-cols { grid-template-columns: 1fr; } }
+    .hangar-pane {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ops-textarea {
+      width: 100%;
+      min-height: 76px;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 9px 11px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+      resize: vertical;
+    }
+    .parsed-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .parsed-pill {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      color: var(--navy);
+    }
+
+    /* Telemetry Grid */
     .telemetry-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 12px;
     }
-    @media (max-width: 600px) {
-      .telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
+    @media (max-width: 600px) { .telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .metric-cell {
       background: var(--paper);
       border: 1px solid var(--rule);
       border-radius: 10px;
       padding: 8px 10px;
       min-width: 0;
-    }
-    .summary-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 12px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--rule);
-      border-radius: 12px;
-      margin-bottom: 14px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-    }
-    .delta-pill {
-      display: block;
-      background: var(--amber-bg);
-      color: var(--amber-ink);
-      border: 1px solid var(--amber-bd);
-      border-radius: 10px;
-      padding: 7px 12px;
-      margin-bottom: 12px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 600;
-    }
-    .badge-BFF { background: var(--red-bg); color: var(--red-ink); border: 1px solid var(--red-bd); }
-    .badge-RECURRING, .badge-AMENDED, .badge-GAP { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid var(--amber-bd); }
-    .badge-CASA { background: var(--blue-bg); color: var(--blue-ink); border: 1px solid var(--blue-bd); }
-    .advisory-box {
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-bd);
-      color: var(--amber-ink);
-      border-radius: 12px;
-      padding: 10px 13px;
-      margin-bottom: 12px;
-      font-size: 12.5px;
-    }
-    .proof-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .btn-subtle {
-      border: 1px solid var(--rule);
-      background: var(--surface);
-      color: var(--navy);
-      border-radius: 9px;
-      padding: 5px 11px;
-      font-family: var(--sans);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-subtle:hover { border-color: var(--navy); }
-    .ops-drawer {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-    }
-    .ops-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .ops-textarea {
-      width: 100%;
-      min-height: 62px;
-      border: 1px solid var(--rule);
-      border-radius: 10px;
-      background: var(--paper);
-      padding: 8px 10px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--ink);
-      resize: vertical;
-    }
-    .print-header { display: none; }
-    @media print {
-      body { background: #FFFFFF !important; color: #000000 !important; font-size: 11pt; }
-      .topbar, .segmented-wrap, .utility-strip, .ops-drawer, .no-print, .bench-section { display: none !important; }
-      .stage-grid { grid-template-columns: 1fr !important; }
-      .card-answer, .card-panel, .card-trap { box-shadow: none !important; border: 1px solid #888 !important; }
-      .print-header {
-        display: block !important;
-        border-bottom: 2px solid #000;
-        padding-bottom: 8px;
-        margin-bottom: 12px;
-        font-family: var(--mono);
-        font-size: 10.5pt;
-      }
     }
     .metric-val {
       font-family: var(--mono);
@@ -762,24 +1251,54 @@
       color: var(--muted);
     }
 
+    /* Benchmark Proof Section */
     .bench-section {
-      margin-top: 22px;
       background: var(--surface);
       border: 1px solid var(--rule);
-      border-radius: 20px;
-      padding: 20px 24px;
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      scroll-margin-top: 112px;
+    }
+    .bench-takeaway {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    @media (max-width: 760px) { .bench-takeaway { grid-template-columns: 1fr; } }
+    .takeaway-stat {
+      background: var(--green-bg);
+      border: 1px solid var(--green-bd);
+      color: var(--green-ink);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .takeaway-big {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .takeaway-sub {
+      font-size: 12px;
+      margin-top: 2px;
     }
     .bench-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
       margin-top: 12px;
     }
+    @media (max-width: 960px) { .bench-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .bench-grid { grid-template-columns: 1fr; } }
     .bench-row {
       background: var(--paper);
       border: 1px solid var(--rule);
-      border-radius: 12px;
-      padding: 10px 14px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
     .bench-row.winner {
       background: var(--green-bg);
@@ -787,11 +1306,17 @@
     }
     .bench-head {
       display: flex;
-      justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 600;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 13px;
+      font-weight: 700;
       color: var(--navy);
-      margin-bottom: 6px;
+    }
+    .bench-score {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
     }
     .bar-track {
       height: 7px;
@@ -828,7 +1353,7 @@
       gap: 6px;
     }
     summary::-webkit-details-marker { display: none; }
-    summary::before { content: "›"; font-size: 15px; transition: transform 0.15s ease; }
+    summary::before { content: ">"; font-family: var(--mono); font-size: 12px; transition: transform 0.15s ease; }
     details[open] summary::before { transform: rotate(90deg); }
     pre {
       background: var(--paper);
@@ -837,7 +1362,7 @@
       border-radius: 10px;
       white-space: pre-wrap;
       word-break: break-word;
-      max-height: 220px;
+      max-height: 240px;
       overflow-y: auto;
       font-family: var(--mono);
       font-size: 11.5px;
@@ -846,7 +1371,7 @@
     }
 
     .footer-meta {
-      margin-top: 26px;
+      margin-top: 18px;
       padding-top: 18px;
       border-top: 1px solid var(--rule);
       display: flex;
@@ -873,30 +1398,48 @@
       color: var(--muted);
       text-align: center;
     }
+
+    .print-header { display: none; }
+    @media print {
+      body { background: #FFFFFF !important; color: #000000 !important; font-size: 11pt; }
+      .topbar, .journey-bar, .tour-banner, .pillars-grid, .decoder-bar, .scenario-grid, .inspector-shell, .studio-grid, .hangar-studio, .bench-section, .no-print { display: none !important; }
+      .stage-grid { grid-template-columns: 1fr !important; }
+      .card-answer, .card-panel, .card-trap { box-shadow: none !important; border: 1px solid #888 !important; }
+      .print-header {
+        display: block !important;
+        border-bottom: 2px solid #000;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+        font-family: var(--mono);
+        font-size: 10.5pt;
+      }
+    }
   </style>
 </head>
 <body>
-  <nav class="topbar">
+  <nav class="topbar" aria-label="Primary Header">
     <div class="topbar-inner">
       <div class="brand-lockup">
         <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <rect x="1.5" y="1.5" width="37" height="37" rx="9.5" fill="#002B43" stroke="#164A68" stroke-width="1"/>
-          <path d="M 10.4 9.0 A 14.6 14.6 0 0 1 29.6 9.0" stroke="#34D399" stroke-width="1.9" stroke-linecap="round"/>
-          <circle cx="30.3" cy="9.7" r="1.9" fill="#34D399"/>
-          <path d="M 29.6 31.0 A 14.6 14.6 0 0 1 10.4 31.0" stroke="#5A87A0" stroke-width="1.6" stroke-linecap="round"/>
-          <g transform="rotate(42 20 20)">
-            <path d="M 20 8.0 C 22.7 9.4 23.0 14.2 21.1 17.8 L 18.9 17.8 C 17.0 14.2 17.3 9.4 20 8.0 Z" fill="#F7F6F2"/>
-            <path d="M 20 32.0 C 17.3 30.6 17.0 25.8 18.9 22.2 L 21.1 22.2 C 23.0 25.8 22.7 30.6 20 32.0 Z" fill="#F7F6F2"/>
-          </g>
-          <circle cx="20" cy="20" r="3.9" fill="#002B43"/>
-          <circle cx="20" cy="20" r="2.4" fill="#34D399"/>
+          <path d="M26.2 10.2c.8-.8 2-.9 2.6-.3.6.6.5 1.8-.3 2.6l-4.4 4.4 2.3 10.6-2.1 2.1-4.5-8.4-4.2 4.2.6 3.5-1.6 1.6-2.5-3.8-3.8-2.5 1.6-1.6 3.5.6 4.2-4.2-8.4-4.5 2.1-2.1 10.6 2.3 4.3-4.3z" fill="#F7F6F2"/>
+          <circle cx="29.6" cy="29.6" r="8.2" fill="#002B43"/>
+          <circle cx="29.6" cy="29.6" r="6.4" fill="#16A34A"/>
+          <path d="M26.5 29.7l2.1 2.1 4.2-4.3" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span class="brand-name">ClearProp</span>
-        <span class="brand-tag">Still-In-Force &middot; Relate by Neo4j (In-Browser WASM 1.6.0)</span>
+        <div class="brand-text">
+          <span class="brand-name">ClearProp</span>
+          <span class="brand-tag" id="brandSubTag">Airplane Safety Recall Checker &middot; Offline Relate Graph</span>
+        </div>
       </div>
-      <div class="nav-status">
-        <span id="wasmBadge" class="wasm-pill booting">WASM Booting...</span>
-        <span id="corpusStatus">Loading FAA &amp; EASA records...</span>
+
+      <div class="nav-controls">
+        <div class="depth-toggle" role="group" aria-label="Language depth">
+          <button type="button" id="modeSimpleBtn" class="active" onclick="setAudienceMode('simple')">Simple (15yo+)</button>
+          <button type="button" id="modeProBtn" onclick="setAudienceMode('pro')">Aviation Pro</button>
+        </div>
+        <button type="button" class="tour-trigger" id="startTourBtn" onclick="startGuidedTour(0)">60s Guided Story</button>
+        <span id="wasmBadge" class="wasm-pill booting">Starting Offline Engine...</span>
         <label class="live-pill">
           <input type="checkbox" id="useLive" onchange="runQuery()">
           <span>Local Relate HTTP (7474)</span>
@@ -905,63 +1448,160 @@
     </div>
   </nav>
 
+  <div class="journey-bar no-print" aria-label="Experience Journey Stops">
+    <div class="journey-inner">
+      <button type="button" class="journey-step active" data-step="0" onclick="jumpToChapter(0)"><span class="journey-num">01</span><span>Dead-Rule Trap</span></button>
+      <button type="button" class="journey-step" data-step="1" onclick="jumpToChapter(1)"><span class="journey-num">02</span><span>Plane Inspector</span></button>
+      <button type="button" class="journey-step" data-step="2" onclick="jumpToChapter(2)"><span class="journey-num">03</span><span>Rule Map &amp; Refusal</span></button>
+      <button type="button" class="journey-step" data-step="3" onclick="jumpToChapter(3)"><span class="journey-num">04</span><span>Time Machine</span></button>
+      <button type="button" class="journey-step" data-step="4" onclick="jumpToChapter(4)"><span class="journey-num">05</span><span>Logbook &amp; Fleet</span></button>
+      <button type="button" class="journey-step" data-step="5" onclick="jumpToChapter(5)"><span class="journey-num">06</span><span>Signals &amp; 67/67 Proof</span></button>
+      <span id="corpusStatus" class="corpus-inline">Loading FAA &amp; EASA records...</span>
+    </div>
+  </div>
+
   <main class="wrap">
+    <!-- Interactive Guided Story Spotlight (Opens on click or chapter jump) -->
+    <section id="tourBanner" class="tour-banner hidden no-print" aria-live="polite">
+      <div>
+        <div class="tour-kicker" id="tourKicker">GUIDED MOMENT OF GLORY &middot; STEP 1 OF 6</div>
+        <h2 class="tour-title" id="tourTitle">Watch standard search pick a dead, outdated rule #1</h2>
+        <p class="tour-desc" id="tourDesc">Just like a car recall can be updated twice, airplane safety rules replace older ones while repeating the exact same words. Look at the red trap card on the right: regular search ranks the outdated 2024 notice #1! ClearProp follows the official chain to 2026.</p>
+      </div>
+      <div class="tour-actions">
+        <button type="button" class="tour-btn-try" id="tourTryBtn" onclick="executeTourAction()">Trigger Dead-Rule Comparison</button>
+        <button type="button" class="tour-btn-nav" onclick="stepTour(-1)">&larr; Back</button>
+        <button type="button" class="tour-btn-nav" onclick="stepTour(1)">Next Moment &rarr;</button>
+        <button type="button" class="tour-btn-close" onclick="closeTour()">Hide Guide</button>
+      </div>
+    </section>
+
     <header class="hero">
-      <h1>Know which rule actually binds.</h1>
-      <p>Multi-authority FAA &amp; EASA Airworthiness Directives &mdash; queried in-browser via Relate WebAssembly by supersession topology, airframe-to-engine linkage, manufacture date, and serial range.</p>
+      <div class="hero-eyebrow" id="heroEyebrow">
+        <span>Works 100% Offline Inside Your Browser</span>
+        <button type="button" class="hero-tour-link no-print" onclick="startGuidedTour(0)">Take 60s Story Tour &rarr;</button>
+      </div>
+      <h1 id="heroTitle">Is this airplane part safe to fly today?</h1>
+      <p id="heroSub">Think of it like checking mandatory car recalls &mdash; except for airplanes. Standard search gets tricked by canceled safety rules because updates repeat the exact same words. ClearProp traces the official update chain and refuses to guess.</p>
     </header>
 
-    <div class="segmented-wrap">
-      <div class="segmented" id="scenarioButtons" role="tablist" aria-label="Real-world safety scenarios">
-        <button class="primary" data-scenario="superseded" onclick="loadScenario('superseded')">Connecting Rod &middot; Replaced</button>
-        <button data-scenario="aircraft" onclick="loadScenario('aircraft')">Diamond DA42 &middot; Multi-Hop</button>
-        <button data-scenario="incomplete" onclick="loadScenario('incomplete')">Missing Date</button>
-        <button data-scenario="exempt" onclick="loadScenario('exempt')">Made Before Cutoff</button>
-        <button data-scenario="serial" onclick="loadScenario('serial')">Muffler &middot; Serial Number</button>
-        <button data-scenario="unknown" onclick="loadScenario('unknown')">Outside Records</button>
+    <section class="pillars-grid no-print" aria-label="Core Concepts in Plain English">
+      <div class="pillar-card">
+        <div class="pillar-badge">01</div>
+        <div>
+          <div class="pillar-title">Why Normal Search Gets Tricked</div>
+          <div class="pillar-copy">When regulators cancel an old safety recall and issue a new one, both repeat the same part words &mdash; putting the dead rule at #1.</div>
+        </div>
       </div>
-    </div>
+      <div class="pillar-card">
+        <div class="pillar-badge">02</div>
+        <div>
+          <div class="pillar-title">Follows the Official Update Chain</div>
+          <div class="pillar-copy">Instead of guessing from text, ClearProp follows official replacement links from plane &rarr; engine &rarr; active rule &rarr; part &amp; dates.</div>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-badge">03</div>
+        <div>
+          <div class="pillar-title">Stops Instead of Guessing</div>
+          <div class="pillar-copy">Leave out a part&rsquo;s born-on date or serial number and ClearProp says <strong>STOP &mdash; NEED ONE MORE FACT</strong> rather than guessing &ldquo;Safe&rdquo;.</div>
+        </div>
+      </div>
+    </section>
 
-    <section class="inspector-bar" aria-label="Aircraft part query">
-      <div class="field-cell top-row">
-        <label for="qAircraft">Aircraft Type</label>
-        <input id="qAircraft" list="aircraftList" placeholder="Optional e.g. Diamond DA42">
-        <datalist id="aircraftList"></datalist>
+    <!-- Chapter 2: Story Scenarios & Clean Inspector -->
+    <section id="chapterInspector" class="section-block" aria-label="Airplane Safety Inspector">
+      <div class="scenario-strip-head">
+        <div>
+          <span class="kicker">Step 1: Pick a real-world story (or type your own aircraft/part below)</span>
+        </div>
+        <span id="activeContextSummary" style="font-family:var(--mono);font-size:11.5px;color:var(--navy);"></span>
       </div>
-      <div class="field-cell top-row">
-        <label for="qModel">Engine Model</label>
-        <input id="qModel" list="modelList" placeholder="Any or Lycoming O-360">
-        <datalist id="modelList"></datalist>
+
+      <div class="scenario-grid no-print" id="scenarioButtons" role="tablist" aria-label="Real-world safety scenarios">
+        <button type="button" class="scenario-card primary" data-scenario="superseded" onclick="loadScenario('superseded')">
+          <span class="sc-tag">Trap Exposed</span>
+          <span class="sc-title">Outdated Rule Trap</span>
+          <span class="sc-sub">Dead 2024 rule vs real 2026 rule</span>
+        </button>
+        <button type="button" class="scenario-card" data-scenario="aircraft" onclick="loadScenario('aircraft')">
+          <span class="sc-tag">Plane &rarr; Engine</span>
+          <span class="sc-title">Diamond DA42 Plane</span>
+          <span class="sc-sub">Finds engine + rules automatically</span>
+        </button>
+        <button type="button" class="scenario-card" data-scenario="incomplete" onclick="loadScenario('incomplete')">
+          <span class="sc-tag">Zero Guessing</span>
+          <span class="sc-title">Missing Factory Date</span>
+          <span class="sc-sub">Watch ClearProp refuse to guess</span>
+        </button>
+        <button type="button" class="scenario-card" data-scenario="exempt" onclick="loadScenario('exempt')">
+          <span class="sc-tag">All Clear</span>
+          <span class="sc-title">Made Before Trouble</span>
+          <span class="sc-sub">Older 2005 part is safely exempt</span>
+        </button>
+        <button type="button" class="scenario-card" data-scenario="serial" onclick="loadScenario('serial')">
+          <span class="sc-tag">Serial Gate</span>
+          <span class="sc-title">Muffler Serial Check</span>
+          <span class="sc-sub">Exact serial range decides risk</span>
+        </button>
+        <button type="button" class="scenario-card" data-scenario="unknown" onclick="loadScenario('unknown')">
+          <span class="sc-tag">Honest Scope</span>
+          <span class="sc-title">Outside Piston Data</span>
+          <span class="sc-sub">Turbine engine clearly flagged</span>
+        </button>
       </div>
-      <div class="field-cell top-row">
-        <label for="qPart">Part Number</label>
-        <input id="qPart" list="partList" placeholder="e.g. LW-13923">
-        <datalist id="partList"></datalist>
-      </div>
-      <div class="field-cell top-row row-end">
-        <label for="qAd">AD Number</label>
-        <input id="qAd" list="adList" placeholder="Optional e.g. 2024-21-02">
-        <datalist id="adList"></datalist>
-      </div>
-      <div class="field-cell">
-        <label for="qShipDate">Ship Date</label>
-        <input id="qShipDate" placeholder="YYYY-MM-DD">
-      </div>
-      <div class="field-cell">
-        <label for="qDate">Install Date</label>
-        <input id="qDate" placeholder="YYYY-MM-DD">
-      </div>
-      <div class="field-cell">
-        <label for="qSerial">Serial Number</label>
-        <input id="qSerial" placeholder="Optional">
-      </div>
-      <div class="field-cell row-end">
-        <label for="qAsOf">Check Date</label>
-        <input id="qAsOf" value="2026-11-28">
-      </div>
-      <div class="inspector-cta">
-        <button onclick="runQuery()">Check Rule</button>
-      </div>
+
+      <section class="inspector-shell" aria-label="Aircraft part query">
+        <div class="inspector-primary-row">
+          <div class="field-box">
+            <label for="qAircraft"><span id="lblAircraft">Aircraft Model</span><span class="field-hint">Optional</span></label>
+            <input id="qAircraft" list="aircraftList" placeholder="e.g. Cessna 172S, Diamond DA42" onkeydown="if(event.key==='Enter') runQuery()">
+            <datalist id="aircraftList"></datalist>
+          </div>
+          <div class="field-box">
+            <label for="qModel"><span id="lblModel">Engine Model</span><span class="field-hint">or Airframe above</span></label>
+            <input id="qModel" list="modelList" placeholder="e.g. Lycoming O-360" onkeydown="if(event.key==='Enter') runQuery()">
+            <datalist id="modelList"></datalist>
+          </div>
+          <div class="field-box">
+            <label for="qPart"><span id="lblPart">Part Number</span><span class="field-hint">e.g. LW-13923</span></label>
+            <input id="qPart" list="partList" placeholder="e.g. LW-13923" onkeydown="if(event.key==='Enter') runQuery()">
+            <datalist id="partList"></datalist>
+          </div>
+          <div class="cta-group">
+            <button type="button" class="btn-primary-check" onclick="runQuery()">Check Safety Now</button>
+            <button type="button" class="btn-reset" onclick="clearInspector()" title="Clear all inputs">Clear</button>
+          </div>
+        </div>
+
+        <div class="inspector-secondary-row">
+          <div class="field-box">
+            <label for="qShipDate"><span id="lblShip">Part Born-On (Ship) Date</span></label>
+            <input id="qShipDate" placeholder="YYYY-MM-DD" onkeydown="if(event.key==='Enter') runQuery()">
+          </div>
+          <div class="field-box">
+            <label for="qDate"><span id="lblInstall">Install Date</span></label>
+            <input id="qDate" placeholder="YYYY-MM-DD" onkeydown="if(event.key==='Enter') runQuery()">
+          </div>
+          <div class="field-box">
+            <label for="qSerial"><span id="lblSerial">Serial Number</span></label>
+            <input id="qSerial" placeholder="Optional e.g. 12345" onkeydown="if(event.key==='Enter') runQuery()">
+          </div>
+          <div class="field-box">
+            <label for="qAd"><span id="lblAd">Rule # (AD)</span></label>
+            <input id="qAd" list="adList" placeholder="Optional e.g. 2024-21-02" onkeydown="if(event.key==='Enter') runQuery()">
+            <datalist id="adList"></datalist>
+          </div>
+          <div class="field-box">
+            <label for="qAsOf"><span id="lblAsOf">As-Of Date</span></label>
+            <input id="qAsOf" value="2026-11-28" onkeydown="if(event.key==='Enter') runQuery()">
+          </div>
+        </div>
+
+        <div class="context-strip no-print" id="scenarioStoryStrip">
+          <span><strong>Active Scenario Story:</strong> <span id="scenarioStoryText">Checking part LW-13923 (born Jun 1, 2018) on Nov 28, 2026 — watch how normal keyword search ranks dead 2024 rule #1 while ClearProp finds the active 2026 replacement.</span></span>
+        </div>
+      </section>
     </section>
 
     <div id="fileProtocolBanner" class="advisory-box no-print" style="display:none;">
@@ -972,126 +1612,196 @@
       <strong>FAA / EASA / CASA Airworthiness Compliance Worksheet (14 CFR &sect; 43.9 / &sect; 91.417(a)(2)(v))</strong> &mdash; Offline Graph Audit Record
     </div>
 
-    <section class="utility-strip">
-      <div class="utility-card">
-        <div class="utility-head">
-          <span class="utility-title">Counterfactual As-Of Time-Travel</span>
-          <div class="preset-row">
-            <button class="preset-btn" onclick="setAsOfDate('2016-01-01')">2016-01-01</button>
-            <button class="preset-btn" onclick="setAsOfDate('2025-06-01')">2025-06-01</button>
-            <button class="preset-btn" onclick="setAsOfDate('2026-04-08')">2026-04-08 (Flip)</button>
-            <button class="preset-btn" onclick="setAsOfDate('2026-11-28')">2026-11-28 (Latest)</button>
-          </div>
-        </div>
-        <div class="slider-row">
-          <input type="range" id="asOfSlider" min="0" max="7999" step="1" value="7999" oninput="onAsOfSlider(this.value)">
-          <span class="slider-date" id="sliderDateLabel">2026-11-28</span>
-        </div>
-      </div>
-
-      <div class="utility-card">
-        <div class="utility-head">
-          <span class="utility-title">Relate Hybrid Vector + Fulltext Search</span>
-          <span style="font-size:12px;color:var(--muted);">64-D Embedding + Lucene RRF &middot; Supersession Filter</span>
-        </div>
-        <div class="ft-row">
-          <input id="qFulltext" placeholder="e.g. connecting rod, piston pin, flywheel" onkeydown="if(event.key==='Enter') runFulltextSearch()">
-          <button onclick="runFulltextSearch()">Search Graph</button>
-        </div>
-      </div>
-    </section>
-
-    <details class="ops-drawer no-print">
-      <summary>Hangar Logbook Paste &amp; Zero-Leak Client-Side Fleet Roster Audit (100% Offline WASM)</summary>
-      <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;">
-        <div>
-          <div class="utility-title" style="margin-bottom:6px;">Paste Unstructured Maintenance Log Entry</div>
-          <textarea id="logbookRawInput" class="ops-textarea" placeholder="e.g. N172SP Cessna 172S, Lyc IO-360-L2A, P/N LW-13923, SHIP 2018-06-01"></textarea>
-          <div class="proof-actions">
-            <button type="button" class="btn-subtle" id="parseLogbookBtn" onclick="parseAndRunLogbook()">Parse Logbook &amp; Check</button>
-          </div>
-        </div>
-        <div>
-          <div class="utility-title" style="margin-bottom:6px;">Zero-Leak Batch Fleet Roster Audit (CSV / Logs)</div>
-          <textarea id="fleetCsvInput" class="ops-textarea" placeholder="N172SP, Cessna 172S, Lycoming IO-360-L2A, LW-13923&#10;N42DA, Diamond DA42, ,&#10;N98PA, , Lycoming O-320, A1754001-23"></textarea>
-          <div class="proof-actions">
-            <button type="button" class="btn-subtle" id="runBatchAuditBtn" onclick="runBatchFleetAudit()">Audit Fleet Offline</button>
-            <span id="batchResultsSummary" style="font-family:var(--mono);font-size:11.5px;color:var(--navy);align-self:center;"></span>
-          </div>
-          <div id="batchResultsList" style="margin-top:8px;"></div>
-        </div>
-      </div>
-    </details>
-
+    <!-- Main 2-Column Live Verdict + Dead-Rule Duel -->
     <div class="stage-grid">
-      <section class="card-answer" aria-live="polite">
-        <h2 class="card-heading">Verified Safety Rule</h2>
-        <p class="card-sub">Follows official rule replacements, airframe linkages, manufacture dates, and serial ranges. Refuses to guess.</p>
+      <section id="chapterGraph" class="card-answer section-block" aria-live="polite">
+        <div class="kicker" id="verdictKicker">ClearProp Official Graph Answer</div>
+        <h2 class="card-heading" id="verdictHeading">Verified Safety Verdict &amp; Rule Family Tree</h2>
+        <p class="card-sub" id="verdictSub">Traces replacement arrows, aircraft-to-engine links, factory dates, and serial ranges. Refuses to guess if a crucial fact is missing.</p>
         <div id="graphPane"></div>
       </section>
 
       <div class="side-stack">
-        <aside class="card-trap">
-          <h2 class="card-heading">Standard Keyword / Vector RAG</h2>
-          <p class="card-sub">Matches words only &mdash; misses newer replacement rules and required dates.</p>
+        <aside id="chapterTrap" class="card-trap section-block">
+          <div class="kicker" id="trapKicker">Why Standard AI &amp; Search Fail</div>
+          <h2 class="card-heading" id="trapHeading">Standard Keyword / Vector Search</h2>
+          <p class="card-sub" id="trapSub">Matches words blindly &mdash; misses newer replacement orders and forgets required manufacture dates.</p>
           <div id="ragPane"></div>
         </aside>
 
-        <aside class="card-panel">
-          <h2 class="card-heading">EASA, CASA &amp; Field Failure Signals</h2>
-          <p class="card-sub">Cross-authority EASA &amp; CASA AD mirrors plus FAA SDR, CADORS fatalities, UK AAIB &amp; 2025 GA Survey rates.</p>
+        <aside id="chapterSignals" class="card-panel section-block">
+          <div class="kicker" id="authKicker">Global Watchtower (Europe &amp; Australia + Fleet Reports)</div>
+          <h2 class="card-heading" id="authHeading">Europe (EASA), Australia (CASA) &amp; Breakdown Rates</h2>
+          <p class="card-sub" id="authSub">Cross-checks international regulators alongside real-world engine trouble reports and crash logs.</p>
           <div id="authorityPane"></div>
         </aside>
 
         <aside class="card-panel" id="radarCard">
-          <h2 class="card-heading">Pre-AD Signal Radar &amp; 2025 GA Survey</h2>
-          <p class="card-sub">Defect clusters normalized by 16.41M piston flight hours + CADORS fatalities.</p>
+          <div class="kicker" id="radarKicker">Early Warning Radar (16.41M Flight Hours Tracked)</div>
+          <h2 class="card-heading" id="radarHeading">Fleet Health Pulse &amp; Defect Watch</h2>
+          <p class="card-sub" id="radarSub">Real-world breakdown frequency normalized per 100,000 flight hours from FAA 2025 GA Survey + Transport Canada CADORS.</p>
           <div id="radarPane"></div>
-        </aside>
-
-        <aside class="card-panel" id="fulltextCard" style="display:none;">
-          <h2 class="card-heading">Relate Fulltext Hits vs Traps</h2>
-          <p class="card-sub">Native Lucene index ranked hits filtered by active graph supersession edges.</p>
-          <div id="fulltextPane"></div>
         </aside>
       </div>
     </div>
 
-    <section class="bench-section" aria-label="Gold benchmark comparison">
-      <div class="utility-head">
-        <div>
-          <div class="kicker">55-Question Gold Benchmark &middot; 256 FAA ADs &middot; 296 EASA Directives &middot; 1.78M SDR Rows</div>
-          <h2 class="card-heading">Relate Graph vs 5 Flat Retrieval Baselines (Including Live NVIDIA NIM)</h2>
+    <!-- Plain-English Decoder (Placed right after users see the Verdict & Trap live) -->
+    <section class="decoder-bar no-print" aria-label="Plain-English Aviation Glossary">
+      <div class="decoder-chips" id="glossaryChips">
+        <span class="decoder-lbl">Curious about an aviation term? Tap to decode in 1 sentence:</span>
+        <button type="button" class="decoder-chip" data-term="ad" onclick="toggleGlossary('ad')">What is an AD?</button>
+        <button type="button" class="decoder-chip" data-term="superseded" onclick="toggleGlossary('superseded')">Replaced Rule Chain</button>
+        <button type="button" class="decoder-chip" data-term="ship" onclick="toggleGlossary('ship')">Born-On Date vs Install Date</button>
+        <button type="button" class="decoder-chip" data-term="wasm" onclick="toggleGlossary('wasm')">Offline Browser Engine</button>
+        <button type="button" class="decoder-chip" data-term="signals" onclick="toggleGlossary('signals')">Europe / Australia / Failure Logs</button>
+        <button type="button" class="decoder-chip" data-term="provo" onclick="toggleGlossary('provo')">Tamper-Proof Receipt</button>
+      </div>
+      <div id="glossaryAnswer" class="decoder-answer"></div>
+    </section>
+
+    <!-- Chapter 4: Time Machine + Hybrid AI Search Studio -->
+    <section id="chapterTimeMachine" class="studio-grid section-block" aria-label="Time Machine and Graph Search">
+      <div class="studio-card">
+        <div class="studio-head">
+          <div>
+            <div class="kicker">Moment of Glory &middot; Time Machine</div>
+            <h2 class="card-heading">Rewind Time: Watch Safety Law Flip</h2>
+          </div>
+          <button type="button" class="tour-btn-try" style="flex-shrink:0;" id="animateFlipBtn" onclick="animateTimeMachineFlip()">Play 2025 &rarr; 2026 Flip</button>
+        </div>
+        <p class="card-sub" style="margin-bottom:2px;">Rules take effect on exact calendar days. Jump to June 2025 when old rule #2024-21-02 was valid, then cross Apr 8, 2026 as #2026-04-11 legally takes over.</p>
+        <div class="tm-presets">
+          <button type="button" class="preset-btn" onclick="setAsOfDate('2016-01-01')">2016-01-01 &middot; Before Issue</button>
+          <button type="button" class="preset-btn" onclick="setAsOfDate('2025-06-01')">2025-06-01 &middot; Old Rule Valid</button>
+          <button type="button" class="preset-btn" onclick="setAsOfDate('2026-04-08')">2026-04-08 &middot; Legal Flip Day</button>
+          <button type="button" class="preset-btn" onclick="setAsOfDate('2026-11-28')">2026-11-28 &middot; Today</button>
+        </div>
+        <div class="slider-row">
+          <input type="range" id="asOfSlider" min="0" max="7999" step="1" value="7999" oninput="onAsOfSlider(this.value)" aria-label="Time-travel as-of date slider">
+          <span class="slider-date" id="sliderDateLabel">2026-11-28</span>
+        </div>
+        <div class="tm-explain" id="tmStatusNote">
+          <strong>What changes across dates?</strong> On <code>2025-06-01</code>, FAA Rule #2024-21-02 is active. On <code>2026-04-08</code>, #2026-04-11 replaces it &mdash; automatically flipping both your verdict and the yellow Time-Travel Flip badge above.
         </div>
       </div>
+
+      <div class="studio-card">
+        <div class="studio-head">
+          <div>
+            <div class="kicker">64-D Vector + Keyword Index Filtered by Graph</div>
+            <h2 class="card-heading">Clean AI Topic Search (Dead Traps Removed)</h2>
+          </div>
+        </div>
+        <p class="card-sub" style="margin-bottom:4px;">Try any failure topic below. ClearProp blends 64-D embeddings + Lucene text search in WASM, then automatically strips superseded traps.</p>
+        <div class="preset-row">
+          <button type="button" class="preset-btn" onclick="quickFulltext('connecting rod')">connecting rod</button>
+          <button type="button" class="preset-btn" onclick="quickFulltext('crankshaft')">crankshaft</button>
+          <button type="button" class="preset-btn" onclick="quickFulltext('piston pin')">piston pin</button>
+          <button type="button" class="preset-btn" onclick="quickFulltext('fuel injector')">fuel injector</button>
+          <button type="button" class="preset-btn" onclick="quickFulltext('muffler')">muffler</button>
+        </div>
+        <div class="ft-row">
+          <input id="qFulltext" placeholder="Search any engine issue or part word..." onkeydown="if(event.key==='Enter') runFulltextSearch()">
+          <button type="button" onclick="runFulltextSearch()">Search Graph</button>
+        </div>
+        <div id="fulltextCard" style="display:none;margin-top:6px;">
+          <div id="fulltextPane"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Unburied Logbook Translator & Offline Fleet Hangar Scanner -->
+    <section id="chapterLogbook" class="hangar-studio section-block no-print" aria-label="Mechanic Logbook and Fleet Scanner">
+      <div class="studio-head">
+        <div>
+          <div class="kicker">Moment of Glory &middot; Real-World Hangar Tools (100% Private In-Browser WASM)</div>
+          <h2 class="card-heading">Hangar Logbook Translator &amp; Multi-Plane Fleet Audit</h2>
+          <p class="card-sub" style="margin-bottom:0;">Mechanics scribble shorthand like <code>Lyc IO-360-L2A, P/N LW-13923</code>. Paste a single note or an entire flight school fleet CSV &mdash; everything runs inside your browser with zero cloud uploads.</p>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-btn" onclick="loadLogSample('cessna')">Sample 1: Cessna 172S Log</button>
+          <button type="button" class="preset-btn" onclick="loadLogSample('missing')">Sample 2: Missing Serial Note</button>
+          <button type="button" class="preset-btn" onclick="loadFleetSample()">Sample 3: Run 3-Plane Fleet Scan</button>
+        </div>
+      </div>
+
+      <div class="hangar-cols">
+        <div class="hangar-pane">
+          <div class="kicker">1. Paste Handwritten Mechanic Log Entry</div>
+          <textarea id="logbookRawInput" class="ops-textarea" placeholder="e.g. N172SP Cessna 172S, Lyc IO-360-L2A, P/N LW-13923, SHIP 2018-06-01">N172SP Cessna 172S, Lyc IO-360-L2A, P/N LW-13923, SHIP 2018-06-01</textarea>
+          <div class="proof-actions" style="margin-top:4px;">
+            <button type="button" class="btn-subtle" id="parseLogbookBtn" onclick="parseAndRunLogbook()">Translate Note &amp; Check Safety</button>
+          </div>
+          <div id="parsedLogPills" class="parsed-pills"></div>
+        </div>
+
+        <div class="hangar-pane">
+          <div class="kicker">2. Zero-Leak Batch Fleet Roster Audit (CSV / Logs)</div>
+          <textarea id="fleetCsvInput" class="ops-textarea" placeholder="N172SP, Cessna 172S, Lycoming IO-360-L2A, LW-13923, , 2018-06-01">N172SP, Cessna 172S, Lycoming IO-360-L2A, LW-13923, , 2018-06-01
+N42DA, Diamond DA42, , , ,
+N98PA, , Lycoming O-320, A1754001-23, 12345, ,</textarea>
+          <div class="proof-actions" style="margin-top:4px;">
+            <button type="button" class="btn-subtle" id="runBatchAuditBtn" onclick="runBatchFleetAudit()">Audit Entire Fleet Offline</button>
+            <span id="batchResultsSummary" style="font-family:var(--mono);font-size:11.5px;color:var(--navy);align-self:center;"></span>
+          </div>
+          <div id="batchResultsList" style="margin-top:4px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 6: Verified 67/67 Benchmark Proof -->
+    <section id="chapterProof" class="bench-section section-block" aria-label="Gold benchmark comparison">
+      <div class="utility-head">
+        <div>
+          <div class="kicker">Verified Benchmark &middot; 67 Questions</div>
+          <h2 class="card-heading">ClearProp Relate Graph vs. Standard Keyword &amp; AI RAG Baselines</h2>
+          <p class="card-sub" style="margin-bottom:0;">Tested across 256 FAA ADs, 296 EASA + 48 CASA directives, 1.78M SDR rows, and tricky edge cases (renamed manufacturers, boundary dates, missing serials).</p>
+        </div>
+      </div>
+
+      <div class="bench-takeaway">
+        <div class="takeaway-stat">
+          <div class="takeaway-big">67 / 67 (100.0%)</div>
+          <div class="takeaway-sub">Combined Gold + Adversarial accuracy (95% CI [94.6%, 100.0%], McNemar p &lt; 1e-8)</div>
+        </div>
+        <div class="takeaway-stat">
+          <div class="takeaway-big">0.0% False Alarms</div>
+          <div class="takeaway-sub">Never flags dead/replaced rules vs. 39.1%&ndash;77.8% error rate on flat search &amp; LLM RAG</div>
+        </div>
+        <div class="takeaway-stat">
+          <div class="takeaway-big">0.0% Guesses</div>
+          <div class="takeaway-sub">Always asks for missing facts vs. 50.0%&ndash;100.0% unsafe guessing by baselines</div>
+        </div>
+      </div>
+
       <div class="bench-grid">
         <div class="bench-row winner">
-          <div class="bench-head"><span>Relate Temporal-Provenance Graph</span><span>55/55 (100.0%)</span></div>
+          <div class="bench-head"><span>Relate Temporal-Provenance Graph</span><span class="bench-score" style="color:var(--green-ink);">55/55 Gold &middot; 67/67 Combined (100%)</span></div>
           <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
-          <div class="bench-sub">False-Active on Superseded: 0.0% &middot; Unsafe Guess: 0.0%</div>
+          <div class="bench-sub">False-Active: 0.0% &middot; Unsafe Guess: 0.0%</div>
         </div>
         <div class="bench-row">
-          <div class="bench-head"><span>NIM Dense + LLM Reader (nemotron-3.5)</span><span>18/55 (32.7%)</span></div>
+          <div class="bench-head"><span>NIM Dense + LLM Reader</span><span class="bench-score">18/55 Gold (32.7%)</span></div>
           <div class="bar-track"><div class="bar-fill" style="width:32.7%;"></div></div>
           <div class="bench-sub">False-Active: 39.1% &middot; Unsafe Guess: 50.0%</div>
         </div>
         <div class="bench-row">
-          <div class="bench-head"><span>BM25 Sparse RAG</span><span>17/55 (30.9%)</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:30.9%;"></div></div>
+          <div class="bench-head"><span>BM25 Keyword Search</span><span class="bench-score">17/55 Gold &middot; 18/67 Comb (26.9%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:26.9%;"></div></div>
           <div class="bench-sub">False-Active: 51.9% &middot; Unsafe Guess: 100.0%</div>
         </div>
         <div class="bench-row">
-          <div class="bench-head"><span>Hybrid RRF (BM25 + TF-IDF)</span><span>15/55 (27.3%)</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:27.3%;"></div></div>
+          <div class="bench-head"><span>Hybrid RRF (BM25 + Vector)</span><span class="bench-score">15/55 Gold &middot; 16/67 Comb (23.9%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:23.9%;"></div></div>
           <div class="bench-sub">False-Active: 55.6% &middot; Unsafe Guess: 100.0%</div>
         </div>
         <div class="bench-row">
-          <div class="bench-head"><span>TF-IDF Cosine Vector RAG</span><span>14/55 (25.4%)</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:25.4%;"></div></div>
+          <div class="bench-head"><span>TF-IDF Cosine Vector RAG</span><span class="bench-score">14/55 Gold &middot; 16/67 Comb (23.9%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:23.9%;"></div></div>
           <div class="bench-sub">False-Active: 77.8% &middot; Unsafe Guess: 100.0%</div>
         </div>
         <div class="bench-row">
-          <div class="bench-head"><span>NIM Dense 4096-D (embed-8b)</span><span>12/55 (21.8%)</span></div>
+          <div class="bench-head"><span>NIM Dense 4096-D Vectors</span><span class="bench-score">12/55 Gold (21.8%)</span></div>
           <div class="bar-track"><div class="bar-fill" style="width:21.8%;"></div></div>
           <div class="bench-sub">False-Active: 74.1% &middot; Unsafe Guess: 100.0%</div>
         </div>
@@ -1102,10 +1812,10 @@
       <details>
         <summary>How Status Verdicts Work (ACTIVE, INCOMPLETE, EXEMPT, UNKNOWN)</summary>
         <div class="legend-grid">
-          <div class="legend-item"><span class="badge badge-ACTIVE">ACTIVE</span><div style="margin-top:6px;"><strong>Action required.</strong> Current FAA directive applies to this engine or part.</div></div>
-          <div class="legend-item"><span class="badge badge-INCOMPLETE">INCOMPLETE</span><div style="margin-top:6px;"><strong>More info needed.</strong> A date or serial number is missing &mdash; never guesses safe.</div></div>
-          <div class="legend-item"><span class="badge badge-EXEMPT">EXEMPT</span><div style="margin-top:6px;"><strong>Not affected.</strong> Your part was made outside the rule&rsquo;s affected dates.</div></div>
-          <div class="legend-item"><span class="badge badge-UNKNOWN">UNKNOWN</span><div style="margin-top:6px;"><strong>Not in these records.</strong> Model or part is outside this piston-engine dataset.</div></div>
+          <div class="legend-item"><span class="badge badge-ACTIVE">ACTIVE</span><div style="margin-top:6px;"><strong>Action required.</strong> Current FAA safety notice applies to this plane, engine, or part.</div></div>
+          <div class="legend-item"><span class="badge badge-INCOMPLETE">INCOMPLETE</span><div style="margin-top:6px;"><strong>Stop — Need one fact.</strong> Missing date or serial number; ClearProp never guesses &ldquo;Safe&rdquo;.</div></div>
+          <div class="legend-item"><span class="badge badge-EXEMPT">EXEMPT</span><div style="margin-top:6px;"><strong>All clear (Not affected).</strong> Part born-on date or serial falls outside the rule&rsquo;s affected batch.</div></div>
+          <div class="legend-item"><span class="badge badge-UNKNOWN">UNKNOWN</span><div style="margin-top:6px;"><strong>Outside piston records.</strong> Engine or part is outside this dataset &mdash; verify official FAA DRS.</div></div>
         </div>
       </details>
       <p class="safety-note">Prototype demonstration only &mdash; not certified FAA airworthiness advice; verify official FAA DRS and Federal Register records before aircraft sign-off.</p>
@@ -1121,6 +1831,10 @@
     let lastEvalState = null;
     let prevAsOf = null;
     let prevActiveSet = null;
+    let audienceMode = 'simple';
+    let currentTourIdx = 0;
+    let currentScenario = 'superseded';
+    let flipTimer = null;
     const SLIDER_MIN_MS = Date.UTC(2005, 0, 1);
     const SLIDER_MAX_MS = Date.UTC(2026, 10, 28);
     const SLIDER_MAX_DAYS = Math.round((SLIDER_MAX_MS - SLIDER_MIN_MS) / 86400000);
@@ -1128,7 +1842,255 @@
 
     if (typeof window !== 'undefined' && window.location && window.location.protocol === 'file:' && typeof document !== 'undefined') {
       const fpb = document.getElementById('fileProtocolBanner');
-      if (fpb) fpb.style.display = 'block';
+      if (fpb && fpb.style) fpb.style.display = 'block';
+    }
+
+    const GLOSSARY_MAP = {
+      ad: 'AD (Airworthiness Directive): A legally mandatory government repair or inspection notice for an aircraft part — think of it like a mandatory car safety recall you must follow before flying.',
+      superseded: 'Replaced Rule Chain: When engineers issue an updated fix, the old AD does NOT disappear from files — instead, the new rule adds an official SUPERSEDES arrow so only the latest rule counts.',
+      ship: 'Ship Date vs Install Date: A recall only affects faulty parts made (shipped from the factory) or installed during certain risky months. Older parts made before the defect are safely exempt.',
+      wasm: 'Offline Relate WASM: The entire Neo4j Relate graph database (1.2 MB) runs locally inside your own web browser tab — zero cloud servers, zero API keys, and works even in a disconnected airplane hangar.',
+      signals: 'EASA / CASA / SDR / CADORS: EASA (Europe) and CASA (Australia) publish mirror safety rules; FAA SDR counts real-world engine breakdowns; Canada CADORS tracks serious accidents across 16.41M fleet hours.',
+      provo: 'Tamper-Proof Receipt (SHA-256 PROV-O): A downloadable digital fingerprint proving exactly which safety rules, dates, and records were checked at this minute — ready for maintenance log sign-off.'
+    };
+
+    const TOUR_STEPS = [
+      {
+        chapter: 'chapterTrap',
+        stepIdx: 0,
+        kicker: 'GUIDED MOMENT OF GLORY · STEP 1 OF 6',
+        title: 'Watch standard search pick a dead, outdated rule #1',
+        desc: 'Because newer safety recalls repeat the exact same words ("connecting rod", "LW-13923"), regular keyword/vector search ranks canceled 2024 rule #2024-21-02 first! Look at the right column while ClearProp follows the graph chain to 2026.',
+        tryLabel: 'Run Dead-Rule Trap Comparison',
+        action: () => loadScenario('superseded')
+      },
+      {
+        chapter: 'chapterInspector',
+        stepIdx: 1,
+        kicker: 'GUIDED MOMENT OF GLORY · STEP 2 OF 6',
+        title: 'Type just a plane model (Diamond DA42) to trace hidden engines',
+        desc: 'Most owners know their plane ("Diamond DA42"), not the engine sub-model inside the cowling! ClearProp jumps from Aircraft -> POWERED_BY Engine -> Active Rules & Bulletins automatically across 53 piston airframes.',
+        tryLabel: 'Check Diamond DA42 Multi-Hop',
+        action: () => loadScenario('aircraft')
+      },
+      {
+        chapter: 'chapterGraph',
+        stepIdx: 2,
+        kicker: 'GUIDED MOMENT OF GLORY · STEP 3 OF 6',
+        title: 'Refuse to guess when a key date is missing (Zero Hallucinations)',
+        desc: 'If an owner forgets when a part left the factory, standard AI guesses an unsafe answer 50%-100% of the time. ClearProp stops cleanly with INCOMPLETE, then lets you test both dates live in one click.',
+        tryLabel: 'Test Honest Refusal (Missing Date)',
+        action: () => loadScenario('incomplete')
+      },
+      {
+        chapter: 'chapterTimeMachine',
+        stepIdx: 3,
+        kicker: 'GUIDED MOMENT OF GLORY · STEP 4 OF 6',
+        title: 'Time Machine: Rewind history and watch safety law flip live',
+        desc: 'Compliance changes on exact legal dates. Click "Trigger Live Time-Flip" to rewind back to June 2025 when old rule #2024-21-02 was still binding, then step across April 8, 2026 as #2026-04-11 legally takes over.',
+        tryLabel: 'Animate 2025 -> 2026 Legal Flip',
+        action: () => animateTimeMachineFlip()
+      },
+      {
+        chapter: 'chapterLogbook',
+        stepIdx: 4,
+        kicker: 'GUIDED MOMENT OF GLORY · STEP 5 OF 6',
+        title: 'Translate messy hangar notes & scan a 3-plane fleet offline',
+        desc: 'Mechanics write cramped logbook abbreviations like "Lyc IO-360-L2A, SHIP 2018-06-01". Watch ClearProp decode unstructured text and audit an entire fleet CSV inside your browser with zero data ever leaving your laptop.',
+        tryLabel: 'Parse Sample Log + Audit 3-Plane Fleet',
+        action: () => { loadLogSample('cessna'); loadFleetSample(); }
+      },
+      {
+        chapter: 'chapterProof',
+        stepIdx: 5,
+        kicker: 'GUIDED MOMENT OF GLORY · STEP 6 OF 6',
+        title: 'Global safety radar + 67/67 verified score vs. 5 AI baselines',
+        desc: 'Inspect EASA (Europe) & CASA (Australia) mirrors alongside real-world engine failure rates per 100k flight hours, and verify how ClearProp achieved 67/67 (100.0%) with 0% false alarms and 0% unsafe guesses.',
+        tryLabel: 'Try Hybrid AI Topic Search',
+        action: () => quickFulltext('connecting rod')
+      }
+    ];
+
+    const SCENARIO_STORIES = {
+      superseded: 'Checking part LW-13923 (born Jun 1, 2018) on Nov 28, 2026 — notice normal search puts dead rule #2024-21-02 first, while ClearProp follows SUPERSEDES to #2026-04-11.',
+      aircraft: 'You only typed aircraft "Diamond DA42". ClearProp resolves its Continental / Austro / Lycoming engine linkage automatically and prioritizes Before Further Flight rules first.',
+      incomplete: 'Checking part LW-13923 WITHOUT a factory born-on date: ClearProp refuses to guess "Safe" and shows exactly what single date resolves the check.',
+      exempt: 'Same part LW-13923, but made Jan 1, 2005 before the faulty factory shipping window. ClearProp proves it is safely Exempt.',
+      serial: 'Checking muffler part A1754001-23 without its serial number: exact serial ranges decide safety, so ClearProp prompts for the serial number.',
+      unknown: 'Checking a turbine engine (Pratt & Whitney PT6A-114A) outside piston-engine scope: ClearProp clearly states "Outside Records" instead of staying silent.'
+    };
+
+    function setAudienceMode(mode) {
+      audienceMode = mode === 'pro' ? 'pro' : 'simple';
+      const sBtn = document.getElementById('modeSimpleBtn');
+      const pBtn = document.getElementById('modeProBtn');
+      if (sBtn && sBtn.classList) sBtn.classList.toggle('active', audienceMode === 'simple');
+      if (pBtn && pBtn.classList) pBtn.classList.toggle('active', audienceMode === 'pro');
+      const applyText = (id, simpleTxt, proTxt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = audienceMode === 'pro' ? proTxt : simpleTxt;
+      };
+      applyText('brandSubTag', 'Airplane Safety Recall Checker · Offline Relate Graph', 'Still-In-Force · Relate by Neo4j (In-Browser WASM 1.6.0)');
+      applyText('lblAircraft', 'Aircraft Model', 'AircraftType');
+      applyText('lblModel', 'Engine Model', 'EngineModel');
+      applyText('lblPart', 'Part Number', 'Part P/N');
+      applyText('lblShip', 'Part Born-On (Ship) Date', 'MFG / Ship Date');
+      applyText('lblInstall', 'Install Date', 'Installed Date');
+      applyText('lblSerial', 'Serial Number', 'S/N Range Check');
+      applyText('lblAd', 'Rule # (AD)', 'AD Number');
+      applyText('lblAsOf', 'As-Of Date', 'Temporal AS-OF');
+      applyText('verdictKicker', 'ClearProp Official Graph Answer', 'Relate Temporal-Provenance Engine');
+      applyText('verdictHeading', 'Verified Safety Verdict & Rule Family Tree', 'Verified AD Applicability & Supersession Chain');
+      applyText('trapKicker', 'Why Standard AI & Search Fail', 'Flat Baseline Comparison');
+      applyText('authKicker', 'Global Watchtower (Europe & Australia + Fleet Reports)', 'EASA / CASA Mirrors & Telemetry');
+      applyText('authHeading', 'Europe (EASA), Australia (CASA) & Breakdown Rates', 'EASA, CASA & Field Failure Signals');
+      applyText('radarKicker', 'Early Warning Radar (16.41M Flight Hours Tracked)', 'Pre-AD Signal Radar & GA Survey');
+      applyText('radarHeading', 'Fleet Health Pulse & Defect Watch', 'Pre-AD Signal Radar & 2025 GA Survey');
+      const wb = document.getElementById('wasmBadge');
+      if (wb && wb.dataset && wb.dataset.bootMs) {
+        wb.textContent = `${audienceMode === 'pro' ? 'Relate WASM' : 'Offline Ready'} · ${wb.dataset.bootMs}ms`;
+      }
+      runQuery();
+    }
+
+    function toggleGlossary(term) {
+      const box = document.getElementById('glossaryAnswer');
+      const chips = document.querySelectorAll ? document.querySelectorAll('#glossaryChips .decoder-chip') : [];
+      if (!box) return;
+      const already = box.dataset && box.dataset.term === term && box.classList.contains('open');
+      for (const c of chips) {
+        if (c.classList && c.dataset) c.classList.toggle('active', !already && c.dataset.term === term);
+      }
+      if (already) {
+        box.classList.remove('open');
+        box.textContent = '';
+        return;
+      }
+      box.dataset.term = term;
+      box.textContent = GLOSSARY_MAP[term] || '';
+      box.classList.add('open');
+    }
+
+    function clearSpotlights() {
+      const els = document.querySelectorAll ? document.querySelectorAll('.is-spotlighted') : [];
+      for (const el of els) {
+        if (el.classList) el.classList.remove('is-spotlighted');
+      }
+    }
+
+    function updateTourBanner() {
+      const step = TOUR_STEPS[currentTourIdx] || TOUR_STEPS[0];
+      const kickerEl = document.getElementById('tourKicker');
+      const titleEl = document.getElementById('tourTitle');
+      const descEl = document.getElementById('tourDesc');
+      const tryEl = document.getElementById('tourTryBtn');
+      if (kickerEl) kickerEl.textContent = step.kicker;
+      if (titleEl) titleEl.textContent = step.title;
+      if (descEl) descEl.textContent = step.desc;
+      if (tryEl) tryEl.textContent = step.tryLabel;
+
+      const pills = document.querySelectorAll ? document.querySelectorAll('.journey-step') : [];
+      for (const p of pills) {
+        const idx = p.dataset ? Number(p.dataset.step) : -1;
+        if (p.classList) p.classList.toggle('active', idx === currentTourIdx);
+        if (typeof p.setAttribute === 'function') {
+          if (idx === currentTourIdx) p.setAttribute('aria-current', 'step');
+          else p.removeAttribute('aria-current');
+        }
+      }
+    }
+
+    function spotlightChapter(id) {
+      clearSpotlights();
+      const target = document.getElementById(id);
+      if (target) {
+        if (target.classList) target.classList.add('is-spotlighted');
+        if (typeof target.scrollIntoView === 'function') {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }
+
+    function startGuidedTour(idx = 0) {
+      const banner = document.getElementById('tourBanner');
+      if (banner && banner.classList) banner.classList.remove('hidden');
+      currentTourIdx = Math.max(0, Math.min(TOUR_STEPS.length - 1, idx));
+      updateTourBanner();
+      const step = TOUR_STEPS[currentTourIdx];
+      spotlightChapter(step.chapter);
+    }
+
+    function jumpToChapter(idx) {
+      startGuidedTour(idx);
+    }
+
+    function stepTour(delta) {
+      const next = (currentTourIdx + delta + TOUR_STEPS.length) % TOUR_STEPS.length;
+      startGuidedTour(next);
+    }
+
+    function closeTour() {
+      const banner = document.getElementById('tourBanner');
+      if (banner && banner.classList) banner.classList.add('hidden');
+      clearSpotlights();
+    }
+
+    function executeTourAction() {
+      const step = TOUR_STEPS[currentTourIdx];
+      if (step && typeof step.action === 'function') step.action();
+    }
+
+    function quickFulltext(term) {
+      const el = document.getElementById('qFulltext');
+      if (el) el.value = term;
+      runFulltextSearch();
+    }
+
+    function animateTimeMachineFlip() {
+      if (flipTimer) clearTimeout(flipTimer);
+      loadScenario('superseded');
+      setAsOfDate('2025-06-01');
+      flipTimer = setTimeout(() => {
+        setAsOfDate('2026-04-08');
+      }, 650);
+    }
+
+    function loadLogSample(kind) {
+      const box = document.getElementById('logbookRawInput');
+      if (!box) return;
+      if (kind === 'missing') {
+        box.value = 'N98PA Piper PA-28, Lyc O-320, P/N A1754001-23';
+      } else {
+        box.value = 'N172SP Cessna 172S, Lyc IO-360-L2A, P/N LW-13923, SHIP 2018-06-01';
+      }
+      parseAndRunLogbook();
+    }
+
+    function loadFleetSample() {
+      const box = document.getElementById('fleetCsvInput');
+      if (!box) return;
+      box.value = 'N172SP, Cessna 172S, Lycoming IO-360-L2A, LW-13923, , 2018-06-01\nN42DA, Diamond DA42, , , ,\nN98PA, , Lycoming O-320, A1754001-23, , ,';
+      runBatchFleetAudit();
+    }
+
+    function clearInspector() {
+      for (const id of ['qAircraft', 'qModel', 'qPart', 'qAd', 'qShipDate', 'qDate', 'qSerial']) {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      }
+      const asEl = document.getElementById('qAsOf');
+      if (asEl) asEl.value = '2026-11-28';
+      const btns = document.querySelectorAll ? document.querySelectorAll('#scenarioButtons button') : [];
+      for (const b of btns) if (b.classList) b.classList.remove('primary');
+      runQuery();
+    }
+
+    function testIncompleteResolution(shipDate, serialNumber) {
+      const sd = document.getElementById('qShipDate');
+      const sr = document.getElementById('qSerial');
+      if (shipDate && sd) sd.value = shipDate;
+      if (serialNumber && sr) sr.value = serialNumber;
+      runQuery();
     }
 
     function formatHumanDate(iso) {
@@ -1195,6 +2157,16 @@
       const sl = document.getElementById('asOfSlider');
       const lbl = document.getElementById('sliderDateLabel');
       if (lbl) lbl.textContent = iso;
+      const presetBtns = document.querySelectorAll ? document.querySelectorAll('.tm-presets .preset-btn') : [];
+      for (const b of presetBtns) {
+        if (b.classList) b.classList.toggle('active', (b.textContent || '').startsWith(iso));
+      }
+      const tmNote = document.getElementById('tmStatusNote');
+      if (tmNote && isValidIsoDate(iso)) {
+        if (iso < '2018-01-01') tmNote.innerHTML = `<strong>As of ${esc(iso)}:</strong> Historical baseline before the LW-13923 connecting-rod directives took effect.`;
+        else if (iso < '2026-04-08') tmNote.innerHTML = `<strong>As of ${esc(iso)}:</strong> Before Apr 8, 2026 &mdash; previous rule #2024-21-02 (or its predecessors) bound operations at this date.`;
+        else tmNote.innerHTML = `<strong>As of ${esc(iso)}:</strong> Current FAA Rule #2026-04-11 is legally in force and supersedes outdated #2024-21-02.`;
+      }
       if (!sl || !isValidIsoDate(iso)) return;
       const [y, m, d] = iso.split('-').map(n => parseInt(n, 10));
       const ms = Date.UTC(y, m - 1, d);
@@ -1231,8 +2203,10 @@
             wasmReady = true;
             const wb = document.getElementById('wasmBadge');
             if (wb) {
-              wb.textContent = `Relate WASM · ${msg.bootMs}ms`;
-              wb.classList.remove('booting');
+              const label = audienceMode === 'pro' ? 'Relate WASM' : 'Offline Ready';
+              wb.textContent = `${label} · ${msg.bootMs}ms`;
+              wb.dataset.bootMs = String(msg.bootMs);
+              if (wb.classList) wb.classList.remove('booting');
             }
             runQuery();
           } else if (msg.type === 'result') {
@@ -1258,25 +2232,30 @@
       }
     }
 
-    fetch('./graph_seed.json')
-      .then(r => r.json())
-      .then(d => {
-        SEED = d;
-        populatePickers(d);
-        const inCorpus = (d.ads || []).filter(a => a.in_corpus !== false).length;
-        const easaOnly = (d.easa || []).filter(e => (e.agency || 'EASA') === 'EASA').length;
-        const casaOnly = (d.easa || []).filter(e => e.agency === 'CASA').length;
-        document.getElementById('corpusStatus').textContent =
-          `${inCorpus} FAA + ${easaOnly} EASA + ${casaOnly} CASA · ${d.supersedes.length} links`;
-        renderRadarPanel();
-        bootWasmWorker(d);
-        loadScenario('superseded');
-      })
-      .catch(err => {
-        document.getElementById('corpusStatus').textContent = 'Run make graph (' + err.message + ')';
-      });
+    if (typeof fetch === 'function') {
+      fetch('./graph_seed.json')
+        .then(r => r.json())
+        .then(d => {
+          SEED = d;
+          populatePickers(d);
+          const inCorpus = (d.ads || []).filter(a => a.in_corpus !== false).length;
+          const easaOnly = (d.easa || []).filter(e => (e.agency || 'EASA') === 'EASA').length;
+          const casaOnly = (d.easa || []).filter(e => e.agency === 'CASA').length;
+          const cs = document.getElementById('corpusStatus');
+          if (cs) cs.textContent = `${inCorpus} FAA + ${easaOnly} EASA + ${casaOnly} CASA · ${d.supersedes.length} links`;
+          renderRadarPanel();
+          bootWasmWorker(d);
+          loadScenario('superseded');
+          updateTourBanner();
+        })
+        .catch(err => {
+          const cs = document.getElementById('corpusStatus');
+          if (cs) cs.textContent = 'Run make graph (' + (err && err.message ? err.message : 'offline') + ')';
+        });
+    }
 
     function loadScenario(name) {
+      currentScenario = name;
       const ac = document.getElementById('qAircraft');
       const m = document.getElementById('qModel');
       const p = document.getElementById('qPart');
@@ -1304,6 +2283,8 @@
         if (b.classList) b.classList.toggle('primary', active);
         if (typeof b.setAttribute === 'function') b.setAttribute('aria-selected', active ? 'true' : 'false');
       }
+      const st = document.getElementById('scenarioStoryText');
+      if (st && SCENARIO_STORIES[name]) st.textContent = SCENARIO_STORIES[name];
       runQuery();
     }
 
@@ -1335,22 +2316,22 @@
       }).filter(x => x.hits > 0).sort((a, b) => b.hits - a.hits || (a.ad.effective < b.ad.effective ? -1 : 1)).slice(0, 4);
 
       if (!scored.length) {
-        return '<div class="trap-alert warn-amber">No keyword matches in local records. Flat search cannot tell whether a rule exists outside this corpus.</div>';
+        return '<div class="trap-alert warn-amber">No keyword matches in local records. Flat search cannot tell whether a rule exists outside these records.</div>';
       }
 
       const firstIsSuperseded = (supBy[scored[0].ad.number] || []).some(n => adIndex[n] && adIndex[n].effective <= (asOf || '2026-11-28'));
       const warn = firstIsSuperseded
-        ? `<div class="trap-alert"><strong>Outdated Directive Ranked #1:</strong> Because both directives mention the exact same engine and part words, keyword search puts the replaced rule first.</div>`
-        : `<div class="trap-alert warn-amber"><strong>Date &amp; Serial Blindspot:</strong> Keyword search matches words only and ignores manufacture dates or serial numbers.</div>`;
+        ? `<div class="trap-alert"><strong>Tricked by Repeating Words!</strong> Keyword search puts outdated Rule #${esc(scored[0].ad.number)} at <strong>#1</strong> just because both old &amp; new directives mention the same part words.</div>`
+        : `<div class="trap-alert warn-amber"><strong>Date &amp; Serial Blindspot:</strong> Word matching ignores factory born-on dates and serial numbers completely.</div>`;
 
       return warn + scored.map((x, idx) => {
         const replacedBy = (supBy[x.ad.number] || []).filter(n => adIndex[n] && adIndex[n].effective <= (asOf || '2026-11-28'));
         const tag = replacedBy.length
-          ? `<span class="badge badge-OUTDATED">Replaced by #${esc(replacedBy[0])}</span>`
+          ? `<span class="badge badge-OUTDATED">${audienceMode === 'pro' ? 'SUPERSEDED BY #' + esc(replacedBy[0]) : 'OUTDATED — REPLACED BY #' + esc(replacedBy[0])}</span>`
           : `<span class="badge badge-ACTIVE">Current</span>`;
         return `
           <div class="trap-item">
-            <div class="trap-rank"><span>#${idx + 1} FAA Directive #${esc(x.ad.number)}</span> ${tag}</div>
+            <div class="trap-rank"><span>Search Hit #${idx + 1}: FAA #${esc(x.ad.number)}</span> ${tag}</div>
             <div class="trap-title">${esc(x.ad.title)} &middot; Effective ${esc(formatHumanDate(x.ad.effective))}</div>
           </div>
         `;
@@ -1680,17 +2661,23 @@
           }
           const rules = (SEED.part_rules || []).filter(r => r.ad_number === ad.number && (!part || (r.pn || '').toUpperCase() === part.toUpperCase()));
           let verdict = 'ACTIVE', reason = `AD ${adNumber} is in force as of ${formatHumanDate(asOf)}.`;
+          let missingField = null;
           if (rules.length) {
             const outcomes = rules.map(r => evalRuleCondition(r, installedAt, shippedAt, serialNumber));
             const chosen = outcomes.find(o => o.verdict === 'ACTIVE') || outcomes.find(o => o.verdict === 'INCOMPLETE') || outcomes[0];
             verdict = chosen.verdict;
             reason = chosen.reason;
+            if (verdict === 'INCOMPLETE') {
+              const mr = rules.find(r => r.condition_field);
+              missingField = mr ? mr.condition_field : ad.missing_field_hint || null;
+            }
           } else if (
             (ad.missing_field_hint === 'serial_number' && !serialNumber) ||
             (ad.missing_field_hint === 'installed_at' && !installedAt) ||
             (ad.missing_field_hint === 'shipped_at' && !shippedAt)
           ) {
             verdict = 'INCOMPLETE';
+            missingField = ad.missing_field_hint;
             reason = `Enter ${ad.missing_field_hint} above: FAA Directive #${ad.number} requires this fact before clearing applicability.`;
           }
           const amendedBy = (amendBy[ad.number] || []).filter(n => !adIndex[n] || adIndex[n].effective <= asOf);
@@ -1702,7 +2689,7 @@
             verdict,
             resolvedModel: targetModel,
             resolvedEngines,
-            findings: [{ ad, verdict, reason, provenance: supOf[ad.number] || [], amendedBy, hasGap, boundaries: computeBoundaries(ad, rules) }]
+            findings: [{ ad, verdict, missingField, reason, provenance: supOf[ad.number] || [], amendedBy, hasGap, boundaries: computeBoundaries(ad, rules) }]
           };
         }
 
@@ -1807,17 +2794,24 @@
     }
 
     function plainVerdictSummary(verdict) {
-      if (verdict === 'ACTIVE') return { title: 'Current FAA Directive Applies', sub: 'Review when action is required and open the official Federal Register notice below.' };
-      if (verdict === 'INCOMPLETE') return { title: 'More Facts Required', sub: 'A manufacture date, install date, or serial number is missing — this checker refuses to guess safe.' };
-      if (verdict === 'EXEMPT') return { title: 'Not Affected by Current Directive', sub: 'Your manufacture, installation, or serial data falls outside the rule’s affected window.' };
-      if (verdict === 'SUPERSEDED') return { title: 'Directive Replaced / Superseded', sub: 'This older directive has been replaced or rescinded by a newer FAA rule as of the selected check date.' };
-      return { title: 'Outside These Records', sub: 'This engine or part is not in our piston-engine records — check official FAA DRS directly.' };
+      if (audienceMode === 'pro') {
+        if (verdict === 'ACTIVE') return { title: 'Current FAA Directive Applies', sub: 'Review when action is required and open the official Federal Register notice below.' };
+        if (verdict === 'INCOMPLETE') return { title: 'More Facts Required', sub: 'A manufacture date, install date, or serial number is missing — this checker refuses to guess safe.' };
+        if (verdict === 'EXEMPT') return { title: 'Not Affected by Current Directive', sub: 'Your manufacture, installation, or serial data falls outside the rule’s affected window.' };
+        if (verdict === 'SUPERSEDED') return { title: 'Directive Replaced / Superseded', sub: 'This older directive has been replaced or rescinded by a newer FAA rule as of the selected check date.' };
+        return { title: 'Outside These Records', sub: 'This engine or part is not in our piston-engine records — check official FAA DRS directly.' };
+      }
+      if (verdict === 'ACTIVE') return { title: 'Mandatory Safety Fix Applies — Inspect Before Flight', sub: 'Like an active car safety recall, an official rule is currently in force for this airplane part. Check timing below.' };
+      if (verdict === 'INCOMPLETE') return { title: 'Hold & Check Logbook — ClearProp Refuses to Guess', sub: 'One missing date or serial number separates safe from affected. Add the missing fact below to see the exact verdict flip.' };
+      if (verdict === 'EXEMPT') return { title: 'All Clear for This Part (Safely Exempt)', sub: 'Your factory born-on date or serial number falls outside the risky defect window.' };
+      if (verdict === 'SUPERSEDED') return { title: 'Outdated Rule — Already Replaced by a Newer Order', sub: 'This older notice has been retired by a newer FAA safety order on your chosen date.' };
+      return { title: 'Outside Our Verified Piston-Engine Records', sub: 'We do not guess on unfamiliar engines or parts. Try one of the working piston examples below or verify FAA DRS.' };
     }
 
     function renderChainPills(adNum, provenance) {
       if (!provenance || !provenance.length) return '';
-      const oldNodes = provenance.map(p => `<span class="chain-pill old">${esc(p.replace(/^(SUPERSEDES|RESCINDS|AMENDS)\s+/, 'Directive #'))}</span>`).join('<span style="color:var(--muted);">&rarr;</span>');
-      return `<div class="chain-row">${oldNodes}<span style="color:var(--muted);">replaced by &rarr;</span><span class="chain-pill cur">Directive #${esc(adNum)} (In Force)</span></div>`;
+      const oldNodes = provenance.map(p => `<span class="chain-pill old">${esc(p.replace(/^(SUPERSEDES|RESCINDS|AMENDS)\s+/, 'Old Rule #'))}</span>`).join('<span style="color:var(--muted);">&rarr;</span>');
+      return `<div class="chain-row">${oldNodes}<span style="color:var(--muted);">replaced by &rarr;</span><span class="chain-pill cur">Active Rule #${esc(adNum)} (In Force)</span></div>`;
     }
 
     function truncLabel(s, maxLen) {
@@ -1832,20 +2826,20 @@
         .sort((a, b) => (rank[b.verdict] || 0) - (rank[a.verdict] || 0))[0];
       if (!top) {
         const emptyPal = res.verdict === 'EXEMPT'
-          ? { fill: '#E8F2F8', stroke: '#C2DBE9', ink: '#0F4C75', msg: 'Outside affected window / exempted' }
+          ? { fill: '#E8F2F8', stroke: '#C2DBE9', ink: '#0F4C75', msg: 'Outside affected batch / exempt' }
           : (res.verdict === 'INCOMPLETE'
-            ? { fill: '#FBF4DE', stroke: '#E6CD8B', ink: '#734B00', msg: 'Missing prerequisite fact at check date' }
-            : { fill: '#FDECEE', stroke: '#F0C2C4', ink: '#8E2321', msg: 'No active binding AD at check date' });
+            ? { fill: '#FBF4DE', stroke: '#E6CD8B', ink: '#734B00', msg: 'Missing date or serial — stopped' }
+            : { fill: '#FDECEE', stroke: '#F0C2C4', ink: '#8E2321', msg: 'Outside covered piston records' });
         return `
           <div class="graph-box">
-            <div class="graph-box-head"><span class="kicker">Provenance Subgraph</span><span style="font-size:11.5px;color:var(--muted);">Refusal boundary &mdash; zero active nodes</span></div>
+            <div class="graph-box-head"><span class="kicker">Rule Family Tree</span><span style="font-size:11.5px;color:var(--muted);">Clear boundary &mdash; zero guesswork</span></div>
             <svg viewBox="0 0 700 100" width="700" height="100" preserveAspectRatio="xMidYMid meet" role="img" aria-label="No active nodes" style="width:100%;height:auto;display:block;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;">
               <rect x="16" y="22" width="230" height="54" rx="10" fill="${emptyPal.fill}" stroke="${emptyPal.stroke}" stroke-width="1.4"/>
-              <text x="131" y="43" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="${emptyPal.ink}" font-weight="700">QUERY SCOPE</text>
+              <text x="131" y="43" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="${emptyPal.ink}" font-weight="700">WHAT YOU CHECKED</text>
               <text x="131" y="63" text-anchor="middle" font-size="12" font-weight="600" fill="${emptyPal.ink}">${esc(truncLabel(aircraft || model || part || 'Empty', 26))}</text>
               <line x1="246" y1="49" x2="414" y2="49" stroke="#C8C4B8" stroke-width="1.8" stroke-dasharray="5 4"/>
               <rect x="278" y="37" width="104" height="22" rx="6" fill="#F7F6F2" stroke="#E3E1DA"/>
-              <text x="330" y="52" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#525A65" font-weight="600">NO BINDING AD</text>
+              <text x="330" y="52" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#525A65" font-weight="600">NO BINDING RULE</text>
               <rect x="414" y="22" width="270" height="54" rx="10" fill="#FFFFFF" stroke="#E3E1DA" stroke-width="1.4"/>
               <text x="549" y="43" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="${emptyPal.ink}" font-weight="700">${esc(res.verdict)}</text>
               <text x="549" y="63" text-anchor="middle" font-size="12" fill="#525A65">${esc(emptyPal.msg)}</text>
@@ -1878,39 +2872,62 @@
       let xAc = null;
       if (acLabel) {
         xAc = xCur;
-        nodes.push({ x: xAc, y: 24, w: nodeW, label: 'AircraftType', sub: truncLabel(acLabel, 22), fill: '#E8F2F8', stroke: '#C2DBE9', ink: '#0F4C75', detail: `Airframe ${acLabel} -> POWERED_BY -> ${engLabel}` });
+        nodes.push({
+          x: xAc, y: 24, w: nodeW,
+          label: audienceMode === 'pro' ? 'AircraftType' : '1. Airplane',
+          sub: truncLabel(acLabel, 22),
+          fill: '#E8F2F8', stroke: '#C2DBE9', ink: '#0F4C75',
+          plain: `Plane model "${acLabel}" automatically maps to engine "${engLabel}".`,
+          detail: `Airframe ${acLabel} -> POWERED_BY -> ${engLabel}`
+        });
         xCur += nodeW + gapX;
       }
 
       const xEng = xCur;
-      nodes.push({ x: xEng, y: 24, w: nodeW, label: 'EngineModel', sub: truncLabel(engLabel, 25), fill: '#FFFFFF', stroke: '#002B43', ink: '#002B43', detail: `Engine scope: ${explicitEng || adModels.slice(0, 8).join(', ')}` });
+      nodes.push({
+        x: xEng, y: 24, w: nodeW,
+        label: audienceMode === 'pro' ? 'EngineModel' : (acLabel ? '2. Engine Inside' : '1. Engine Scope'),
+        sub: truncLabel(engLabel, 25),
+        fill: '#FFFFFF', stroke: '#002B43', ink: '#002B43',
+        plain: `ClearProp checked rules connected to engine scope: ${explicitEng || adModels.slice(0, 4).join(', ')}.`,
+        detail: `Engine scope: ${explicitEng || adModels.slice(0, 8).join(', ')}`
+      });
       xCur += nodeW + gapX;
 
       const xAd = xCur;
       const adPal = nodeVerdict === 'ACTIVE'
-        ? { fill: '#EAF4EC', stroke: '#1B5427', ink: '#1B5427' }
+        ? { fill: '#EAF4EC', stroke: '#155123', ink: '#155123' }
         : (nodeVerdict === 'INCOMPLETE'
-          ? { fill: '#FBF4DE', stroke: '#734B00', ink: '#734B00' }
+          ? { fill: '#FBF4DE', stroke: '#6D4600', ink: '#6D4600' }
           : (nodeVerdict === 'SUPERSEDED'
-            ? { fill: '#FDECEE', stroke: '#8E2321', ink: '#8E2321' }
+            ? { fill: '#FDECEE', stroke: '#8C1F1D', ink: '#8C1F1D' }
             : { fill: '#E8F2F8', stroke: '#0F4C75', ink: '#0F4C75' }));
-      nodes.push({ x: xAd, y: 24, w: nodeW, label: `AD (${nodeVerdict})`, sub: ad.number, fill: adPal.fill, stroke: adPal.stroke, ink: adPal.ink, detail: `${ad.number} (${nodeVerdict}) | Eff ${ad.effective} | ${ad.title}` });
+      nodes.push({
+        x: xAd, y: 24, w: nodeW,
+        label: `AD (${nodeVerdict})`,
+        sub: ad.number,
+        fill: adPal.fill, stroke: adPal.stroke, ink: adPal.ink,
+        plain: `Official safety order ${ad.number} (${ad.title}) has status ${nodeVerdict} as of your check date.`,
+        detail: `${ad.number} (${nodeVerdict}) | Eff ${ad.effective} | ${ad.title}`
+      });
       xCur += nodeW + gapX;
 
       const xTail = xCur;
       const yPart = 128;
       nodes.push({
         x: xTail, y: 24, w: nodeW,
-        label: sb ? 'ServiceBulletin' : 'Direct AD',
+        label: sb ? (audienceMode === 'pro' ? 'ServiceBulletin' : 'Factory Guide') : 'Direct Rule',
         sub: truncLabel(sb || 'No Separate SB', 24),
         fill: '#FFFFFF', stroke: sb ? '#002B43' : '#C8C4B8', ink: sb ? '#002B43' : '#525A65',
+        plain: sb ? `Mechanics follow factory Service Bulletin ${sb} to perform the inspection.` : `Safety order ${ad.number} gives step-by-step instructions directly.`,
         detail: sb ? `Mandated SB: ${sb}` : `AD ${ad.number} mandates compliance directly without a separate Service Bulletin.`
       });
       nodes.push({
         x: xTail, y: yPart, w: nodeW,
-        label: targetPart ? 'Part / P/N' : 'Engine Scope',
+        label: targetPart ? (audienceMode === 'pro' ? 'Part / P/N' : 'Specific Part') : 'Engine Scope',
         sub: truncLabel(targetPart || 'All Affected Models', 24),
         fill: '#FFFFFF', stroke: '#E3E1DA', ink: '#002B43',
+        plain: targetPart ? `Targets part number ${targetPart}. Dates/serials verify if yours came from the affected batch.` : `Covers all listed engine models unless exempted below.`,
         detail: targetPart ? `Target P/N: ${targetPart}` : `Applies across listed engine models (${adModels.slice(0, 4).join(', ') || 'see AD'})`
       });
 
@@ -1920,12 +2937,13 @@
         const isOldStub = !adIdxMap[oldNum] || adIdxMap[oldNum].in_corpus === false;
         nodes.push({
           x: xAd, y: yPart, w: nodeW,
-          label: isSupBy ? 'SUPERSEDED BY' : (isOldStub ? 'STUB (PRE-1994 GAP)' : 'SUPERSEDED'),
+          label: isSupBy ? 'SUPERSEDED BY' : (isOldStub ? 'LEGACY STUB' : 'REPLACED OLD RULE'),
           sub: oldNum,
           fill: isSupBy ? '#EAF4EC' : (isOldStub ? '#FBF4DE' : '#FDECEE'),
-          stroke: isSupBy ? '#1B5427' : (isOldStub ? '#734B00' : '#F0C2C4'),
-          ink: isSupBy ? '#1B5427' : (isOldStub ? '#734B00' : '#8E2321'),
+          stroke: isSupBy ? '#155123' : (isOldStub ? '#6D4600' : '#ECC0C2'),
+          ink: isSupBy ? '#155123' : (isOldStub ? '#6D4600' : '#8C1F1D'),
           dashed: isOldStub,
+          plain: isSupBy ? `Good news: older notice ${ad.number} was replaced by newer rule ${oldNum}.` : `Old rule ${oldNum} is retired! Standard AI mistakes it for current, but ClearProp excludes it.`,
           detail: isSupBy ? `Superseded by newer AD ${oldNum}` : (isOldStub ? `Unparsed pre-1994 stub ${oldNum} — verify FAA DRS archive` : `Replaced AD ${oldNum} — excluded from active compliance`)
         });
       }
@@ -1935,39 +2953,43 @@
       const midY = 24 + nodeH / 2;
 
       const hArrows = [];
-      if (xAc !== null) hArrows.push({ x1: xAc + nodeW, y1: midY, x2: xEng, y2: midY, lbl: 'POWERED_BY' });
-      hArrows.push({ x1: xEng + nodeW, y1: midY, x2: xAd, y2: midY, lbl: 'APPLIES_TO' });
-      hArrows.push({ x1: xAd + nodeW, y1: midY, x2: xTail, y2: midY, lbl: sb ? 'MANDATES' : 'APPLICABILITY' });
+      if (xAc !== null) hArrows.push({ x1: xAc + nodeW, y1: midY, x2: xEng, y2: midY, lbl: audienceMode === 'pro' ? 'POWERED_BY' : 'USES ENGINE' });
+      hArrows.push({ x1: xEng + nodeW, y1: midY, x2: xAd, y2: midY, lbl: audienceMode === 'pro' ? 'APPLIES_TO' : 'GOVERNED BY' });
+      hArrows.push({ x1: xAd + nodeW, y1: midY, x2: xTail, y2: midY, lbl: sb ? (audienceMode === 'pro' ? 'MANDATES' : 'HOW TO FIX') : 'SCOPE' });
 
       const vArrows = [];
-      vArrows.push({ x: xTail + nodeW / 2, y1: 24 + nodeH, y2: yPart, lbl: 'CALLS_OUT' });
-      if (oldNum) vArrows.push({ x: xAd + nodeW / 2, y1: 24 + nodeH, y2: yPart, lbl: nodeVerdict === 'SUPERSEDED' ? 'REPLACED_BY' : 'SUPERSEDES' });
+      vArrows.push({ x: xTail + nodeW / 2, y1: 24 + nodeH, y2: yPart, lbl: audienceMode === 'pro' ? 'CALLS_OUT' : 'PART AFFECTED' });
+      if (oldNum) vArrows.push({ x: xAd + nodeW / 2, y1: 24 + nodeH, y2: yPart, lbl: nodeVerdict === 'SUPERSEDED' ? 'REPLACED_BY' : (audienceMode === 'pro' ? 'SUPERSEDES' : 'REPLACED') });
 
       const svgArrows = [
         ...hArrows.map(ar => {
           const cx = (ar.x1 + ar.x2) / 2;
-          const pw = Math.max(66, ar.lbl.length * 7.2 + 12);
+          const pw = Math.max(66, ar.lbl.length * 7.0 + 12);
           return `
             <line x1="${ar.x1}" y1="${ar.y1}" x2="${ar.x2 - 6}" y2="${ar.y2}" stroke="#002B43" stroke-width="1.5"/>
             <polygon points="${ar.x2},${ar.y2} ${ar.x2 - 8},${ar.y2 - 4} ${ar.x2 - 8},${ar.y2 + 4}" fill="#002B43"/>
             <rect x="${cx - pw / 2}" y="${ar.y1 - 24}" width="${pw}" height="18" rx="5" fill="#F7F6F2"/>
-            <text x="${cx}" y="${ar.y1 - 11}" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="600" fill="#525A65">${esc(ar.lbl)}</text>
+            <text x="${cx}" y="${ar.y1 - 11}" text-anchor="middle" font-size="10.5" font-family="ui-monospace,Menlo,monospace" font-weight="600" fill="#4A525D">${esc(ar.lbl)}</text>
           `;
         }),
         ...vArrows.map(ar => {
           const cy = (ar.y1 + ar.y2) / 2;
-          const pw = Math.max(70, ar.lbl.length * 7.2 + 12);
+          const pw = Math.max(70, ar.lbl.length * 7.0 + 12);
           return `
             <line x1="${ar.x}" y1="${ar.y1}" x2="${ar.x}" y2="${ar.y2 - 6}" stroke="#002B43" stroke-width="1.5"/>
             <polygon points="${ar.x},${ar.y2} ${ar.x - 4},${ar.y2 - 8} ${ar.x + 4},${ar.y2 - 8}" fill="#002B43"/>
             <rect x="${ar.x - pw / 2}" y="${cy - 10}" width="${pw}" height="20" rx="5" fill="#F7F6F2" stroke="#E3E1DA" stroke-width="0.8"/>
-            <text x="${ar.x}" y="${cy + 4}" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="600" fill="#525A65">${esc(ar.lbl)}</text>
+            <text x="${ar.x}" y="${cy + 4}" text-anchor="middle" font-size="10.5" font-family="ui-monospace,Menlo,monospace" font-weight="600" fill="#4A525D">${esc(ar.lbl)}</text>
           `;
         })
       ].join('');
 
+      const storyChips = nodes.map((nd, i) => `
+        <button type="button" class="story-node-btn ${nd.sub === ad.number ? 'active' : ''}" data-idx="${i}" data-plain="${esc(nd.plain)}" data-detail="${esc(nd.detail)}" onclick="selectGraphStoryNode(${i})">${esc(nd.label)}: ${esc(truncLabel(nd.sub, 16))}</button>
+      `).join('');
+
       const svgNodes = nodes.map((nd, i) => `
-        <g class="svg-node" role="button" tabindex="0" data-idx="${i}" data-detail="${esc(nd.detail)}" aria-label="${esc(nd.label)}: ${esc(nd.sub)}">
+        <g class="svg-node ${nd.sub === ad.number ? 'is-selected' : ''}" role="button" tabindex="0" data-idx="${i}" data-plain="${esc(nd.plain)}" data-detail="${esc(nd.detail)}" aria-label="${esc(nd.label)}: ${esc(nd.sub)}">
           <rect x="${nd.x}" y="${nd.y}" width="${nd.w}" height="${nodeH}" rx="10" fill="${nd.fill}" stroke="${nd.stroke}" stroke-width="1.5" ${nd.dashed ? 'stroke-dasharray="4 4"' : ''}/>
           <text x="${nd.x + nd.w / 2}" y="${nd.y + 21}" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="700" fill="${nd.ink}">${esc(nd.label)}</text>
           <text x="${nd.x + nd.w / 2}" y="${nd.y + 40}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#161A1E">${esc(nd.sub)}</text>
@@ -1976,21 +2998,43 @@
 
       return `
         <div class="graph-box">
-          <div class="graph-box-head"><span class="kicker">Interactive Provenance Subgraph</span><span style="font-size:11.5px;color:var(--muted);">Click or focus any node &middot; Scroll horizontally on narrow screens</span></div>
+          <div class="graph-box-head"><span class="kicker">${audienceMode === 'pro' ? 'Interactive Provenance Subgraph' : 'Interactive Rule Family Tree'}</span><span style="font-size:11.5px;color:var(--muted);">Click any step or box to translate <span class="mobile-scroll-cue">&middot; Swipe chart &rarr;</span></span></div>
+          <div class="story-steps-row">${storyChips}</div>
           <div class="svg-scroll">
             <svg viewBox="0 0 ${viewW} ${viewH}" width="${viewW}" height="${viewH}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Directive provenance subgraph" style="width:100%;height:auto;display:block;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;">
               ${svgNodes}
               ${svgArrows}
             </svg>
           </div>
-          <div id="nodeInspector" class="node-inspector">Selected: ${esc(ad.number)} (${esc(nodeVerdict)}) &mdash; ${esc(ad.title)}</div>
+          <div id="nodeInspector" class="node-inspector">
+            <div id="nodePlainText"><strong>Plain English:</strong> Official safety order ${esc(ad.number)} (${esc(ad.title)}) carries status <strong>${esc(nodeVerdict)}</strong> on your chosen date.</div>
+            <div id="nodeMonoText" class="node-inspector-mono">Pro Spec: ${esc(ad.number)} (${esc(nodeVerdict)}) | Eff ${esc(ad.effective)}</div>
+          </div>
         </div>
       `;
     }
 
-    function inspectGraphNode(_idx, detailText) {
-      const el = document.getElementById('nodeInspector');
-      if (el) el.textContent = detailText;
+    function selectGraphStoryNode(idx) {
+      const pane = document.getElementById('graphPane');
+      if (!pane || !pane.querySelectorAll) return;
+      const gNodes = pane.querySelectorAll('.svg-node');
+      const chips = pane.querySelectorAll('.story-node-btn');
+      let plain = '', detail = '';
+      for (const n of gNodes) {
+        const match = String(n.dataset && n.dataset.idx) === String(idx);
+        if (n.classList) n.classList.toggle('is-selected', match);
+        if (match && n.dataset) {
+          plain = n.dataset.plain || '';
+          detail = n.dataset.detail || '';
+        }
+      }
+      for (const c of chips) {
+        if (c.classList && c.dataset) c.classList.toggle('active', String(c.dataset.idx) === String(idx));
+      }
+      const pEl = document.getElementById('nodePlainText');
+      const mEl = document.getElementById('nodeMonoText');
+      if (pEl && plain) pEl.innerHTML = `<strong>Plain English:</strong> ${esc(plain)}`;
+      if (mEl && detail) mEl.textContent = `Pro Spec: ${detail}`;
     }
 
     (function attachGraphDelegation() {
@@ -1998,16 +3042,16 @@
       if (!pane || typeof pane.addEventListener !== 'function') return;
       pane.addEventListener('click', (ev) => {
         const node = ev.target && ev.target.closest ? ev.target.closest('.svg-node') : null;
-        if (node && node.dataset && node.dataset.detail) {
-          inspectGraphNode(node.dataset.idx, node.dataset.detail);
+        if (node && node.dataset && node.dataset.idx !== undefined) {
+          selectGraphStoryNode(node.dataset.idx);
         }
       });
       pane.addEventListener('keydown', (ev) => {
         if (ev.key !== 'Enter' && ev.key !== ' ') return;
         const node = ev.target && ev.target.closest ? ev.target.closest('.svg-node') : null;
-        if (node && node.dataset && node.dataset.detail) {
+        if (node && node.dataset && node.dataset.idx !== undefined) {
           ev.preventDefault();
-          inspectGraphNode(node.dataset.idx, node.dataset.detail);
+          selectGraphStoryNode(node.dataset.idx);
         }
       });
     })();
@@ -2055,17 +3099,22 @@
       if (!pane) return;
       const t = telemetry || {};
       const adPartSdr = Math.max(t.part_sdr_count || 0, t.ad_sdr_count || 0);
+      const lblSdr = audienceMode === 'pro' ? 'FAA SDR Reports' : 'Engine Breakdown Reports';
+      const lblAcc = audienceMode === 'pro' ? 'CADORS Acc / Fatal' : 'Serious Accidents / Fatal';
+      const lblRate = audienceMode === 'pro' ? 'SDR / 100k Fleet Hrs' : 'Trouble Rate / 100k Hrs';
+      const lblCad = audienceMode === 'pro' ? 'TC CADORS Rows' : 'Canada Incident Logs';
+      const lblPart = audienceMode === 'pro' ? 'AD / Part SDRs' : 'Part-Specific Failures';
       let html = `
         <div class="telemetry-grid">
-          <div class="metric-cell"><div class="metric-val">${esc(t.model_sdr_count || 0)}</div><div class="metric-lbl">FAA SDR Reports</div></div>
-          <div class="metric-cell"><div class="metric-val">${esc(t.model_cadors_accidents || 0)} / ${esc(t.model_cadors_fatalities || 0)}</div><div class="metric-lbl">CADORS Acc / Fatal</div></div>
-          <div class="metric-cell"><div class="metric-val">${esc(Number(t.sdr_per_100k_fleet_hours || 0).toFixed(2))}</div><div class="metric-lbl">SDR / 100k Fleet Hrs</div></div>
-          <div class="metric-cell"><div class="metric-val">${esc(t.model_cadors_count || 0)}</div><div class="metric-lbl">TC CADORS Rows</div></div>
-          <div class="metric-cell"><div class="metric-val">${esc(adPartSdr)}</div><div class="metric-lbl">AD / Part SDRs</div></div>
+          <div class="metric-cell"><div class="metric-val">${esc(t.model_sdr_count || 0)}</div><div class="metric-lbl">${lblSdr}</div></div>
+          <div class="metric-cell"><div class="metric-val">${esc(t.model_cadors_accidents || 0)} / ${esc(t.model_cadors_fatalities || 0)}</div><div class="metric-lbl">${lblAcc}</div></div>
+          <div class="metric-cell"><div class="metric-val">${esc(Number(t.sdr_per_100k_fleet_hours || 0).toFixed(2))}</div><div class="metric-lbl">${lblRate}</div></div>
+          <div class="metric-cell"><div class="metric-val">${esc(t.model_cadors_count || 0)}</div><div class="metric-lbl">${lblCad}</div></div>
+          <div class="metric-cell"><div class="metric-val">${esc(adPartSdr)}</div><div class="metric-lbl">${lblPart}</div></div>
         </div>
       `;
       if (!easaList || !easaList.length) {
-        html += `<div style="font-size:12.5px;color:var(--muted);">No mirrored EASA or CASA AD/SIB records for this specific query scope.</div>`;
+        html += `<div style="font-size:12.5px;color:var(--muted);">No mirrored Europe (EASA) or Australia (CASA) directives for this narrow query. Try Diamond DA42 to inspect 10+ cross-border mirrors.</div>`;
       } else {
         html += easaList.map(e => {
           const agency = e.agency || 'EASA';
@@ -2075,7 +3124,7 @@
               <div class="trap-rank">
                 <span class="badge ${badgeCls}">${esc(agency)} ${esc(e.kind || 'AD')}</span>
                 <span>${esc(e.ad_number)}</span>
-                ${e.mirrors_faa ? `<span style="font-size:11px;color:var(--muted);">mirrors FAA ${esc(e.mirrors_faa)}</span>` : ''}
+                ${e.mirrors_faa ? `<span style="font-size:11px;color:var(--muted);">matches US rule ${esc(e.mirrors_faa)}</span>` : ''}
               </div>
               <div class="trap-title">${esc(e.subject || '')}${e.effective ? ' &middot; ' + esc(formatHumanDate(e.effective)) : ''}</div>
             </div>
@@ -2085,26 +3134,37 @@
       pane.innerHTML = html;
     }
 
+    function inspectSignalEngine(modelName) {
+      const ac = document.getElementById('qAircraft');
+      const m = document.getElementById('qModel');
+      const p = document.getElementById('qPart');
+      if (ac) ac.value = '';
+      if (p) p.value = '';
+      if (m) m.value = modelName;
+      runQuery();
+      spotlightChapter('chapterGraph');
+    }
+
     function renderRadarPanel() {
       const pane = document.getElementById('radarPane');
       if (!pane) return;
-      const clusters = (SEED.pre_ad_signal_clusters || []).slice(0, 6);
+      const clusters = (SEED.pre_ad_signal_clusters || []).slice(0, 5);
       const ga = SEED.ga_survey_2025 || {};
       const hoursM = ga.total_piston_flight_hours ? (ga.total_piston_flight_hours / 1e6).toFixed(2) + 'M' : '16.41M';
       const activeK = ga.total_piston_active_aircraft ? Math.round(ga.total_piston_active_aircraft / 1000) + 'k' : '142k';
       if (!clusters.length) {
-        pane.innerHTML = `<div style="font-size:12.5px;color:var(--muted);">Baseline: ${esc(hoursM)} annual US piston flight hours across ${esc(activeK)} active piston aircraft (FAA 2025 GA Survey).</div>`;
+        pane.innerHTML = `<div style="font-size:12.5px;color:var(--muted);">Baseline: ${esc(hoursM)} annual US piston flight hours across ${esc(activeK)} active aircraft.</div>`;
         return;
       }
       pane.innerHTML = `
-        <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:8px;">FAA 2025 GA Survey Baseline: ${esc(hoursM)} Piston Hrs &middot; ${esc(activeK)} Active Aircraft</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:8px;">FAA 2025 GA Survey: ${esc(hoursM)} Piston Hrs &middot; ${esc(activeK)} Aircraft (Click any engine to inspect)</div>
         ${clusters.map(c => `
           <div class="trap-item">
             <div class="trap-rank">
-              <span>${esc(c.model)}</span>
-              <span class="badge ${c.signal_flag === 'PRE_AD_WATCH' ? 'badge-INCOMPLETE' : 'badge-EXEMPT'}">${esc(c.signal_flag || 'CORROBORATED')}</span>
+              <button type="button" class="btn-subtle" style="padding:3px 9px;font-size:11.5px;" onclick="inspectSignalEngine('${esc(c.model)}')">${esc(c.model)}</button>
+              <span class="badge ${c.signal_flag === 'PRE_AD_WATCH' ? 'badge-INCOMPLETE' : 'badge-EXEMPT'}">${esc(c.signal_flag === 'PRE_AD_WATCH' ? 'EARLY WATCH' : 'MONITORED')}</span>
             </div>
-            <div class="trap-title">SDR ${esc(c.sdr_count)} (${esc(c.sdr_per_100k_fleet_hours)}/100k hr) &middot; CADORS ${esc(c.cadors_accidents)} acc / ${esc(c.cadors_fatalities)} fatal</div>
+            <div class="trap-title">${esc(c.sdr_count)} breakdown reports (${esc(c.sdr_per_100k_fleet_hours)}/100k hrs) &middot; ${esc(c.cadors_accidents)} acc / ${esc(c.cadors_fatalities)} fatal</div>
           </div>
         `).join('')}
       `;
@@ -2142,6 +3202,19 @@
       setVal('qShipDate', p.shippedAt);
       setVal('qDate', p.installedAt);
       setVal('qSerial', p.serial);
+      const pillsEl = document.getElementById('parsedLogPills');
+      if (pillsEl) {
+        const items = [
+          p.tail ? `Tail: ${p.tail}` : '',
+          p.aircraft ? `Plane: ${p.aircraft}` : '',
+          p.model ? `Engine: ${p.model}` : '',
+          p.part ? `Part: ${p.part}` : '',
+          p.shippedAt ? `Born: ${p.shippedAt}` : '',
+          p.installedAt ? `Installed: ${p.installedAt}` : '',
+          p.serial ? `Serial: ${p.serial}` : ''
+        ].filter(Boolean);
+        pillsEl.innerHTML = items.map(x => `<span class="parsed-pill">${esc(x)}</span>`).join('');
+      }
       runQuery();
     }
 
@@ -2191,10 +3264,10 @@
         else if (res.verdict === 'EXEMPT') exCnt += 1;
         const bff = (res.findings || []).filter(f => f.verdict === 'ACTIVE' && f.ad && f.ad.urgency_tier === 'BEFORE_FURTHER_FLIGHT').length;
         bffCnt += bff;
-        const wasmHits = Array.isArray(it.rows) ? `${it.rows.length} WASM rows · ` : '';
+        const wasmHits = Array.isArray(it.rows) ? `${it.rows.length} graph rows · ` : '';
         return `<div class="trap-item"><div class="trap-rank"><span>${esc(it.tail)}</span><span class="badge badge-${esc(res.verdict)}">${esc(res.verdict)}</span>${bff ? `<span class="badge badge-BFF">${bff} GROUNDING</span>` : ''}<span style="color:var(--muted);">${wasmHits}${esc(it.aircraft || res.resolvedModel || it.resolvedModel || it.part)}</span></div></div>`;
       }).join('');
-      sumEl.textContent = `Fleet Audit (${items.length} aircraft${msLabel ? ', ' + msLabel + 'ms WASM' : ''}): ${activeCnt} ACTIVE (${bffCnt} grounding), ${incCnt} INCOMPLETE, ${exCnt} EXEMPT`;
+      sumEl.textContent = `Checked ${items.length} planes offline${msLabel ? ' in ' + msLabel + 'ms' : ''}: ${activeCnt} need action (${bffCnt} grounding), ${incCnt} need log facts, ${exCnt} safe`;
       listEl.innerHTML = htmlRows;
     }
 
@@ -2211,8 +3284,8 @@
       }
     }
 
-    async function downloadProvReceipt() {
-      if (!lastEvalState) return;
+    async function buildProvReceiptObject() {
+      if (!lastEvalState) return null;
       const core = {
         schema: 'still-in-force/prov-o-receipt/v1',
         regulation_basis: ['14 CFR 39.13', '14 CFR 43.9', '14 CFR 91.417(a)(2)(v)'],
@@ -2232,12 +3305,30 @@
         const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canon));
         hex = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
       }
-      const receipt = { ...core, generated_at_utc: new Date().toISOString(), receipt_hash: hex };
+      return { ...core, generated_at_utc: new Date().toISOString(), receipt_hash: hex };
+    }
+
+    async function previewProvReceipt() {
+      const box = document.getElementById('receiptPreviewBox');
+      if (!box) return;
+      if (box.style.display === 'block') {
+        box.style.display = 'none';
+        return;
+      }
+      const receipt = await buildProvReceiptObject();
+      if (!receipt) return;
+      box.innerHTML = `<pre>${esc(JSON.stringify(receipt, null, 2))}</pre>`;
+      box.style.display = 'block';
+    }
+
+    async function downloadProvReceipt() {
+      const receipt = await buildProvReceiptObject();
+      if (!receipt) return;
       if (typeof Blob !== 'undefined' && typeof URL !== 'undefined') {
         const blob = new Blob([JSON.stringify(receipt, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `ad-receipt-${hex.slice(0, 12)}.json`;
+        a.download = `ad-receipt-${receipt.receipt_hash.slice(0, 12)}.json`;
         a.click();
       }
     }
@@ -2247,24 +3338,26 @@
       const pane = document.getElementById('fulltextPane');
       if (!card || !pane || !ft) return;
       card.style.display = 'block';
-      const modeHdr = ft.searchMode ? `<div style="font-family:var(--mono);font-size:11px;color:var(--navy);margin-bottom:6px;">Index Mode: ${esc(ft.searchMode)}</div>` : '';
+      const activeCnt = (ft.active_hits || []).length;
+      const trapCnt = (ft.superseded_traps_filtered || []).length;
+      const modeHdr = `<div style="font-family:var(--mono);font-size:11px;color:var(--navy);margin-bottom:8px;">Found <strong>${activeCnt} current rules</strong> &middot; Blocked <strong>${trapCnt} dead/replaced traps</strong> (${esc(ft.searchMode || 'Offline Graph Filter')})</div>`;
       const activeHtml = (ft.active_hits || []).slice(0, 4).map(h => `
         <div class="trap-item">
-          <div class="trap-rank"><span class="badge badge-ACTIVE">ACTIVE</span><span>FAA ${esc(h.ad_number)}</span><span style="color:var(--muted);">score ${Number(h.score || 0).toFixed(3)}</span></div>
+          <div class="trap-rank"><span class="badge badge-ACTIVE">CURRENT</span><span>FAA ${esc(h.ad_number)}</span><span style="color:var(--muted);">score ${Number(h.score || 0).toFixed(3)}</span></div>
           <div class="trap-title">${esc(h.title || '')}</div>
         </div>
-      `).join('') || '<div style="font-size:12.5px;color:var(--muted);padding:6px 0;">No active FAA hits.</div>';
+      `).join('') || '<div style="font-size:12.5px;color:var(--muted);padding:6px 0;">No active FAA hits for that phrase.</div>';
 
       const trapHtml = (ft.superseded_traps_filtered || []).slice(0, 3).map(h => `
         <div class="trap-item">
-          <div class="trap-rank"><span class="badge badge-OUTDATED">FILTERED TRAP</span><span>FAA ${esc(h.ad_number)}</span><span style="color:var(--muted);">replaced by ${esc((h.replaced_by || []).join(', '))}</span></div>
+          <div class="trap-rank"><span class="badge badge-OUTDATED">BLOCKED OLD TRAP</span><span>FAA ${esc(h.ad_number)}</span><span style="color:var(--muted);">replaced by ${esc((h.replaced_by || []).join(', '))}</span></div>
           <div class="trap-title">${esc(h.title || '')}</div>
         </div>
       `).join('');
 
-      const easaHtml = (ft.easa_hits || []).slice(0, 3).map(e => `
+      const easaHtml = (ft.easa_hits || []).slice(0, 2).map(e => `
         <div class="trap-item">
-          <div class="trap-rank"><span class="badge ${e.agency === 'CASA' ? 'badge-CASA' : 'badge-EXEMPT'}">${esc(e.agency || 'EASA')} ${esc(e.kind || '')}</span><span>${esc(e.ad_number)}</span><span style="color:var(--muted);">score ${Number(e.score || 0).toFixed(2)}</span></div>
+          <div class="trap-rank"><span class="badge ${e.agency === 'CASA' ? 'badge-CASA' : 'badge-EXEMPT'}">${esc(e.agency || 'EASA')} ${esc(e.kind || '')}</span><span>${esc(e.ad_number)}</span></div>
           <div class="trap-title">${esc(e.subject || '')}${e.effective ? ' &middot; ' + esc(formatHumanDate(e.effective)) : ''}</div>
         </div>
       `).join('');
@@ -2336,9 +3429,11 @@
     function renderWasmAugment(msg) {
       const slot = document.getElementById('wasmQueryBox');
       if (slot) {
+        const rowCnt = (msg.rows || []).length;
         slot.innerHTML = `
           <details>
-            <summary>In-Browser Relate WASM Cypher (${esc(msg.wasmMs)} ms &middot; ${esc((msg.rows || []).length)} wire rows)</summary>
+            <summary>Browser Relate Graph Engine: Checked in ${esc(msg.wasmMs)} ms (${esc(rowCnt)} records, 0 cloud servers)</summary>
+            <div style="font-size:12px;color:var(--muted);margin-top:6px;">Your browser just executed this native Neo4j Relate Cypher query locally using WebAssembly 1.6.0 &mdash; no API keys or internet required:</div>
             <pre>${esc(msg.cypher)}\n\nWire Rows:\n${esc(JSON.stringify(msg.rows || [], null, 2))}</pre>
           </details>
         `;
@@ -2369,7 +3464,7 @@
           "MATCH (ad:AD) " +
           "WHERE ad.effective <= date($asOf) AND coalesce(ad.in_corpus, true) = true " +
           "  AND NOT EXISTS { MATCH sp = (n:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad) WHERE all(x IN nodes(sp) WHERE x.effective <= date($asOf)) } " +
-          "  AND ($model = '' OR EXISTS { (ad)-[:APPLIES_TO]->(m:EngineModel) WHERE toLower(m.name) = toLower($model) OR toLower(m.name) ENDS WITH (' ' + toLower($model)) OR toLower(m.name) STARTS WITH (toLower($model) + '-') OR toLower(m.name) CONTAINS (' ' + toLower($model) + '-') OR toLower($model) STARTS WITH (toLower(m.name) + '-') OR (toLower(m.name) STARTS WITH 'rotax 91' AND (toLower(m.name) ENDS WITH '2a' OR toLower(m.name) ENDS WITH '2f' OR toLower(m.name) ENDS WITH '2s' OR toLower(m.name) ENDS WITH '4f') AND toLower($model) IN [toLower(m.name) + '1', toLower(m.name) + '2', toLower(m.name) + '3', toLower(m.name) + '4']) }) " +
+          "  AND ($model = '' OR EXISTS { (ad)-[:APPLIES_TO]->(m:EngineModel) WHERE toLower(m.name) = toLower($model) OR toLower(m.name) ENDS WITH (' ' + toLower($model)) OR toLower(m.name) STARTS WITH (toLower($model) + '-') OR toLower(m.name) CONTAINS (' ' + toLower($model) + '-') OR toLower(m.name) STARTS WITH (toLower(m.name) + '-') OR (toLower(m.name) STARTS WITH 'rotax 91' AND (toLower(m.name) ENDS WITH '2a' OR toLower(m.name) ENDS WITH '2f' OR toLower(m.name) ENDS WITH '2s' OR toLower(m.name) ENDS WITH '4f') AND toLower($model) IN [toLower(m.name) + '1', toLower(m.name) + '2', toLower(m.name) + '3', toLower(m.name) + '4']) }) " +
           "  AND ($part = '' OR EXISTS { (ad)-[:MANDATES]->(:ServiceBulletin)-[c:CALLS_OUT]->(p:Part) WHERE p.pn = $part AND coalesce(c.source_ad, ad.number) = ad.number }) " +
           "OPTIONAL MATCH (ad)-[:MANDATES]->(sb:ServiceBulletin)-[c2:CALLS_OUT]->(pt:Part) " +
           "WHERE c2 IS NULL OR (coalesce(c2.source_ad, ad.number) = ad.number AND ($part = '' OR pt.pn = $part)) " +
@@ -2408,12 +3503,18 @@
       const asOf = document.getElementById('qAsOf').value.trim() || '2026-11-28';
 
       setSliderFromDate(asOf);
+      const ctxEl = document.getElementById('activeContextSummary');
+      if (ctxEl) {
+        const who = [aircraft, model, part, adNumber].filter(Boolean).join(' · ') || 'No plane/part entered';
+        ctxEl.textContent = `Checking: ${who} (As of ${asOf})`;
+      }
+
       document.getElementById('ragPane').innerHTML = runRagPreview(model, part, asOf, aircraft);
       const res = evaluateGraphSeed(model, part, condDate, asOf, serialNumber, aircraft, adNumber, sdEl ? shippedAt : undefined);
       lastEvalState = { res, query: { aircraft, model, part, adNumber, shippedAt, installedAt: condDate, serialNumber, asOf } };
       const banner = { ...plainVerdictSummary(res.verdict) };
       if (!(res.findings || []).some(f => f.ad) && res.findings && res.findings[0] && res.findings[0].reason) {
-        if (res.findings[0].reason.startsWith('Provide an Engine Model')) banner.title = 'Enter Aircraft, Engine, AD, or Part';
+        if (res.findings[0].reason.startsWith('Provide an Engine Model')) banner.title = 'Enter a Plane, Engine, AD, or Part Above';
         else if (res.findings[0].reason.startsWith('Invalid check date')) banner.title = 'Invalid Check Date Format';
         banner.sub = res.findings[0].reason;
       }
@@ -2427,32 +3528,42 @@
         const added = [...curActiveSet].filter(n => !prevActiveSet.has(n));
         const removed = [...prevActiveSet].filter(n => !curActiveSet.has(n));
         if (added.length || removed.length) {
-          deltaHtml = `<div class="delta-pill">Time-Travel Delta (${esc(prevAsOf)} &rarr; ${esc(asOf)}): ${added.length ? '+' + added.length + ' Active (' + esc(added.slice(0, 3).join(', ')) + ') ' : ''}${removed.length ? '&minus;' + removed.length + ' Superseded/Inactive (' + esc(removed.slice(0, 3).join(', ')) + ')' : ''}</div>`;
+          deltaHtml = `<div class="delta-pill"><strong>Time-Travel Flip (${esc(prevAsOf)} &rarr; ${esc(asOf)}):</strong> ${added.length ? '+' + added.length + ' New Active (' + esc(added.slice(0, 3).join(', ')) + ') ' : ''}${removed.length ? '&minus;' + removed.length + ' Superseded/Inactive (' + esc(removed.slice(0, 3).join(', ')) + ')' : ''}</div>`;
         }
       }
       prevAsOf = asOf;
       prevActiveSet = curActiveSet;
 
+      let interactiveChallengeHtml = '';
+      if (res.verdict === 'INCOMPLETE') {
+        const isSerial = incFindings.some(f => f.missingField === 'serial_number');
+        interactiveChallengeHtml = isSerial
+          ? `<div class="challenge-box no-print"><div class="challenge-box-title">Try Answering the Missing Fact Live:</div><div class="chip-row"><button type="button" class="btn-chip" onclick="testIncompleteResolution('', '12345')">Test Serial #12345</button><button type="button" class="btn-chip" onclick="testIncompleteResolution('', '9999999')">Test Safe Serial #9999999</button></div></div>`
+          : `<div class="challenge-box no-print"><div class="challenge-box-title">Experience Honest Refusal Live — Click a Born-On Date to Watch Verdict Flip:</div><div class="chip-row"><button type="button" class="btn-chip" onclick="testIncompleteResolution('2018-06-01', '')">Test 2018-06-01 (Faulty Batch &rarr; ACTIVE)</button><button type="button" class="btn-chip" onclick="testIncompleteResolution('2005-01-01', '')">Test 2005-01-01 (Before Defect &rarr; EXEMPT)</button></div></div>`;
+      } else if (res.verdict === 'UNKNOWN') {
+        interactiveChallengeHtml = `<div class="challenge-box no-print"><div class="challenge-box-title">Never a Dead End — Jump to a Real Piston Aircraft or Part:</div><div class="chip-row"><button type="button" class="btn-chip" onclick="loadScenario('superseded')">Connecting Rod LW-13923</button><button type="button" class="btn-chip" onclick="loadScenario('aircraft')">Diamond DA42</button><button type="button" class="btn-chip" onclick="loadScenario('incomplete')">Missing-Date Test</button></div></div>`;
+      }
+
       const missingGroups = {};
       for (const f of incFindings) {
         if (f.missingField) (missingGroups[f.missingField] = missingGroups[f.missingField] || []).push(f.ad.number);
       }
-      const coalescedHtml = Object.keys(missingGroups).length ? `<div class="advisory-box"><strong>Minimal Missing Input (SAT Coalesced):</strong> ${Object.entries(missingGroups).map(([k, ads]) => `Supplying <code>${esc(k)}</code> resolves ${ads.length} AD(s)`).join(' &middot; ')}</div>` : '';
+      const coalescedHtml = Object.keys(missingGroups).length ? `<div class="advisory-box"><strong>${audienceMode === 'pro' ? 'Minimal Missing Input (SAT Coalesced)' : 'Smartest Single Missing Fact'}:</strong> ${Object.entries(missingGroups).map(([k, ads]) => `Adding <code>${esc(k)}</code> resolves ${ads.length} safety rule(s)`).join(' &middot; ')}</div>` : '';
       const allBoundaries = [...new Set((res.findings || []).flatMap(f => f.boundaries || []))];
-      const boundaryHtml = allBoundaries.length ? `<div class="advisory-box"><strong>Near-Boundary Verify (Non-Blocking):</strong> ${esc(allBoundaries.slice(0, 2).join(' | '))}</div>` : '';
+      const boundaryHtml = allBoundaries.length ? `<div class="advisory-box"><strong>Close-to-Cutoff Double Check:</strong> ${esc(allBoundaries.slice(0, 2).join(' | '))}</div>` : '';
 
       let resolvedBanner = '';
       if (aircraft && res.resolvedEngines && res.resolvedEngines.length) {
         const engText = [...new Set(res.resolvedEngines.map(e => e.engine_model))].join(' | ');
-        resolvedBanner = `<div style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--navy);">Airframe Resolution: <strong>${esc(aircraft)}</strong> &rarr; POWERED_BY &rarr; <strong>${esc(engText)}</strong> (${esc(res.resolvedEngines[0].source || 'TC-CCARCS')})</div>`;
+        resolvedBanner = `<div style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--navy);">Plane-to-Engine Lookup: <strong>${esc(aircraft)}</strong> &rarr; POWERED_BY &rarr; <strong>${esc(engText)}</strong> (${esc(res.resolvedEngines[0].source || 'TC-CCARCS')})</div>`;
       }
 
       const summaryBarHtml = (res.findings || []).some(f => f.ad) ? `
         <div class="summary-bar" aria-label="1-glance compliance summary">
-          <span><strong>ACTIVE:</strong> ${activeFindings.length}</span>
+          <span><strong>FIX NEEDED:</strong> ${activeFindings.length}</span>
           ${bffCount ? `<span class="badge badge-BFF">GROUNDING (BEFORE FLIGHT): ${bffCount}</span>` : ''}
-          <span><strong>INCOMPLETE:</strong> ${incFindings.length}</span>
-          <span><strong>AS-OF:</strong> ${esc(asOf)}</span>
+          <span><strong>NEED INFO:</strong> ${incFindings.length}</span>
+          <span><strong>CHECK DATE:</strong> ${esc(asOf)}</span>
         </div>
       ` : '';
 
@@ -2465,10 +3576,13 @@
           <div class="verdict-title">${esc(banner.title)}</div>
           <div class="verdict-copy">${esc(banner.sub)}</div>
           ${resolvedBanner}
+          ${interactiveChallengeHtml}
           <div class="proof-actions no-print">
-            <button type="button" class="btn-subtle" id="downloadReceiptBtn" onclick="downloadProvReceipt()">Download SHA-256 PROV-O Receipt</button>
-            <button type="button" class="btn-subtle" onclick="window.print()">Print &sect; 91.417 Worksheet</button>
+            <button type="button" class="btn-subtle" id="downloadReceiptBtn" onclick="downloadProvReceipt()">Download SHA-256 Receipt</button>
+            <button type="button" class="btn-subtle" onclick="previewProvReceipt()">Inspect Receipt JSON</button>
+            <button type="button" class="btn-subtle" onclick="window.print()">Print Official &sect; 91.417 Sheet</button>
           </div>
+          <div id="receiptPreviewBox" style="display:none;"></div>
         </div>
         ${deltaHtml}
         ${summaryBarHtml}
@@ -2483,29 +3597,29 @@
         const tier = f.ad.urgency_tier || 'STANDARD';
         const tierBadge = (fv === 'ACTIVE' && tier === 'BEFORE_FURTHER_FLIGHT')
           ? `<span class="badge badge-BFF" style="margin-left:6px;">BEFORE FURTHER FLIGHT</span>`
-          : ((fv === 'ACTIVE' && tier === 'RECURRING') ? `<span class="badge badge-RECURRING" style="margin-left:6px;">RECURRING</span>` : '');
+          : ((fv === 'ACTIVE' && tier === 'RECURRING') ? `<span class="badge badge-RECURRING" style="margin-left:6px;">RECURRING CHECK</span>` : '');
         const amendBadge = (f.amendedBy && f.amendedBy.length)
           ? `<span class="badge badge-AMENDED" style="margin-left:6px;">AMENDED BY ${esc(f.amendedBy.join(', '))}</span>`
           : '';
         const gapBadge = f.hasGap
-          ? `<span class="badge badge-GAP" style="margin-left:6px;">PROVENANCE GAP (PRE-1994 STUB)</span>`
+          ? `<span class="badge badge-GAP" style="margin-left:6px;">PRE-1994 ARCHIVE STUB</span>`
           : '';
         return `
           <div class="finding">
             <div class="finding-head">
-              <span class="ad-id">FAA Directive #${esc(f.ad.number)} <span class="badge badge-${esc(fv)}" style="margin-left:6px;">${esc(fv)}</span>${tierBadge}${amendBadge}${gapBadge}</span>
-              <span class="ad-date">Effective ${esc(formatHumanDate(f.ad.effective))}</span>
+              <span class="ad-id">FAA Safety Order #${esc(f.ad.number)} <span class="badge badge-${esc(fv)}" style="margin-left:6px;">${esc(fv)}</span>${tierBadge}${amendBadge}${gapBadge}</span>
+              <span class="ad-date">Legal Date: ${esc(formatHumanDate(f.ad.effective))}</span>
             </div>
             <div class="finding-reason">${esc(f.reason)}</div>
             ${renderChainPills(f.ad.number, f.provenance)}
             <div class="action-meta">
-              ${f.ad.compliance_interval ? `<span class="when-pill"><strong>When to act:</strong> ${esc(f.ad.compliance_interval)}${f.ad.terminating_action ? ' &middot; Terminating' : ''}</span>` : ''}
-              <a class="ext-link" href="${esc(safeUrl(f.ad.source_url))}" target="_blank" rel="noopener noreferrer">Official Federal Register &rarr;</a>
+              ${f.ad.compliance_interval ? `<span class="when-pill"><strong>When to do it:</strong> ${esc(f.ad.compliance_interval)}${f.ad.terminating_action ? ' &middot; Permanent Fix' : ''}</span>` : ''}
+              <a class="ext-link" href="${esc(safeUrl(f.ad.source_url))}" target="_blank" rel="noopener noreferrer">Read Official Government Filing &rarr;</a>
             </div>
             ${(f.ad.service_bulletins && f.ad.service_bulletins.length) ? `
               <details>
-                <summary>Manufacturer Service Bulletins &amp; &sect; 43.9 Sign-Off Notes</summary>
-                <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">Mandated SB: ${esc(f.ad.service_bulletins.join(', '))} &middot; Log under 14 CFR &sect; 43.9 / &sect; 91.417(a)(2)(v).</div>
+                <summary>Manufacturer Fix Bulletins &amp; Logbook Sign-Off Notes (&sect; 43.9)</summary>
+                <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">Required Bulletin: ${esc(f.ad.service_bulletins.join(', '))} &middot; Log under 14 CFR &sect; 43.9 / &sect; 91.417(a)(2)(v).</div>
               </details>
             ` : ''}
           </div>
@@ -2545,6 +3659,20 @@
           dispatchWasm();
         }
       }
+    }
+
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape') {
+          const box = document.getElementById('receiptPreviewBox');
+          if (box && box.style) box.style.display = 'none';
+          clearSpotlights();
+        } else if (ev.altKey && ev.key === 'ArrowRight') {
+          stepTour(1);
+        } else if (ev.altKey && ev.key === 'ArrowLeft') {
+          stepTour(-1);
+        }
+      });
     }
   </script>
 </body>

@@ -14,7 +14,7 @@ Flat keyword, TF-IDF, and even 4096-D neural embedding RAG retrieve **superseded
 1. **Single-File `.rl` Bundle (`data/still_in_force.rl`, 1,249,280 bytes / ~1.2 MB):**
    General-aviation maintenance laptops in hangars and FBOs frequently operate offline and require one immutable, copy-verified capsule containing both the property graph, native 64-D cosine vector index (`ad_emb_idx`), and native Lucene fulltext indexes (`ad_text_ft`, `easa_text_ft`) — zero daemon overhead and zero file drift. Exports cleanly to a **2,569-file Obsidian-compatible Markdown Vault (`make vault`)**.
 2. **In-Browser WebAssembly (`@relate/relate-wasm@1.6.0` in `docs/relate-worker.js`):**
-   Static GitHub Pages boots an in-memory `RelateDb()` inside a dedicated Web Worker in ~385 ms from compact `docs/graph_seed.json` (`1.4 MB`), executing openCypher 25 traversals, native `CALL db.index.vector.queryNodes('ad_emb_idx', ...)` + BM25 RRF hybrid search, Hangar Logbook Paste, Zero-Leak Fleet Batch Audit, Pre-AD Signal Radar, SHA-256 PROV-O receipts, and printable § 91.417 worksheets locally with zero backend servers.
+   Static GitHub Pages boots an in-memory `RelateDb()` inside a dedicated Web Worker in ~385–420 ms from compact `docs/graph_seed.json` (`1.4 MB`), wrapped in a beginner-friendly 6-stop Guided Story (`Simple 15yo+` ↔ `Aviation Pro` depth toggle, interactive Rule Family Tree, animated Time Machine law flip, honest-refusal live simulator, unburied Hangar Logbook & Fleet Batch Audit, 64-D Vector + BM25 RRF search, Pre-AD Signal Radar, inline SHA-256 PROV-O receipt inspector, and printable § 91.417 worksheets) locally with zero backend servers.
 
 ## Property Graph Schema
 
