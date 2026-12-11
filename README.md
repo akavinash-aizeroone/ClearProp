@@ -2,6 +2,7 @@
 
 # ClearProp *(Still-In-Force Engine)*
 
+> **Live Interactive WASM App:** https://akavinash-aizeroone.github.io/ClearProp/ · **GitHub:** https://github.com/akavinash-aizeroone/ClearProp  
 > **Safety Notice:** Demonstration prototype only — not certified FAA airworthiness advice; verify official FAA DRS and Federal Register records before aircraft sign-off.
 
 **ClearProp** (*"Clear Prop!"* startup safety clearance + **Prop**erty-Graph verification) answers one question cleanly: **Which FAA, EASA & CASA Australia Airworthiness Directive binds *this* aircraft, engine, and part *today* — or on any historical date?**  
