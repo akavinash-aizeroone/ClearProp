@@ -46,32 +46,192 @@
       outline-offset: 2px;
     }
 
-    /* Top Bar */
-    .topbar {
-      background: rgba(247, 246, 242, 0.94);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--rule);
+    /* Left-Sidebar App Shell Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      align-items: flex-start;
+      max-width: 1520px;
+      margin: 0 auto;
+    }
+    .app-sidebar {
+      width: 274px;
+      flex-shrink: 0;
       position: sticky;
       top: 0;
-      z-index: 30;
-    }
-    @media (max-width: 760px) {
-      .topbar { position: relative; }
-    }
-    .topbar-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 9px 24px;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 18px 14px 20px;
+      border-right: 1px solid var(--rule);
+      background: var(--surface-subtle);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 35;
+    }
+    .app-sidebar::-webkit-scrollbar { width: 5px; }
+    .app-sidebar::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 999px; }
+
+    .sidebar-brand-box {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
-      flex-wrap: wrap;
+      padding: 4px 4px 12px;
+      border-bottom: 1px solid var(--rule);
     }
-    @media (max-width: 600px) {
-      .topbar-inner { padding: 10px 14px; gap: 8px; }
+    .sidebar-section-lbl {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 8px;
+      margin-bottom: 4px;
     }
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-topic {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s var(--ease-apple);
+    }
+    .nav-topic:hover {
+      background: var(--surface);
+      border-color: var(--rule);
+    }
+    .nav-topic.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+    .nav-topic-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 2px;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+    .nav-topic-title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .nav-topic-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+    .nav-topic.active .nav-topic-sub {
+      color: #E2ECF2;
+    }
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sidebar-status-line {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+    .sidebar-mobile-close {
+      display: none;
+      margin-left: auto;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mobile-topbar {
+      display: none;
+    }
+    .sidebar-backdrop {
+      display: none;
+    }
+    .app-main {
+      flex: 1;
+      min-width: 0;
+      padding: 24px 32px 72px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 1040px) {
+      .app-shell { display: block; }
+      .mobile-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        position: sticky;
+        top: 0;
+        z-index: 35;
+        background: rgba(247, 246, 242, 0.96);
+        border-bottom: 1px solid var(--rule);
+        padding: 10px 14px;
+      }
+      .mobile-menu-btn {
+        border: 1px solid var(--navy);
+        background: var(--navy);
+        color: #FFFFFF;
+        border-radius: 9px;
+        padding: 6px 12px;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .app-sidebar {
+        display: none;
+      }
+      .app-sidebar.mobile-open {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(304px, 86vw);
+        height: 100vh;
+        z-index: 60;
+        box-shadow: 8px 0 28px rgba(22, 26, 30, 0.22);
+      }
+      .sidebar-mobile-close { display: inline-flex; }
+      .sidebar-backdrop.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(22, 26, 30, 0.35);
+        z-index: 50;
+      }
+      .app-main { padding: 16px 14px 56px; }
+    }
+
     .brand-lockup {
       display: flex;
       align-items: center;
@@ -468,7 +628,7 @@
     /* Scenario Story Cards */
     .section-block {
       margin-bottom: 24px;
-      scroll-margin-top: 124px;
+      scroll-margin-top: 24px;
       transition: box-shadow 0.25s var(--ease-apple);
     }
     .is-spotlighted {
@@ -912,7 +1072,7 @@
       padding: 22px 24px;
       margin-bottom: 24px;
       box-shadow: 0 4px 18px rgba(22, 26, 30, 0.05);
-      scroll-margin-top: 112px;
+      scroll-margin-top: 24px;
     }
     .prov-studio-head {
       display: flex;
@@ -1686,7 +1846,9 @@
     .print-header { display: none; }
     @media print {
       body { background: #FFFFFF !important; color: #000000 !important; font-size: 11pt; }
-      .topbar, .journey-bar, .tour-banner, .pillars-grid, .decoder-bar, .scenario-grid, .inspector-shell, .studio-grid, .hangar-studio, .bench-section, .no-print { display: none !important; }
+      .app-sidebar, .mobile-topbar, .topbar, .journey-bar, .tour-banner, .pillars-grid, .decoder-bar, .scenario-grid, .inspector-shell, .studio-grid, .hangar-studio, .bench-section, .no-print { display: none !important; }
+      .app-shell { display: block !important; }
+      .app-main { padding: 0 !important; }
       .stage-grid { grid-template-columns: 1fr !important; }
       .card-answer, .card-panel, .card-trap, .prov-studio, .watchtower-studio { box-shadow: none !important; border: 1px solid #888 !important; }
       .print-header {
@@ -1701,51 +1863,99 @@
   </style>
 </head>
 <body>
-  <nav class="topbar" aria-label="Primary Header">
-    <div class="topbar-inner">
-      <div class="brand-lockup">
-        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <rect x="1.5" y="1.5" width="37" height="37" rx="9.5" fill="#002B43" stroke="#164A68" stroke-width="1"/>
-          <path d="M26.2 10.2c.8-.8 2-.9 2.6-.3.6.6.5 1.8-.3 2.6l-4.4 4.4 2.3 10.6-2.1 2.1-4.5-8.4-4.2 4.2.6 3.5-1.6 1.6-2.5-3.8-3.8-2.5 1.6-1.6 3.5.6 4.2-4.2-8.4-4.5 2.1-2.1 10.6 2.3 4.3-4.3z" fill="#F7F6F2"/>
-          <circle cx="29.6" cy="29.6" r="8.2" fill="#002B43"/>
-          <circle cx="29.6" cy="29.6" r="6.4" fill="#16A34A"/>
-          <path d="M26.5 29.7l2.1 2.1 4.2-4.3" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div class="brand-text">
-          <span class="brand-name">ClearProp</span>
-          <span class="brand-tag" id="brandSubTag">Airplane Safety Recall Checker &middot; Offline Relate Graph</span>
-        </div>
+  <header class="mobile-topbar no-print" aria-label="Mobile Header">
+    <div class="brand-lockup">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="37" height="37" rx="9.5" fill="#002B43" stroke="#164A68" stroke-width="1"/>
+        <path d="M26.2 10.2c.8-.8 2-.9 2.6-.3.6.6.5 1.8-.3 2.6l-4.4 4.4 2.3 10.6-2.1 2.1-4.5-8.4-4.2 4.2.6 3.5-1.6 1.6-2.5-3.8-3.8-2.5 1.6-1.6 3.5.6 4.2-4.2-8.4-4.5 2.1-2.1 10.6 2.3 4.3-4.3z" fill="#F7F6F2"/>
+        <circle cx="29.6" cy="29.6" r="8.2" fill="#002B43"/>
+        <circle cx="29.6" cy="29.6" r="6.4" fill="#16A34A"/>
+        <path d="M26.5 29.7l2.1 2.1 4.2-4.3" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">ClearProp</span>
+        <span class="brand-tag">Offline Recall Graph</span>
       </div>
+    </div>
+    <button type="button" class="mobile-menu-btn" id="mobileNavToggle" onclick="toggleMobileSidebar()">Topics &amp; Depth</button>
+  </header>
+  <div id="sidebarBackdrop" class="sidebar-backdrop no-print" onclick="toggleMobileSidebar(false)"></div>
 
-      <div class="nav-controls">
-        <div class="depth-toggle" role="group" aria-label="Language depth">
+  <div class="app-shell">
+    <aside id="appSidebar" class="app-sidebar no-print" aria-label="ClearProp Navigation">
+      <div class="sidebar-brand-box">
+        <div class="brand-lockup">
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="37" height="37" rx="9.5" fill="#002B43" stroke="#164A68" stroke-width="1"/>
+            <path d="M26.2 10.2c.8-.8 2-.9 2.6-.3.6.6.5 1.8-.3 2.6l-4.4 4.4 2.3 10.6-2.1 2.1-4.5-8.4-4.2 4.2.6 3.5-1.6 1.6-2.5-3.8-3.8-2.5 1.6-1.6 3.5.6 4.2-4.2-8.4-4.5 2.1-2.1 10.6 2.3 4.3-4.3z" fill="#F7F6F2"/>
+            <circle cx="29.6" cy="29.6" r="8.2" fill="#002B43"/>
+            <circle cx="29.6" cy="29.6" r="6.4" fill="#16A34A"/>
+            <path d="M26.5 29.7l2.1 2.1 4.2-4.3" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">ClearProp</span>
+            <span class="brand-tag" id="brandSubTag">Offline Airplane Recall Graph</span>
+          </div>
+          <button type="button" class="sidebar-mobile-close" onclick="toggleMobileSidebar(false)">Done</button>
+        </div>
+
+        <div class="depth-toggle" role="group" aria-label="Language depth" style="width:100%;display:grid;grid-template-columns:1fr 1fr;">
           <button type="button" id="modeSimpleBtn" class="active" onclick="setAudienceMode('simple')">Simple (15yo+)</button>
           <button type="button" id="modeProBtn" onclick="setAudienceMode('pro')">Aviation Pro</button>
         </div>
-        <button type="button" class="tour-trigger" id="startTourBtn" onclick="startGuidedTour(0)">60s Guided Story</button>
-        <span id="wasmBadge" class="wasm-pill booting">Starting Offline Engine...</span>
-        <label class="live-pill">
+      </div>
+
+      <div>
+        <div class="sidebar-section-lbl">Workflow Topics</div>
+        <nav class="sidebar-nav" aria-label="Workspace Chapters">
+          <button type="button" class="nav-topic journey-step active" data-chapter="chapterInspector" onclick="navigateTopic('chapterInspector', -1)">
+            <span class="nav-topic-num">00</span>
+            <div><div class="nav-topic-title">Check Plane or Part</div><div class="nav-topic-sub">6 real scenarios &amp; quick search</div></div>
+          </button>
+          <button type="button" class="nav-topic journey-step" data-step="0" data-chapter="chapterTrap" onclick="navigateTopic('chapterTrap', 0)">
+            <span class="nav-topic-num">01</span>
+            <div><div class="nav-topic-title">Dead-Rule Trap Duel</div><div class="nav-topic-sub">Why standard keyword search fails</div></div>
+          </button>
+          <button type="button" class="nav-topic journey-step" data-step="1" data-chapter="chapterGraph" onclick="navigateTopic('chapterGraph', 1)">
+            <span class="nav-topic-num">02</span>
+            <div><div class="nav-topic-title">Safety Verdict &amp; Gate</div><div class="nav-topic-sub">Batch windows, serials &amp; receipts</div></div>
+          </button>
+          <button type="button" class="nav-topic journey-step" data-step="2" data-chapter="chapterProvenance" onclick="navigateTopic('chapterProvenance', 2)">
+            <span class="nav-topic-num">03</span>
+            <div><div class="nav-topic-title">Rule Family Tree</div><div class="nav-topic-sub">Interactive 5-gen graph studio</div></div>
+          </button>
+          <button type="button" class="nav-topic journey-step" data-step="3" data-chapter="chapterSignals" onclick="navigateTopic('chapterSignals', 3)">
+            <span class="nav-topic-num">04</span>
+            <div><div class="nav-topic-title">Global Watchtower</div><div class="nav-topic-sub">FAA &harr; EASA &harr; CASA &amp; 16M hrs</div></div>
+          </button>
+          <button type="button" class="nav-topic journey-step" data-step="4" data-chapter="chapterTimeMachine" onclick="navigateTopic('chapterTimeMachine', 4)">
+            <span class="nav-topic-num">05</span>
+            <div><div class="nav-topic-title">Time Machine &amp; Search</div><div class="nav-topic-sub">Legal flip timeline &amp; filter funnel</div></div>
+          </button>
+          <button type="button" class="nav-topic journey-step" data-step="5" data-chapter="chapterLogbook" onclick="navigateTopic('chapterLogbook', 5)">
+            <span class="nav-topic-num">06</span>
+            <div><div class="nav-topic-title">Logbook &amp; Fleet Hangar</div><div class="nav-topic-sub">Parse notes &amp; audit fleet CSV</div></div>
+          </button>
+          <button type="button" class="nav-topic journey-step" data-step="6" data-chapter="chapterProof" onclick="navigateTopic('chapterProof', 6)">
+            <span class="nav-topic-num">07</span>
+            <div><div class="nav-topic-title">Verified 67/67 Proof</div><div class="nav-topic-sub">ClearProp vs. 5 AI baselines</div></div>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="tour-trigger" id="startTourBtn" style="width:100%;" onclick="toggleMobileSidebar(false);startGuidedTour(0)">60s Guided Story Tour</button>
+        <span id="wasmBadge" class="wasm-pill booting" style="text-align:center;">Starting Offline Engine...</span>
+        <span id="corpusStatus" class="sidebar-status-line">Loading FAA &amp; EASA records...</span>
+        <label class="live-pill" style="justify-content:center;">
           <input type="checkbox" id="useLive" onchange="runQuery()">
           <span>Local Relate HTTP (7474)</span>
         </label>
       </div>
-    </div>
-  </nav>
+    </aside>
 
-  <div class="journey-bar no-print" aria-label="Experience Journey Stops">
-    <div class="journey-inner">
-      <button type="button" class="journey-step active" data-step="0" onclick="jumpToChapter(0)"><span class="journey-num">01</span><span>Dead-Rule Trap</span></button>
-      <button type="button" class="journey-step" data-step="1" onclick="jumpToChapter(1)"><span class="journey-num">02</span><span>Verdict &amp; Gate</span></button>
-      <button type="button" class="journey-step" data-step="2" onclick="jumpToChapter(2)"><span class="journey-num">03</span><span>Rule Family Tree</span></button>
-      <button type="button" class="journey-step" data-step="3" onclick="jumpToChapter(3)"><span class="journey-num">04</span><span>Global Radar</span></button>
-      <button type="button" class="journey-step" data-step="4" onclick="jumpToChapter(4)"><span class="journey-num">05</span><span>Time Machine</span></button>
-      <button type="button" class="journey-step" data-step="5" onclick="jumpToChapter(5)"><span class="journey-num">06</span><span>Logbook &amp; Fleet</span></button>
-      <button type="button" class="journey-step" data-step="6" onclick="jumpToChapter(6)"><span class="journey-num">07</span><span>67/67 Proof</span></button>
-      <span id="corpusStatus" class="corpus-inline">Loading FAA &amp; EASA records...</span>
-    </div>
-  </div>
-
-  <main class="wrap">
+    <main class="app-main">
+      <div class="wrap">
     <!-- Interactive Guided Story Spotlight (Opens on click or chapter jump) -->
     <section id="tourBanner" class="tour-banner hidden no-print" aria-live="polite">
       <div>
@@ -2156,7 +2366,9 @@ N98PA, , Lycoming O-320, A1754001-23, 12345, ,</textarea>
       </details>
       <p class="safety-note">Prototype demonstration only &mdash; not certified FAA airworthiness advice; verify official FAA DRS and Federal Register records before aircraft sign-off.</p>
     </footer>
-  </main>
+      </div>
+    </main>
+  </div>
 
   <script>
     let SEED = { ads: [], supersedes: [], part_rules: [], easa: [], aircraft_types: [], model_signals: [] };
@@ -2352,7 +2564,40 @@ N98PA, , Lycoming O-320, A1754001-23, 12345, ,</textarea>
       }
     }
 
+    function toggleMobileSidebar(force) {
+      const sb = document.getElementById('appSidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      if (!sb || !sb.classList) return;
+      const open = force === undefined ? !sb.classList.contains('mobile-open') : !!force;
+      sb.classList.toggle('mobile-open', open);
+      if (bd && bd.classList) bd.classList.toggle('open', open);
+    }
+
+    function setActiveNavChapter(id) {
+      if (!document.querySelectorAll) return;
+      const pills = document.querySelectorAll('.nav-topic');
+      for (const p of pills) {
+        if (p.classList && p.dataset) p.classList.toggle('active', p.dataset.chapter === id);
+      }
+    }
+
+    let navLockUntil = 0;
+
+    function navigateTopic(chapterId, stepIdx) {
+      navLockUntil = Date.now() + 750;
+      toggleMobileSidebar(false);
+      setActiveNavChapter(chapterId);
+      const target = document.getElementById(chapterId);
+      if (target && typeof target.scrollIntoView === 'function') {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (typeof stepIdx === 'number' && stepIdx >= 0) {
+        currentTourIdx = Math.max(0, Math.min(TOUR_STEPS.length - 1, stepIdx));
+      }
+    }
+
     function spotlightChapter(id) {
+      navLockUntil = Date.now() + 750;
       clearSpotlights();
       const target = document.getElementById(id);
       if (target) {
@@ -2361,12 +2606,32 @@ N98PA, , Lycoming O-320, A1754001-23, 12345, ,</textarea>
           target.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
       }
-      const chMap = { chapterTrap: 0, chapterGraph: 1, chapterProvenance: 2, chapterSignals: 3, chapterTimeMachine: 4, chapterLogbook: 5, chapterProof: 6 };
-      if (chMap[id] !== undefined && document.querySelectorAll) {
-        const pills = document.querySelectorAll('.journey-step');
-        for (const p of pills) {
-          if (p.classList && p.dataset) p.classList.toggle('active', Number(p.dataset.step) === chMap[id]);
+      setActiveNavChapter(id);
+    }
+
+    if (typeof IntersectionObserver !== 'undefined' && typeof document !== 'undefined' && document.querySelectorAll && typeof window !== 'undefined') {
+      const chIds = ['chapterInspector', 'chapterTrap', 'chapterGraph', 'chapterProvenance', 'chapterSignals', 'chapterTimeMachine', 'chapterLogbook', 'chapterProof'];
+      const obs = new IntersectionObserver((entries) => {
+        if (Date.now() < navLockUntil) return;
+        let bestId = null;
+        let bestDist = Infinity;
+        const focusY = (window.innerHeight || 800) * 0.35;
+        for (const id of chIds) {
+          const el = document.getElementById(id);
+          if (!el || typeof el.getBoundingClientRect !== 'function') continue;
+          const r = el.getBoundingClientRect();
+          if (r.bottom < 40 || r.top > (window.innerHeight || 800) * 0.78) continue;
+          const dist = Math.abs((r.top + Math.min(r.height, 260) * 0.4) - focusY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestId = id;
+          }
         }
+        if (bestId) setActiveNavChapter(bestId);
+      }, { threshold: [0, 0.25, 0.6] });
+      for (const id of chIds) {
+        const el = document.getElementById(id);
+        if (el) obs.observe(el);
       }
     }
 
