@@ -489,11 +489,20 @@
       justify-content: space-between;
       margin-bottom: 8px;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+    .svg-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .graph-box svg {
       width: 100%;
       height: auto;
       display: block;
+    }
+    @media (max-width: 680px) {
+      .svg-scroll svg { min-width: 640px; }
     }
     .svg-node { cursor: pointer; }
     .svg-node:hover rect { stroke-width: 2; }
@@ -626,15 +635,114 @@
 
     .telemetry-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 12px;
+    }
+    @media (max-width: 600px) {
+      .telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .metric-cell {
       background: var(--paper);
       border: 1px solid var(--rule);
       border-radius: 10px;
       padding: 8px 10px;
+      min-width: 0;
+    }
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+    .delta-pill {
+      display: block;
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+      border: 1px solid var(--amber-bd);
+      border-radius: 10px;
+      padding: 7px 12px;
+      margin-bottom: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .badge-BFF { background: var(--red-bg); color: var(--red-ink); border: 1px solid var(--red-bd); }
+    .badge-RECURRING, .badge-AMENDED, .badge-GAP { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid var(--amber-bd); }
+    .badge-CASA { background: var(--blue-bg); color: var(--blue-ink); border: 1px solid var(--blue-bd); }
+    .advisory-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      color: var(--amber-ink);
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+    .proof-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-subtle {
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--navy);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-subtle:hover { border-color: var(--navy); }
+    .ops-drawer {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .ops-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .ops-textarea {
+      width: 100%;
+      min-height: 62px;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      background: var(--paper);
+      padding: 8px 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+      resize: vertical;
+    }
+    .print-header { display: none; }
+    @media print {
+      body { background: #FFFFFF !important; color: #000000 !important; font-size: 11pt; }
+      .topbar, .segmented-wrap, .utility-strip, .ops-drawer, .no-print, .bench-section { display: none !important; }
+      .stage-grid { grid-template-columns: 1fr !important; }
+      .card-answer, .card-panel, .card-trap { box-shadow: none !important; border: 1px solid #888 !important; }
+      .print-header {
+        display: block !important;
+        border-bottom: 2px solid #000;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+        font-family: var(--mono);
+        font-size: 10.5pt;
+      }
     }
     .metric-val {
       font-family: var(--mono);
@@ -837,6 +945,14 @@
       </div>
     </section>
 
+    <div id="fileProtocolBanner" class="advisory-box no-print" style="display:none;">
+      <strong>Local File Protocol Notice:</strong> Browser WebAssembly Workers require HTTP origin instead of <code>file://</code>. Run <code>python3 -m http.server 8080 -d docs</code> and open <code>http://localhost:8080/</code>.
+    </div>
+
+    <div class="print-header">
+      <strong>FAA / EASA / CASA Airworthiness Compliance Worksheet (14 CFR &sect; 43.9 / &sect; 91.417(a)(2)(v))</strong> &mdash; Offline Graph Audit Record
+    </div>
+
     <section class="utility-strip">
       <div class="utility-card">
         <div class="utility-head">
@@ -856,8 +972,8 @@
 
       <div class="utility-card">
         <div class="utility-head">
-          <span class="utility-title">Relate Native Fulltext Search (ad_text_ft)</span>
-          <span style="font-size:12px;color:var(--muted);">Lucene + In-Graph Supersession Filter</span>
+          <span class="utility-title">Relate Hybrid Vector + Fulltext Search</span>
+          <span style="font-size:12px;color:var(--muted);">64-D Embedding + Lucene RRF &middot; Supersession Filter</span>
         </div>
         <div class="ft-row">
           <input id="qFulltext" placeholder="e.g. connecting rod, piston pin, flywheel" onkeydown="if(event.key==='Enter') runFulltextSearch()">
@@ -865,6 +981,28 @@
         </div>
       </div>
     </section>
+
+    <details class="ops-drawer no-print">
+      <summary>Hangar Logbook Paste &amp; Zero-Leak Client-Side Fleet Roster Audit (100% Offline WASM)</summary>
+      <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;">
+        <div>
+          <div class="utility-title" style="margin-bottom:6px;">Paste Unstructured Maintenance Log Entry</div>
+          <textarea id="logbookRawInput" class="ops-textarea" placeholder="e.g. N172SP Cessna 172S, Lyc IO-360-L2A, P/N LW-13923, SHIP 2018-06-01"></textarea>
+          <div class="proof-actions">
+            <button type="button" class="btn-subtle" id="parseLogbookBtn" onclick="parseAndRunLogbook()">Parse Logbook &amp; Check</button>
+          </div>
+        </div>
+        <div>
+          <div class="utility-title" style="margin-bottom:6px;">Zero-Leak Batch Fleet Roster Audit (CSV / Logs)</div>
+          <textarea id="fleetCsvInput" class="ops-textarea" placeholder="N172SP, Cessna 172S, Lycoming IO-360-L2A, LW-13923&#10;N42DA, Diamond DA42, ,&#10;N98PA, , Lycoming O-320, A1754001-23"></textarea>
+          <div class="proof-actions">
+            <button type="button" class="btn-subtle" id="runBatchAuditBtn" onclick="runBatchFleetAudit()">Audit Fleet Offline</button>
+            <span id="batchResultsSummary" style="font-family:var(--mono);font-size:11.5px;color:var(--navy);align-self:center;"></span>
+          </div>
+          <div id="batchResultsList" style="margin-top:8px;"></div>
+        </div>
+      </div>
+    </details>
 
     <div class="stage-grid">
       <section class="card-answer" aria-live="polite">
@@ -881,9 +1019,15 @@
         </aside>
 
         <aside class="card-panel">
-          <h2 class="card-heading">EASA &amp; Field Failure Signals</h2>
-          <p class="card-sub">Cross-authority EASA AD/SIB mirrors plus aggregated FAA SDR &amp; Transport Canada CADORS counts.</p>
+          <h2 class="card-heading">EASA, CASA &amp; Field Failure Signals</h2>
+          <p class="card-sub">Cross-authority EASA &amp; CASA AD mirrors plus FAA SDR, CADORS fatalities, UK AAIB &amp; 2025 GA Survey rates.</p>
           <div id="authorityPane"></div>
+        </aside>
+
+        <aside class="card-panel" id="radarCard">
+          <h2 class="card-heading">Pre-AD Signal Radar &amp; 2025 GA Survey</h2>
+          <p class="card-sub">Defect clusters normalized by 16.41M piston flight hours + CADORS fatalities.</p>
+          <div id="radarPane"></div>
         </aside>
 
         <aside class="card-panel" id="fulltextCard" style="display:none;">
@@ -955,10 +1099,18 @@
     let wasmReady = false;
     let wasmQuerySeq = 0;
     let lastWasmResult = null;
+    let lastEvalState = null;
+    let prevAsOf = null;
+    let prevActiveSet = null;
     const SLIDER_MIN_MS = Date.UTC(2005, 0, 1);
     const SLIDER_MAX_MS = Date.UTC(2026, 10, 28);
     const SLIDER_MAX_DAYS = Math.round((SLIDER_MAX_MS - SLIDER_MIN_MS) / 86400000);
     let wasmDebounceTimer = null;
+
+    if (typeof window !== 'undefined' && window.location && window.location.protocol === 'file:' && typeof document !== 'undefined') {
+      const fpb = document.getElementById('fileProtocolBanner');
+      if (fpb) fpb.style.display = 'block';
+    }
 
     function formatHumanDate(iso) {
       if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
@@ -1069,6 +1221,8 @@
             lastWasmResult = msg;
             if (msg.fulltextResult) renderFulltextPanel(msg.fulltextResult);
             renderWasmAugment(msg);
+          } else if (msg.type === 'batch_result') {
+            renderBatchResults(msg.items || [], msg.wasmMs);
           } else if (msg.type === 'error') {
             const wb = document.getElementById('wasmBadge');
             if (wb) wb.textContent = 'WASM Fallback';
@@ -1091,9 +1245,11 @@
         SEED = d;
         populatePickers(d);
         const inCorpus = (d.ads || []).filter(a => a.in_corpus !== false).length;
-        const easaLen = (d.easa || []).length;
+        const easaOnly = (d.easa || []).filter(e => (e.agency || 'EASA') === 'EASA').length;
+        const casaOnly = (d.easa || []).filter(e => e.agency === 'CASA').length;
         document.getElementById('corpusStatus').textContent =
-          `${inCorpus} FAA + ${easaLen} EASA rules · ${d.supersedes.length} links`;
+          `${inCorpus} FAA + ${easaOnly} EASA + ${casaOnly} CASA · ${d.supersedes.length} links`;
+        renderRadarPanel();
         bootWasmWorker(d);
         loadScenario('superseded');
       })
@@ -1125,8 +1281,9 @@
       setSliderFromDate(a.value || '2026-11-28');
       const btns = document.querySelectorAll ? document.querySelectorAll('#scenarioButtons button') : [];
       for (const b of btns) {
-        if (b.dataset && b.dataset.scenario === name) b.classList.add('primary');
-        else if (b.classList) b.classList.remove('primary');
+        const active = !!(b.dataset && b.dataset.scenario === name);
+        if (b.classList) b.classList.toggle('primary', active);
+        if (typeof b.setAttribute === 'function') b.setAttribute('aria-selected', active ? 'true' : 'false');
       }
       runQuery();
     }
@@ -1134,13 +1291,16 @@
     function buildSupersessionMaps() {
       const supBy = {};
       const supOf = {};
+      const amendBy = {};
       for (const e of (SEED.supersedes || [])) {
         if (e.rel === 'SUPERSEDES' || e.rel === 'RESCINDS') {
           (supBy[e.to_ad] = supBy[e.to_ad] || []).push(e.from_ad);
           (supOf[e.from_ad] = supOf[e.from_ad] || []).push(`${e.rel} ${e.to_ad}`);
+        } else if (e.rel === 'AMENDS') {
+          (amendBy[e.to_ad] = amendBy[e.to_ad] || []).push(e.from_ad);
         }
       }
-      return { supBy, supOf };
+      return { supBy, supOf, amendBy };
     }
 
     function runRagPreview(model, part, asOf, aircraft) {
@@ -1179,18 +1339,35 @@
     }
 
     function getSupersedingAdsAsOf(adNumber, asOf, supBy, adIndex) {
-      const visited = new Set();
+      const visited = new Set([adNumber]);
       const activeSuperseding = [];
+      const selfEff = (adIndex[adNumber] && adIndex[adNumber].effective) || '';
+      const reachesBack = (start) => {
+        const seen = new Set();
+        const q = [start];
+        while (q.length) {
+          const c = q.shift();
+          for (const nx of (supBy[c] || [])) {
+            const nad = adIndex[nx];
+            if (!nad || nad.effective > asOf) continue;
+            if (nx === adNumber) return true;
+            if (!seen.has(nx)) { seen.add(nx); q.push(nx); }
+          }
+        }
+        return false;
+      };
       let frontier = [adNumber];
-      for (let hop = 0; hop < 6 && frontier.length > 0; hop++) {
+      for (let hop = 0; hop < 20 && frontier.length > 0; hop++) {
         const next = [];
         for (const curr of frontier) {
           for (const newerId of (supBy[curr] || [])) {
             if (visited.has(newerId)) continue;
             visited.add(newerId);
             const nad = adIndex[newerId];
-            // Only traverse edges whose intermediate ADs are already effective on or before asOf
             if (!nad || nad.effective > asOf) continue;
+            if (reachesBack(newerId) && (selfEff > nad.effective || (selfEff === nad.effective && adNumber >= newerId))) {
+              continue;
+            }
             activeSuperseding.push(newerId);
             next.push(newerId);
           }
@@ -1214,10 +1391,11 @@
     function normalizeModelQuery(raw) {
       let s = (raw || '').trim().replace(/\s+/g, ' ').replace(/\*+$/, '');
       if (!s) return '';
-      s = s.replace(/^(?:Avco|Textron)\s+Lycoming\b/i, 'Lycoming');
+      s = s.replace(/^(?:Avco|Textron)\s+Lycoming\b(?:\s+Engines)?/i, 'Lycoming');
+      s = s.replace(/^Lycoming\s+Engines\b/i, 'Lycoming');
       s = s.replace(/^LYC\b/i, 'Lycoming');
       s = s.replace(/^Teledyne\s+Continental(?:\s+Motors)?\b/i, 'Continental');
-      s = s.replace(/^Continental\s+(?:Motors|Aerospace(?:\s+Technologies)?)\b/i, 'Continental');
+      s = s.replace(/^Continental\s+(?:Motors|Aerospace(?:\s+Technologies)?|Engines)\b/i, 'Continental');
       s = s.replace(/^(?:CONT|TCM|TELED)\b/i, 'Continental');
       s = s.replace(/^(?:Bombardier|BRP)[-\s]*(?:Rotax|Powertrain)\b/i, 'Rotax');
       s = s.replace(/^Rotax\s+ROTAX/i, 'Rotax ');
@@ -1227,7 +1405,10 @@
       s = s.replace(/^MCAULY\b/i, 'McCauley');
       s = s.replace(/^SNSNCH\b/i, 'Sensenich');
       s = s.replace(/\s+SERIES$/i, '');
-      s = s.replace(/\b0-(\d{3,4})\b/g, 'O-$1');
+      s = s.replace(/\b0-?(\d{3,4})(?:-?([A-Z]\w*))?\b/g, (_, n, suf) => `O-${n}${suf ? '-' + suf : ''}`);
+      if (s.includes('/') && !/\b[A-Z]?\d[A-Z]\d{3}\//.test(s)) {
+        s = s.replace(/\/[A-Z0-9-]+$/i, '');
+      }
       s = s.replace(/\bTAE\s*(\d{3})-?(\d{2})-?(\d{2,3})\b/gi, 'TAE $1-$2-$3');
       s = s.replace(
         /\b(AEIO|AIO|GO|GSO|GTSIO|HIO|HO|IGSO|IGO|IO|IOF|IVO|LHIO|LIO|LO|LTIO|LTSIO|LTO|O|SO|TEO|TIGO|TIO|TIVO|TO|TSIO|TSIOF|TVO|VO|VSO)(?:[-\s]+)?(\d{3,4})(?:-?([A-Z]\w*))?\b/gi,
@@ -1243,11 +1424,12 @@
       const m = (modelName || '').toLowerCase();
       const q = normalizeModelQuery(query).toLowerCase();
       if (!q) return true;
+      const mShort = m.replace(/^(lycoming|continental|rotax)\s+/, '');
       const isRotaxSeriesVariant =
         m.startsWith('rotax 91') &&
         (m.endsWith('2a') || m.endsWith('2f') || m.endsWith('2s') || m.endsWith('4f')) &&
         ['1', '2', '3', '4'].some(d => q === m + d);
-      return m === q || m.endsWith(' ' + q) || m.startsWith(q + '-') || m.includes(' ' + q + '-') || q.startsWith(m + '-') || isRotaxSeriesVariant;
+      return m === q || m.endsWith(' ' + q) || m.startsWith(q + '-') || m.includes(' ' + q + '-') || q.startsWith(m + '-') || (' ' + q).includes(' ' + mShort + '-') || isRotaxSeriesVariant;
     }
 
     function resolveAircraftSeed(aircraft) {
@@ -1389,10 +1571,49 @@
         return { verdict: 'UNKNOWN', resolvedEngines, findings: [{ ad: null, verdict: 'UNKNOWN', reason: 'Provide an Engine Model or Part Number to evaluate.' }] };
       }
 
-      const { supBy, supOf } = buildSupersessionMaps();
+      const { supBy, supOf, amendBy } = buildSupersessionMaps();
       const adIndex = {};
       const inCorpusModels = new Set();
       const inCorpusParts = new Set();
+
+      const isoDays = (iso) => {
+        if (!isValidIsoDate(iso)) return null;
+        const [y, m, d] = iso.split('-').map(n => parseInt(n, 10));
+        return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+      };
+      const computeBoundaries = (adObj, rulesList) => {
+        const out = [];
+        const dAsof = isoDays(asOf), dEff = isoDays(adObj.effective);
+        if (dAsof !== null && dEff !== null) {
+          const diff = Math.abs(dAsof - dEff);
+          if (diff > 0 && diff <= 14) out.push(`AD ${adObj.number}: Check date within ${diff}d of effective ${adObj.effective}.`);
+        }
+        for (const r of (rulesList || [])) {
+          const cf = r.condition_field || '';
+          const pairs = [[r.cutoff_date, cf.includes('ship') ? shippedAt : installedAt], [r.ship_date_start, shippedAt], [r.ship_date_end, shippedAt]];
+          for (const [b, v] of pairs) {
+            const db = isoDays(b), dv = isoDays(v);
+            if (db !== null && dv !== null && Math.abs(db - dv) <= 14) {
+              out.push(`AD ${adObj.number}: Date ${v} is within ${Math.abs(db - dv)}d of rule boundary ${b}.`);
+            }
+          }
+          if (r.serial_range && serialNumber) {
+            const snm = String(serialNumber).match(/\d{3,10}/);
+            if (snm) {
+              const snum = parseInt(snm[0], 10);
+              const rgx = /(\d{3,10})\s*(?:-|to|through|thru)\s*(\d{3,10})/gi;
+              let rm;
+              while ((rm = rgx.exec(r.serial_range)) !== null) {
+                const lo = parseInt(rm[1], 10), hi = parseInt(rm[2], 10);
+                if ((snum < lo && lo - snum <= 5) || (snum > hi && snum - hi <= 5)) {
+                  out.push(`AD ${adObj.number}: Serial ${serialNumber} within 5 of range ${rm[1]}-${rm[2]}.`);
+                }
+              }
+            }
+          }
+        }
+        return [...new Set(out)];
+      };
 
       for (const a of (SEED.ads || [])) {
         adIndex[a.number] = a;
@@ -1442,7 +1663,7 @@
           let verdict = 'ACTIVE', reason = `AD ${adNumber} is in force as of ${formatHumanDate(asOf)}.`;
           if (rules.length) {
             const outcomes = rules.map(r => evalRuleCondition(r, installedAt, shippedAt, serialNumber));
-            const chosen = outcomes.find(o => o.verdict === 'INCOMPLETE') || outcomes.find(o => o.verdict === 'ACTIVE') || outcomes[0];
+            const chosen = outcomes.find(o => o.verdict === 'ACTIVE') || outcomes.find(o => o.verdict === 'INCOMPLETE') || outcomes[0];
             verdict = chosen.verdict;
             reason = chosen.reason;
           } else if (
@@ -1453,7 +1674,17 @@
             verdict = 'INCOMPLETE';
             reason = `Enter ${ad.missing_field_hint} above: FAA Directive #${ad.number} requires this fact before clearing applicability.`;
           }
-          return { verdict, resolvedModel: targetModel, resolvedEngines, findings: [{ ad, verdict, reason, provenance: supOf[ad.number] || [] }] };
+          const amendedBy = (amendBy[ad.number] || []).filter(n => !adIndex[n] || adIndex[n].effective <= asOf);
+          const hasGap = (supOf[ad.number] || []).some(edge => {
+            const tid = edge.replace(/^(SUPERSEDES|RESCINDS|AMENDS)\s+/, '');
+            return !adIndex[tid] || adIndex[tid].in_corpus === false;
+          });
+          return {
+            verdict,
+            resolvedModel: targetModel,
+            resolvedEngines,
+            findings: [{ ad, verdict, reason, provenance: supOf[ad.number] || [], amendedBy, hasGap, boundaries: computeBoundaries(ad, rules) }]
+          };
         }
 
         if (targetModel && ![...inCorpusModels].some(mm => modelMatches(mm, targetModel))) {
@@ -1480,15 +1711,19 @@
         for (const ad of active) {
           const rules = (SEED.part_rules || []).filter(r => r.ad_number === ad.number && (!part || (r.pn || '').toUpperCase() === part.toUpperCase()));
           let verdict = 'ACTIVE', reason = `Current active FAA directive as of ${formatHumanDate(asOf)}.`;
+          let missingField = null;
           if (rules.length) {
             const outcomes = rules.map(r => evalRuleCondition(r, installedAt, shippedAt, serialNumber));
-            const inc = outcomes.find(o => o.verdict === 'INCOMPLETE');
             const act = outcomes.find(o => o.verdict === 'ACTIVE');
-            const chosen = inc || act || outcomes[0];
+            const inc = outcomes.find(o => o.verdict === 'INCOMPLETE');
+            const chosen = act || inc || outcomes[0];
             verdict = chosen.verdict;
             reason = chosen.reason;
-            if (verdict === 'INCOMPLETE') hasIncomplete = true;
-            else if (verdict === 'ACTIVE') hasActive = true;
+            if (verdict === 'INCOMPLETE') {
+              hasIncomplete = true;
+              const mr = rules.find(r => r.condition_field);
+              missingField = mr ? mr.condition_field : ad.missing_field_hint || null;
+            } else if (verdict === 'ACTIVE') hasActive = true;
           } else if (
             (ad.missing_field_hint === 'serial_number' && !serialNumber) ||
             (ad.missing_field_hint === 'installed_at' && !installedAt) ||
@@ -1496,12 +1731,34 @@
           ) {
             verdict = 'INCOMPLETE';
             hasIncomplete = true;
+            missingField = ad.missing_field_hint;
             reason = `Enter ${ad.missing_field_hint} above: FAA Directive #${ad.number} requires this fact before clearing applicability.`;
           } else {
             hasActive = true;
           }
-          findings.push({ ad, verdict, reason, provenance: supOf[ad.number] || [] });
+          const amendedBy = (amendBy[ad.number] || []).filter(n => !adIndex[n] || adIndex[n].effective <= asOf);
+          const hasGap = (supOf[ad.number] || []).some(edge => {
+            const tid = edge.replace(/^(SUPERSEDES|RESCINDS|AMENDS)\s+/, '');
+            return !adIndex[tid] || adIndex[tid].in_corpus === false;
+          });
+          findings.push({
+            ad,
+            verdict,
+            missingField,
+            reason,
+            provenance: supOf[ad.number] || [],
+            amendedBy,
+            hasGap,
+            boundaries: computeBoundaries(ad, rules)
+          });
         }
+        const vRank = { ACTIVE: 4, INCOMPLETE: 3, SUPERSEDED: 2, EXEMPT: 1, UNKNOWN: 0 };
+        const uRank = { BEFORE_FURTHER_FLIGHT: 4, URGENT_TIS: 3, RECURRING: 2, STANDARD: 1 };
+        findings.sort((a, b) =>
+          (vRank[b.verdict] || 0) - (vRank[a.verdict] || 0) ||
+          (uRank[(b.ad && b.ad.urgency_tier) || 'STANDARD'] || 1) - (uRank[(a.ad && a.ad.urgency_tier) || 'STANDARD'] || 1) ||
+          ((b.ad && b.ad.effective) || '').localeCompare((a.ad && a.ad.effective) || '')
+        );
         const overall = hasActive ? 'ACTIVE' : (hasIncomplete ? 'INCOMPLETE' : 'EXEMPT');
         return { verdict: overall, resolvedModel: targetModel, resolvedEngines, findings };
       }
@@ -1640,14 +1897,17 @@
 
       if (oldNum) {
         const isSupBy = nodeVerdict === 'SUPERSEDED';
+        const adIdxMap = Object.fromEntries((SEED.ads || []).map(a => [a.number, a]));
+        const isOldStub = !adIdxMap[oldNum] || adIdxMap[oldNum].in_corpus === false;
         nodes.push({
           x: xAd, y: yPart, w: nodeW,
-          label: isSupBy ? 'SUPERSEDED BY' : 'SUPERSEDED',
+          label: isSupBy ? 'SUPERSEDED BY' : (isOldStub ? 'STUB (PRE-1994 GAP)' : 'SUPERSEDED'),
           sub: oldNum,
-          fill: isSupBy ? '#EAF4EC' : '#FDECEE',
-          stroke: isSupBy ? '#1B5427' : '#F0C2C4',
-          ink: isSupBy ? '#1B5427' : '#8E2321',
-          detail: isSupBy ? `Superseded by newer AD ${oldNum}` : `Replaced AD ${oldNum} — excluded from active compliance`
+          fill: isSupBy ? '#EAF4EC' : (isOldStub ? '#FBF4DE' : '#FDECEE'),
+          stroke: isSupBy ? '#1B5427' : (isOldStub ? '#734B00' : '#F0C2C4'),
+          ink: isSupBy ? '#1B5427' : (isOldStub ? '#734B00' : '#8E2321'),
+          dashed: isOldStub,
+          detail: isSupBy ? `Superseded by newer AD ${oldNum}` : (isOldStub ? `Unparsed pre-1994 stub ${oldNum} — verify FAA DRS archive` : `Replaced AD ${oldNum} — excluded from active compliance`)
         });
       }
 
@@ -1689,7 +1949,7 @@
 
       const svgNodes = nodes.map((nd, i) => `
         <g class="svg-node" role="button" tabindex="0" data-idx="${i}" data-detail="${esc(nd.detail)}" aria-label="${esc(nd.label)}: ${esc(nd.sub)}">
-          <rect x="${nd.x}" y="${nd.y}" width="${nd.w}" height="${nodeH}" rx="10" fill="${nd.fill}" stroke="${nd.stroke}" stroke-width="1.5"/>
+          <rect x="${nd.x}" y="${nd.y}" width="${nd.w}" height="${nodeH}" rx="10" fill="${nd.fill}" stroke="${nd.stroke}" stroke-width="1.5" ${nd.dashed ? 'stroke-dasharray="4 4"' : ''}/>
           <text x="${nd.x + nd.w / 2}" y="${nd.y + 21}" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="700" fill="${nd.ink}">${esc(nd.label)}</text>
           <text x="${nd.x + nd.w / 2}" y="${nd.y + 40}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#161A1E">${esc(nd.sub)}</text>
         </g>
@@ -1697,11 +1957,13 @@
 
       return `
         <div class="graph-box">
-          <div class="graph-box-head"><span class="kicker">Interactive Provenance Subgraph</span><span style="font-size:11.5px;color:var(--muted);">Click any node to inspect</span></div>
-          <svg viewBox="0 0 ${viewW} ${viewH}" width="${viewW}" height="${viewH}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Directive provenance subgraph" style="width:100%;height:auto;display:block;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;">
-            ${svgNodes}
-            ${svgArrows}
-          </svg>
+          <div class="graph-box-head"><span class="kicker">Interactive Provenance Subgraph</span><span style="font-size:11.5px;color:var(--muted);">Click or focus any node &middot; Scroll horizontally on narrow screens</span></div>
+          <div class="svg-scroll">
+            <svg viewBox="0 0 ${viewW} ${viewH}" width="${viewW}" height="${viewH}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Directive provenance subgraph" style="width:100%;height:auto;display:block;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;">
+              ${svgNodes}
+              ${svgArrows}
+            </svg>
+          </div>
           <div id="nodeInspector" class="node-inspector">Selected: ${esc(ad.number)} (${esc(nodeVerdict)}) &mdash; ${esc(ad.title)}</div>
         </div>
       `;
@@ -1738,14 +2000,17 @@
         if (e.mirrors_faa && ads.includes(e.mirrors_faa)) return true;
         if (normModel && (e.models || []).some(mm => modelMatches(mm, normModel))) return true;
         return false;
-      }).slice(0, 5);
+      }).slice(0, 10);
 
-      let mSdr = 0, mCad = 0;
+      let mSdr = 0, mCad = 0, mAcc = 0, mFat = 0, mRate = 0;
       if (normModel) {
         for (const s of (SEED.model_signals || [])) {
           if (modelMatches(s.model, normModel)) {
             mSdr += s.sdr_count || 0;
             mCad += s.cadors_count || 0;
+            mAcc += s.cadors_accidents || 0;
+            mFat += s.cadors_fatalities || 0;
+            mRate = Math.max(mRate, s.sdr_per_100k_fleet_hours || 0);
           }
         }
       }
@@ -1756,7 +2021,14 @@
         }
       }
       const adSdr = (res.findings || []).reduce((acc, f) => acc + (f.ad && f.ad.sdr_count ? f.ad.sdr_count : 0), 0);
-      renderAuthorityHtml(easa, { model_sdr_count: mSdr, model_cadors_count: mCad, part_sdr_count: pSdr || adSdr });
+      renderAuthorityHtml(easa, {
+        model_sdr_count: mSdr,
+        model_cadors_count: mCad,
+        model_cadors_accidents: mAcc,
+        model_cadors_fatalities: mFat,
+        sdr_per_100k_fleet_hours: mRate,
+        part_sdr_count: pSdr || adSdr
+      });
     }
 
     function renderAuthorityHtml(easaList, telemetry) {
@@ -1766,26 +2038,189 @@
       const adPartSdr = Math.max(t.part_sdr_count || 0, t.ad_sdr_count || 0);
       let html = `
         <div class="telemetry-grid">
-          <div class="metric-cell"><div class="metric-val">${esc(t.model_sdr_count || 0)}</div><div class="metric-lbl">Engine FAA SDRs</div></div>
-          <div class="metric-cell"><div class="metric-val">${esc(t.model_cadors_count || 0)}</div><div class="metric-lbl">TC CADORS Reports</div></div>
+          <div class="metric-cell"><div class="metric-val">${esc(t.model_sdr_count || 0)}</div><div class="metric-lbl">FAA SDR Reports</div></div>
+          <div class="metric-cell"><div class="metric-val">${esc(t.model_cadors_accidents || 0)} / ${esc(t.model_cadors_fatalities || 0)}</div><div class="metric-lbl">CADORS Acc / Fatal</div></div>
+          <div class="metric-cell"><div class="metric-val">${esc(Number(t.sdr_per_100k_fleet_hours || 0).toFixed(2))}</div><div class="metric-lbl">SDR / 100k Fleet Hrs</div></div>
+          <div class="metric-cell"><div class="metric-val">${esc(t.model_cadors_count || 0)}</div><div class="metric-lbl">TC CADORS Rows</div></div>
           <div class="metric-cell"><div class="metric-val">${esc(adPartSdr)}</div><div class="metric-lbl">AD / Part SDRs</div></div>
         </div>
       `;
       if (!easaList || !easaList.length) {
-        html += `<div style="font-size:12.5px;color:var(--muted);">No mirrored EASA AD/SIB records for this specific query scope.</div>`;
+        html += `<div style="font-size:12.5px;color:var(--muted);">No mirrored EASA or CASA AD/SIB records for this specific query scope.</div>`;
       } else {
-        html += easaList.map(e => `
-          <div class="trap-item">
-            <div class="trap-rank">
-              <span class="badge badge-EXEMPT">${esc(e.kind || 'AD')}</span>
-              <span>EASA ${esc(e.ad_number)}</span>
-              ${e.mirrors_faa ? `<span style="font-size:11px;color:var(--muted);">mirrors FAA ${esc(e.mirrors_faa)}</span>` : ''}
+        html += easaList.map(e => {
+          const agency = e.agency || 'EASA';
+          const badgeCls = agency === 'CASA' ? 'badge-CASA' : 'badge-EXEMPT';
+          return `
+            <div class="trap-item">
+              <div class="trap-rank">
+                <span class="badge ${badgeCls}">${esc(agency)} ${esc(e.kind || 'AD')}</span>
+                <span>${esc(e.ad_number)}</span>
+                ${e.mirrors_faa ? `<span style="font-size:11px;color:var(--muted);">mirrors FAA ${esc(e.mirrors_faa)}</span>` : ''}
+              </div>
+              <div class="trap-title">${esc(e.subject || '')}${e.effective ? ' &middot; ' + esc(formatHumanDate(e.effective)) : ''}</div>
             </div>
-            <div class="trap-title">${esc(e.subject || '')} &middot; ${esc(formatHumanDate(e.effective))}</div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
       pane.innerHTML = html;
+    }
+
+    function renderRadarPanel() {
+      const pane = document.getElementById('radarPane');
+      if (!pane) return;
+      const clusters = (SEED.pre_ad_signal_clusters || []).slice(0, 6);
+      const ga = SEED.ga_survey_2025 || {};
+      const hoursM = ga.total_piston_flight_hours ? (ga.total_piston_flight_hours / 1e6).toFixed(2) + 'M' : '16.41M';
+      const activeK = ga.total_piston_active_aircraft ? Math.round(ga.total_piston_active_aircraft / 1000) + 'k' : '142k';
+      if (!clusters.length) {
+        pane.innerHTML = `<div style="font-size:12.5px;color:var(--muted);">Baseline: ${esc(hoursM)} annual US piston flight hours across ${esc(activeK)} active piston aircraft (FAA 2025 GA Survey).</div>`;
+        return;
+      }
+      pane.innerHTML = `
+        <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:8px;">FAA 2025 GA Survey Baseline: ${esc(hoursM)} Piston Hrs &middot; ${esc(activeK)} Active Aircraft</div>
+        ${clusters.map(c => `
+          <div class="trap-item">
+            <div class="trap-rank">
+              <span>${esc(c.model)}</span>
+              <span class="badge ${c.signal_flag === 'PRE_AD_WATCH' ? 'badge-INCOMPLETE' : 'badge-EXEMPT'}">${esc(c.signal_flag || 'CORROBORATED')}</span>
+            </div>
+            <div class="trap-title">SDR ${esc(c.sdr_count)} (${esc(c.sdr_per_100k_fleet_hours)}/100k hr) &middot; CADORS ${esc(c.cadors_accidents)} acc / ${esc(c.cadors_fatalities)} fatal</div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function parseLogbookEntryJs(rawText) {
+      const t = String(rawText || '').trim();
+      if (!t) return {};
+      const tail = (t.match(/\b(N\d{1,5}[A-Z]{0,2}|C-[A-Z]{4}|G-[A-Z]{4}|VH-[A-Z]{3})\b/i) || [])[1] || '';
+      const ac = (t.match(/\b((?:Cessna|C)\s*[-]?\s*(?:150|152|172|177|180|182|206|210)[A-Z0-9-]*|Piper\s*PA-?\d{2}[A-Z0-9-]*|Diamond\s*DA\s*(?:20|40|42)[A-Z0-9-]*|Beech(?:craft)?\s*(?:33|35|36|55|58)[A-Z0-9-]*|Mooney\s*M20[A-Z0-9-]*)\b/i) || [])[1] || '';
+      const eng = (t.match(/\b((?:(?:Avco|Textron)?\s*Lycoming|LYC|(?:Teledyne)?\s*Continental|TCM|CONT|Rotax|Austro|Hartzell|McCauley)?\s*(?:AEIO|AIO|GO|GSO|GTSIO|HIO|HO|IGSO|IGO|IO|IOF|IVO|LHIO|LIO|LO|LTIO|LTSIO|LTO|O|SO|TEO|TIGO|TIO|TIVO|TO|TSIO|TSIOF|TVO|VO|VSO|0)[-\s]?\d{3,4}(?:-[A-Z0-9]+)?|(?:Rotax\s*)?91[2456]\s*(?:UL|ULS|IS|ISC\d?)|TAE\s*125-\d{2}-\d{2,3})\b/i) || [])[1] || '';
+      const pn = (t.match(/\b(?:P\/?N|PART\s*(?:NO\.?|NUMBER)?)\s*[:#=]?\s*([A-Z0-9][A-Z0-9-]{2,24})\b/i) || [])[1] || '';
+      const sn = (t.match(/\b(?:S\/?N|SERIAL\s*(?:NO\.?|NUMBER)?)\s*[:#=]?\s*([A-Z0-9][A-Z0-9-]{2,24})\b/i) || [])[1] || '';
+      const toIso = (d) => {
+        if (!d) return '';
+        if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+        const mm = d.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+        return mm ? `${mm[3]}-${mm[1]}-${mm[2]}` : '';
+      };
+      const ship = toIso((t.match(/\b(?:SHIP(?:PED)?|MFG|DOM)\s*[:#=]?\s*(\d{4}-\d{2}-\d{2}|\d{2}\/\d{2}\/\d{4})\b/i) || [])[1]);
+      const inst = toIso((t.match(/\b(?:INST(?:ALLED)?|C\/?W)\s*[:#=]?\s*(\d{4}-\d{2}-\d{2}|\d{2}\/\d{2}\/\d{4})\b/i) || [])[1]);
+      const adM = t.match(/\bAD(?:\s*(?:NO\.?|#|:))?\s*((?:1[89]\d{2}|2\d{3}|\d{2})-\d{2}-\d{2}(?:\s*R\d+)?)\b/i);
+      return { tail, aircraft: ac, model: normalizeModelQuery(eng), part: pn.toUpperCase(), serial: sn.toUpperCase(), shippedAt: ship, installedAt: inst, adNumber: adM ? normalizeAdNumber(adM[1]) : '' };
+    }
+
+    function parseAndRunLogbook() {
+      const box = document.getElementById('logbookRawInput');
+      if (!box) return;
+      const p = parseLogbookEntryJs(box.value);
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+      setVal('qAircraft', p.aircraft);
+      setVal('qModel', p.model);
+      setVal('qPart', p.part);
+      setVal('qAd', p.adNumber);
+      setVal('qShipDate', p.shippedAt);
+      setVal('qDate', p.installedAt);
+      setVal('qSerial', p.serial);
+      runQuery();
+    }
+
+    function parseFleetCsvJs(raw) {
+      const lines = String(raw || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const rows = [];
+      for (let i = 0; i < lines.length; i++) {
+        const l = lines[i];
+        if (i === 0 && /\b(tail|aircraft|model|part)\b/i.test(l) && l.includes(',')) continue;
+        if (l.includes(',') && !/\b(?:P\/?N|S\/?N|INST|SHIP)\b/i.test(l)) {
+          const cols = l.split(',').map(c => c.trim());
+          rows.push({
+            tail: cols[0] || `ROW-${i + 1}`,
+            aircraft: cols[1] || '',
+            model: cols[2] || '',
+            part: cols[3] || '',
+            serial: cols[4] || '',
+            shippedAt: cols[5] || '',
+            installedAt: cols[6] || '',
+          });
+        } else {
+          const parsed = parseLogbookEntryJs(l);
+          rows.push({ tail: parsed.tail || `LOG-${i + 1}`, ...parsed });
+        }
+      }
+      return rows;
+    }
+
+    function renderBatchResults(items, msLabel) {
+      const sumEl = document.getElementById('batchResultsSummary');
+      const listEl = document.getElementById('batchResultsList');
+      if (!sumEl || !listEl) return;
+      let activeCnt = 0, incCnt = 0, exCnt = 0, bffCnt = 0;
+      const htmlRows = items.map(it => {
+        const res = evaluateGraphSeed(
+          it.model || it.resolvedModel || '',
+          it.part || '',
+          it.installedAt || '',
+          it.asOf || '2026-11-28',
+          it.serial || '',
+          it.aircraft || '',
+          it.adNumber || '',
+          it.shippedAt || ''
+        );
+        if (res.verdict === 'ACTIVE') activeCnt += 1;
+        else if (res.verdict === 'INCOMPLETE') incCnt += 1;
+        else if (res.verdict === 'EXEMPT') exCnt += 1;
+        const bff = (res.findings || []).filter(f => f.verdict === 'ACTIVE' && f.ad && f.ad.urgency_tier === 'BEFORE_FURTHER_FLIGHT').length;
+        bffCnt += bff;
+        const wasmHits = Array.isArray(it.rows) ? `${it.rows.length} WASM rows · ` : '';
+        return `<div class="trap-item"><div class="trap-rank"><span>${esc(it.tail)}</span><span class="badge badge-${esc(res.verdict)}">${esc(res.verdict)}</span>${bff ? `<span class="badge badge-BFF">${bff} GROUNDING</span>` : ''}<span style="color:var(--muted);">${wasmHits}${esc(it.aircraft || res.resolvedModel || it.resolvedModel || it.part)}</span></div></div>`;
+      }).join('');
+      sumEl.textContent = `Fleet Audit (${items.length} aircraft${msLabel ? ', ' + msLabel + 'ms WASM' : ''}): ${activeCnt} ACTIVE (${bffCnt} grounding), ${incCnt} INCOMPLETE, ${exCnt} EXEMPT`;
+      listEl.innerHTML = htmlRows;
+    }
+
+    function runBatchFleetAudit() {
+      const box = document.getElementById('fleetCsvInput');
+      if (!box) return;
+      const rows = parseFleetCsvJs(box.value);
+      const asOf = (document.getElementById('qAsOf') && document.getElementById('qAsOf').value.trim()) || '2026-11-28';
+      if (wasmReady && wasmWorker) {
+        wasmQuerySeq += 1;
+        wasmWorker.postMessage({ type: 'batch_query', id: wasmQuerySeq, payload: { fleet: rows, asOf } });
+      } else {
+        renderBatchResults(rows.map(r => ({ ...r, asOf })), null);
+      }
+    }
+
+    async function downloadProvReceipt() {
+      if (!lastEvalState) return;
+      const core = {
+        schema: 'still-in-force/prov-o-receipt/v1',
+        regulation_basis: ['14 CFR 39.13', '14 CFR 43.9', '14 CFR 91.417(a)(2)(v)'],
+        query: lastEvalState.query,
+        overall_verdict: lastEvalState.res.verdict,
+        provenance: (lastEvalState.res.findings || []).map(f => ({
+          ad_number: f.ad ? f.ad.number : null,
+          verdict: f.verdict,
+          urgency_tier: (f.ad && f.ad.urgency_tier) || 'STANDARD',
+          amended_by: f.amendedBy || [],
+          reason: f.reason
+        }))
+      };
+      const canon = JSON.stringify(core);
+      let hex = 'offline-hash';
+      if (typeof crypto !== 'undefined' && crypto.subtle && typeof TextEncoder !== 'undefined') {
+        const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canon));
+        hex = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      const receipt = { ...core, generated_at_utc: new Date().toISOString(), receipt_hash: hex };
+      if (typeof Blob !== 'undefined' && typeof URL !== 'undefined') {
+        const blob = new Blob([JSON.stringify(receipt, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `ad-receipt-${hex.slice(0, 12)}.json`;
+        a.click();
+      }
     }
 
     function renderFulltextPanel(ft) {
@@ -1793,9 +2228,10 @@
       const pane = document.getElementById('fulltextPane');
       if (!card || !pane || !ft) return;
       card.style.display = 'block';
+      const modeHdr = ft.searchMode ? `<div style="font-family:var(--mono);font-size:11px;color:var(--navy);margin-bottom:6px;">Index Mode: ${esc(ft.searchMode)}</div>` : '';
       const activeHtml = (ft.active_hits || []).slice(0, 4).map(h => `
         <div class="trap-item">
-          <div class="trap-rank"><span class="badge badge-ACTIVE">ACTIVE</span><span>FAA ${esc(h.ad_number)}</span><span style="color:var(--muted);">score ${Number(h.score || 0).toFixed(2)}</span></div>
+          <div class="trap-rank"><span class="badge badge-ACTIVE">ACTIVE</span><span>FAA ${esc(h.ad_number)}</span><span style="color:var(--muted);">score ${Number(h.score || 0).toFixed(3)}</span></div>
           <div class="trap-title">${esc(h.title || '')}</div>
         </div>
       `).join('') || '<div style="font-size:12.5px;color:var(--muted);padding:6px 0;">No active FAA hits.</div>';
@@ -1809,12 +2245,12 @@
 
       const easaHtml = (ft.easa_hits || []).slice(0, 3).map(e => `
         <div class="trap-item">
-          <div class="trap-rank"><span class="badge badge-EXEMPT">${esc(e.kind || 'EASA')}</span><span>EASA ${esc(e.ad_number)}</span><span style="color:var(--muted);">score ${Number(e.score || 0).toFixed(2)}</span></div>
+          <div class="trap-rank"><span class="badge ${e.agency === 'CASA' ? 'badge-CASA' : 'badge-EXEMPT'}">${esc(e.agency || 'EASA')} ${esc(e.kind || '')}</span><span>${esc(e.ad_number)}</span><span style="color:var(--muted);">score ${Number(e.score || 0).toFixed(2)}</span></div>
           <div class="trap-title">${esc(e.subject || '')}${e.effective ? ' &middot; ' + esc(formatHumanDate(e.effective)) : ''}</div>
         </div>
       `).join('');
 
-      pane.innerHTML = activeHtml + trapHtml + easaHtml;
+      pane.innerHTML = modeHdr + activeHtml + trapHtml + easaHtml;
     }
 
     function runFulltextSearch() {
@@ -1955,13 +2391,46 @@
       setSliderFromDate(asOf);
       document.getElementById('ragPane').innerHTML = runRagPreview(model, part, asOf, aircraft);
       const res = evaluateGraphSeed(model, part, condDate, asOf, serialNumber, aircraft, adNumber, sdEl ? shippedAt : undefined);
+      lastEvalState = { res, query: { aircraft, model, part, adNumber, shippedAt, installedAt: condDate, serialNumber, asOf } };
       const banner = plainVerdictSummary(res.verdict);
+
+      const activeFindings = (res.findings || []).filter(f => f.verdict === 'ACTIVE' && f.ad);
+      const incFindings = (res.findings || []).filter(f => f.verdict === 'INCOMPLETE' && f.ad);
+      const bffCount = activeFindings.filter(f => f.ad.urgency_tier === 'BEFORE_FURTHER_FLIGHT').length;
+      const curActiveSet = new Set(activeFindings.map(f => f.ad.number));
+      let deltaHtml = '';
+      if (prevAsOf && prevAsOf !== asOf && prevActiveSet) {
+        const added = [...curActiveSet].filter(n => !prevActiveSet.has(n));
+        const removed = [...prevActiveSet].filter(n => !curActiveSet.has(n));
+        if (added.length || removed.length) {
+          deltaHtml = `<div class="delta-pill">Time-Travel Delta (${esc(prevAsOf)} &rarr; ${esc(asOf)}): ${added.length ? '+' + added.length + ' Active (' + esc(added.slice(0, 3).join(', ')) + ') ' : ''}${removed.length ? '&minus;' + removed.length + ' Superseded/Inactive (' + esc(removed.slice(0, 3).join(', ')) + ')' : ''}</div>`;
+        }
+      }
+      prevAsOf = asOf;
+      prevActiveSet = curActiveSet;
+
+      const missingGroups = {};
+      for (const f of incFindings) {
+        if (f.missingField) (missingGroups[f.missingField] = missingGroups[f.missingField] || []).push(f.ad.number);
+      }
+      const coalescedHtml = Object.keys(missingGroups).length ? `<div class="advisory-box"><strong>Minimal Missing Input (SAT Coalesced):</strong> ${Object.entries(missingGroups).map(([k, ads]) => `Supplying <code>${esc(k)}</code> resolves ${ads.length} AD(s)`).join(' &middot; ')}</div>` : '';
+      const allBoundaries = [...new Set((res.findings || []).flatMap(f => f.boundaries || []))];
+      const boundaryHtml = allBoundaries.length ? `<div class="advisory-box"><strong>Near-Boundary Verify (Non-Blocking):</strong> ${esc(allBoundaries.slice(0, 2).join(' | '))}</div>` : '';
 
       let resolvedBanner = '';
       if (aircraft && res.resolvedEngines && res.resolvedEngines.length) {
         const engText = [...new Set(res.resolvedEngines.map(e => e.engine_model))].join(' | ');
         resolvedBanner = `<div style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--navy);">Airframe Resolution: <strong>${esc(aircraft)}</strong> &rarr; POWERED_BY &rarr; <strong>${esc(engText)}</strong> (${esc(res.resolvedEngines[0].source || 'TC-CCARCS')})</div>`;
       }
+
+      const summaryBarHtml = (res.findings || []).some(f => f.ad) ? `
+        <div class="summary-bar" aria-label="1-glance compliance summary">
+          <span><strong>ACTIVE:</strong> ${activeFindings.length}</span>
+          ${bffCount ? `<span class="badge badge-BFF">GROUNDING (BEFORE FLIGHT): ${bffCount}</span>` : ''}
+          <span><strong>INCOMPLETE:</strong> ${incFindings.length}</span>
+          <span><strong>AS-OF:</strong> ${esc(asOf)}</span>
+        </div>
+      ` : '';
 
       let html = `
         <div class="verdict-hero v-${esc(res.verdict)}">
@@ -1972,17 +2441,35 @@
           <div class="verdict-title">${esc(banner.title)}</div>
           <div class="verdict-copy">${esc(banner.sub)}</div>
           ${resolvedBanner}
+          <div class="proof-actions no-print">
+            <button type="button" class="btn-subtle" id="downloadReceiptBtn" onclick="downloadProvReceipt()">Download SHA-256 PROV-O Receipt</button>
+            <button type="button" class="btn-subtle" onclick="window.print()">Print &sect; 91.417 Worksheet</button>
+          </div>
         </div>
+        ${deltaHtml}
+        ${summaryBarHtml}
+        ${coalescedHtml}
+        ${boundaryHtml}
         ${renderProvenanceSvg(res, model, part, aircraft)}
       `;
 
       html += res.findings.map(f => {
         if (!f.ad) return `<div class="finding"><div class="finding-reason">${esc(f.reason)}</div></div>`;
         const fv = f.verdict || res.verdict;
+        const tier = f.ad.urgency_tier || 'STANDARD';
+        const tierBadge = (fv === 'ACTIVE' && tier === 'BEFORE_FURTHER_FLIGHT')
+          ? `<span class="badge badge-BFF" style="margin-left:6px;">BEFORE FURTHER FLIGHT</span>`
+          : ((fv === 'ACTIVE' && tier === 'RECURRING') ? `<span class="badge badge-RECURRING" style="margin-left:6px;">RECURRING</span>` : '');
+        const amendBadge = (f.amendedBy && f.amendedBy.length)
+          ? `<span class="badge badge-AMENDED" style="margin-left:6px;">AMENDED BY ${esc(f.amendedBy.join(', '))}</span>`
+          : '';
+        const gapBadge = f.hasGap
+          ? `<span class="badge badge-GAP" style="margin-left:6px;">PROVENANCE GAP (PRE-1994 STUB)</span>`
+          : '';
         return `
           <div class="finding">
             <div class="finding-head">
-              <span class="ad-id">FAA Directive #${esc(f.ad.number)} <span class="badge badge-${esc(fv)}" style="margin-left:6px;">${esc(fv)}</span></span>
+              <span class="ad-id">FAA Directive #${esc(f.ad.number)} <span class="badge badge-${esc(fv)}" style="margin-left:6px;">${esc(fv)}</span>${tierBadge}${amendBadge}${gapBadge}</span>
               <span class="ad-date">Effective ${esc(formatHumanDate(f.ad.effective))}</span>
             </div>
             <div class="finding-reason">${esc(f.reason)}</div>
@@ -1993,8 +2480,8 @@
             </div>
             ${(f.ad.service_bulletins && f.ad.service_bulletins.length) ? `
               <details>
-                <summary>Manufacturer Service Bulletins</summary>
-                <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">Mandated SB: ${esc(f.ad.service_bulletins.join(', '))}</div>
+                <summary>Manufacturer Service Bulletins &amp; &sect; 43.9 Sign-Off Notes</summary>
+                <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">Mandated SB: ${esc(f.ad.service_bulletins.join(', '))} &middot; Log under 14 CFR &sect; 43.9 / &sect; 91.417(a)(2)(v).</div>
               </details>
             ` : ''}
           </div>

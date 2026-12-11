@@ -79,7 +79,7 @@ def _check_effective_date(eff_raw: str, pub_raw: str) -> bool:
         eff_dt = date.fromisoformat(eff_raw)
     except ValueError:
         return False
-    if eff_dt >= date(2027, 1, 1):
+    if eff_dt > date.today() + timedelta(days=365):
         return False
     if pub_raw:
         try:
@@ -168,6 +168,36 @@ def score_g1_audit_sample(sample: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def audit_benford_concentration(records: list[ADRecord]) -> dict[str, Any]:
+    """Check leading-digit distribution of TIS/calendar numeric limits across AD rules."""
+    counts = {str(d): 0 for d in range(1, 10)}
+    for rec in records:
+        for txt in [rec.compliance_interval or "", rec.title, rec.summary]:
+            for m in re.finditer(r"\b([1-9])\d*\s*(?:hours?|TIS|days?|months?|years?)\b", txt, re.I):
+                counts[m.group(1)] += 1
+    total = sum(counts.values())
+    freqs = {d: round(c / total, 4) if total else 0.0 for d, c in counts.items()}
+    return {"sample_size": total, "leading_digit_freqs": freqs, "monotone_ok": (freqs["1"] >= freqs["9"]) if total >= 10 else True}
+
+
+def audit_manifest_sync(raw_dir: Path) -> dict[str, Any]:
+    """Compare raw/ files on disk against manifest.json tracked paths."""
+    mf_path = raw_dir / "manifest.json"
+    if not mf_path.exists():
+        return {"manifest_present": False, "tracked_count": 0, "on_disk_count": 0, "untracked_count": 0}
+    mf = json.loads(mf_path.read_text(encoding="utf-8"))
+    tracked = {Path(str(d.get("xml_relpath", ""))).name for d in mf.get("documents", []) if d.get("xml_relpath")}
+    on_disk = {p.name for p in raw_dir.rglob("*") if p.is_file() and p.name != "manifest.json"}
+    untracked = sorted(on_disk - tracked)
+    return {
+        "manifest_present": True,
+        "tracked_count": len(tracked),
+        "on_disk_count": len(on_disk),
+        "untracked_count": len(untracked),
+        "untracked_sample": untracked[:10],
+    }
+
+
 def main() -> None:
     """CLI entrypoint to write and score the stratified 50-AD Gate G1 extraction audit JSON."""
     ap = argparse.ArgumentParser(description="Generate and score stratified 50-AD Gate G1 extraction audit sample")
@@ -179,7 +209,12 @@ def main() -> None:
 
     recs = parse_manifest_corpus(args.raw_dir)
     sample = build_g1_audit_sample(recs, sample_size=args.sample_size)
-    report = {"total_parsed": len(recs), **score_g1_audit_sample(sample)}
+    report = {
+        "total_parsed": len(recs),
+        "manifest_sync": audit_manifest_sync(args.raw_dir),
+        "benford_audit": audit_benford_concentration(recs),
+        **score_g1_audit_sample(sample),
+    }
     payload = json.dumps(report, indent=2)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)

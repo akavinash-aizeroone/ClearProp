@@ -2,7 +2,12 @@
   "sources": {
     "faa_sdr_rows": 1783149,
     "tc_cadors_aircraft_rows": 333750,
-    "easa_piston_prop_directives": 296
+    "easa_piston_prop_directives": 296,
+    "faa_ga_survey_2025_piston_hours": 16414383,
+    "uk_aaib_reports_scanned": 11373,
+    "uk_aaib_piston_matched": 1956,
+    "cadors_piston_accidents": 5603,
+    "cadors_piston_fatalities": 1021
   },
   "ad_sdr": {
     "1998-02-08": {
@@ -478,3131 +483,5386 @@
   "model_signals": {
     "Austro Engine E4": {
       "sdr_count": 130,
-      "cadors_count": 0
+      "cadors_count": 17,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.792
     },
     "Austro Engine E4-A": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 12,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Austro Engine E4-B": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 17,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 9,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Austro Engine E4-C": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 10,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Austro Engine E4P": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 20,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Bendix General": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental 0-300D": {
       "sdr_count": 0,
-      "cadors_count": 17
+      "cadors_count": 17,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental 6-285-B": {
       "sdr_count": 0,
-      "cadors_count": 77
+      "cadors_count": 77,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 14,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental A-65": {
       "sdr_count": 0,
-      "cadors_count": 15
+      "cadors_count": 15,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental A-65-8": {
       "sdr_count": 0,
-      "cadors_count": 107
+      "cadors_count": 107,
+      "cadors_accidents": 26,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 36,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental A-65-8 X": {
       "sdr_count": 0,
-      "cadors_count": 22
+      "cadors_count": 22,
+      "cadors_accidents": 9,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental A-65-8F": {
       "sdr_count": 0,
-      "cadors_count": 63
+      "cadors_count": 63,
+      "cadors_accidents": 14,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 13,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental A-75-8": {
       "sdr_count": 0,
-      "cadors_count": 10
+      "cadors_count": 10,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental A65": {
       "sdr_count": 28,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.171
     },
     "Continental A658": {
       "sdr_count": 20,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.122
     },
     "Continental A75": {
       "sdr_count": 13,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.079
     },
     "Continental C-115": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C-125": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 4,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C-145": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 210,
+      "cadors_accidents": 24,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 44,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C-145-2": {
       "sdr_count": 0,
-      "cadors_count": 203
+      "cadors_count": 203,
+      "cadors_accidents": 23,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 42,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C-75": {
       "sdr_count": 0,
-      "cadors_count": 5
+      "cadors_count": 5,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C-85": {
       "sdr_count": 0,
-      "cadors_count": 5
+      "cadors_count": 5,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C-85-12": {
       "sdr_count": 0,
-      "cadors_count": 104
+      "cadors_count": 104,
+      "cadors_accidents": 19,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 30,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C-85-12 X": {
       "sdr_count": 0,
-      "cadors_count": 16
+      "cadors_count": 16,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C-85-12F": {
       "sdr_count": 0,
-      "cadors_count": 189
+      "cadors_count": 189,
+      "cadors_accidents": 42,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 51,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C-85-12F X": {
       "sdr_count": 0,
-      "cadors_count": 38
+      "cadors_count": 38,
+      "cadors_accidents": 8,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 14,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C-85-12J": {
       "sdr_count": 0,
-      "cadors_count": 14
+      "cadors_count": 14,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C-85-8": {
       "sdr_count": 0,
-      "cadors_count": 21
+      "cadors_count": 21,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C-85-8F": {
       "sdr_count": 0,
-      "cadors_count": 33
+      "cadors_count": 33,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 9,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C-90": {
       "sdr_count": 0,
-      "cadors_count": 4
+      "cadors_count": 4,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C-90-12F": {
       "sdr_count": 0,
-      "cadors_count": 143
+      "cadors_count": 143,
+      "cadors_accidents": 29,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 33,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C-90-12F X": {
       "sdr_count": 0,
-      "cadors_count": 13
+      "cadors_count": 13,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C-90-14F": {
       "sdr_count": 0,
-      "cadors_count": 22
+      "cadors_count": 22,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C-90-16F": {
       "sdr_count": 0,
-      "cadors_count": 15
+      "cadors_count": 15,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C-90-8F": {
       "sdr_count": 0,
-      "cadors_count": 52
+      "cadors_count": 52,
+      "cadors_accidents": 12,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 18,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental C1452": {
       "sdr_count": 11,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.067
     },
     "Continental C85": {
       "sdr_count": 12,
-      "cadors_count": 0
+      "cadors_count": 19,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.073
     },
     "Continental C8512": {
       "sdr_count": 15,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.091
     },
     "Continental C8512F": {
       "sdr_count": 30,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.183
     },
     "Continental C90": {
       "sdr_count": 18,
-      "cadors_count": 7
+      "cadors_count": 7,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.11
     },
     "Continental C9012F": {
       "sdr_count": 19,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.116
     },
     "Continental CD-135": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental CD-155": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental E-165": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 3,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental E-185": {
       "sdr_count": 0,
-      "cadors_count": 4
+      "cadors_count": 4,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental E-185-8": {
       "sdr_count": 0,
-      "cadors_count": 10
+      "cadors_count": 10,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental E-185-9": {
       "sdr_count": 0,
-      "cadors_count": 25
+      "cadors_count": 25,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 13,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental E-225": {
       "sdr_count": 0,
-      "cadors_count": 7
+      "cadors_count": 7,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental E-225-4": {
       "sdr_count": 0,
-      "cadors_count": 54
+      "cadors_count": 54,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 18,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental E-225-8": {
       "sdr_count": 0,
-      "cadors_count": 48
+      "cadors_count": 48,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 15,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental E225": {
       "sdr_count": 13,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.079
     },
     "Continental E2258": {
       "sdr_count": 24,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.146
     },
     "Continental GO-300": {
       "sdr_count": 16,
-      "cadors_count": 4
+      "cadors_count": 4,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.097
     },
     "Continental GO-300-A": {
       "sdr_count": 10,
-      "cadors_count": 24
+      "cadors_count": 24,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.061
     },
     "Continental GO-300-D": {
       "sdr_count": 1,
-      "cadors_count": 16
+      "cadors_count": 16,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.006
     },
     "Continental GTSIO-520": {
       "sdr_count": 69,
-      "cadors_count": 11
+      "cadors_count": 11,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.42
     },
     "Continental GTSIO-520-C": {
       "sdr_count": 44,
-      "cadors_count": 50
+      "cadors_count": 50,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 15,
+      "sdr_per_100k_fleet_hours": 0.268
     },
     "Continental GTSIO-520-D": {
       "sdr_count": 18,
-      "cadors_count": 20
+      "cadors_count": 20,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 13,
+      "sdr_per_100k_fleet_hours": 0.11
     },
     "Continental GTSIO-520-F": {
       "sdr_count": 19,
-      "cadors_count": 4
+      "cadors_count": 4,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.116
     },
     "Continental GTSIO-520-H": {
       "sdr_count": 105,
-      "cadors_count": 108
+      "cadors_count": 108,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 43,
+      "sdr_per_100k_fleet_hours": 0.64
     },
     "Continental GTSIO-520-L": {
       "sdr_count": 140,
-      "cadors_count": 91
+      "cadors_count": 91,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 42,
+      "sdr_per_100k_fleet_hours": 0.853
     },
     "Continental GTSIO-520-M": {
       "sdr_count": 163,
-      "cadors_count": 21
+      "cadors_count": 21,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.993
     },
     "Continental GTSIO-520-N": {
       "sdr_count": 54,
-      "cadors_count": 16
+      "cadors_count": 16,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.329
     },
     "Continental General": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental IO-240": {
       "sdr_count": 0,
-      "cadors_count": 2
+      "cadors_count": 2,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental IO-240-A": {
       "sdr_count": 29,
-      "cadors_count": 3
+      "cadors_count": 3,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.177
     },
     "Continental IO-240-B": {
       "sdr_count": 346,
-      "cadors_count": 3194
+      "cadors_count": 3194,
+      "cadors_accidents": 38,
+      "cadors_fatalities": 3,
+      "cadors_powerplant_events": 917,
+      "sdr_per_100k_fleet_hours": 2.108
     },
     "Continental IO-346": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 17,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental IO-346-A": {
       "sdr_count": 22,
-      "cadors_count": 16
+      "cadors_count": 16,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.134
     },
     "Continental IO-360": {
       "sdr_count": 85,
-      "cadors_count": 77
+      "cadors_count": 77,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 14,
+      "sdr_per_100k_fleet_hours": 0.518
     },
     "Continental IO-360-A": {
       "sdr_count": 12,
-      "cadors_count": 19
+      "cadors_count": 19,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.073
     },
     "Continental IO-360-C": {
       "sdr_count": 52,
-      "cadors_count": 122
+      "cadors_count": 122,
+      "cadors_accidents": 11,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 63,
+      "sdr_per_100k_fleet_hours": 0.317
     },
     "Continental IO-360-CCG": {
       "sdr_count": 0,
-      "cadors_count": 12
+      "cadors_count": 12,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 9,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental IO-360-D": {
       "sdr_count": 33,
-      "cadors_count": 81
+      "cadors_count": 81,
+      "cadors_accidents": 18,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 21,
+      "sdr_per_100k_fleet_hours": 0.201
     },
     "Continental IO-360-E": {
       "sdr_count": 18,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.11
     },
     "Continental IO-360-ES": {
       "sdr_count": 176,
-      "cadors_count": 163
+      "cadors_count": 163,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 38,
+      "sdr_per_100k_fleet_hours": 1.072
     },
     "Continental IO-360-G": {
       "sdr_count": 55,
-      "cadors_count": 157
+      "cadors_count": 157,
+      "cadors_accidents": 10,
+      "cadors_fatalities": 6,
+      "cadors_powerplant_events": 78,
+      "sdr_per_100k_fleet_hours": 0.335
     },
     "Continental IO-360-GB": {
       "sdr_count": 17,
-      "cadors_count": 53
+      "cadors_count": 53,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 22,
+      "sdr_per_100k_fleet_hours": 0.104
     },
     "Continental IO-360-GB2": {
       "sdr_count": 0,
-      "cadors_count": 14
+      "cadors_count": 14,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental IO-360-HB": {
       "sdr_count": 37,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.225
     },
     "Continental IO-360-K": {
       "sdr_count": 26,
-      "cadors_count": 90
+      "cadors_count": 90,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 16,
+      "sdr_per_100k_fleet_hours": 0.158
     },
     "Continental IO-360-KB": {
       "sdr_count": 28,
-      "cadors_count": 180
+      "cadors_count": 180,
+      "cadors_accidents": 9,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 42,
+      "sdr_per_100k_fleet_hours": 0.171
     },
     "Continental IO-470": {
       "sdr_count": 105,
-      "cadors_count": 89
+      "cadors_count": 89,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 20,
+      "sdr_per_100k_fleet_hours": 0.64
     },
     "Continental IO-470-A": {
       "sdr_count": 0,
-      "cadors_count": 23
+      "cadors_count": 23,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental IO-470-C": {
       "sdr_count": 21,
-      "cadors_count": 37
+      "cadors_count": 37,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 13,
+      "sdr_per_100k_fleet_hours": 0.128
     },
     "Continental IO-470-D": {
       "sdr_count": 12,
-      "cadors_count": 38
+      "cadors_count": 38,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 10,
+      "sdr_per_100k_fleet_hours": 0.073
     },
     "Continental IO-470-E": {
       "sdr_count": 8,
-      "cadors_count": 49
+      "cadors_count": 49,
+      "cadors_accidents": 8,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 21,
+      "sdr_per_100k_fleet_hours": 0.049
     },
     "Continental IO-470-F": {
       "sdr_count": 14,
-      "cadors_count": 99
+      "cadors_count": 99,
+      "cadors_accidents": 13,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 35,
+      "sdr_per_100k_fleet_hours": 0.085
     },
     "Continental IO-470-K": {
       "sdr_count": 16,
-      "cadors_count": 9
+      "cadors_count": 9,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.097
     },
     "Continental IO-470-L": {
       "sdr_count": 148,
-      "cadors_count": 308
+      "cadors_count": 308,
+      "cadors_accidents": 15,
+      "cadors_fatalities": 3,
+      "cadors_powerplant_events": 147,
+      "sdr_per_100k_fleet_hours": 0.902
     },
     "Continental IO-470-N": {
       "sdr_count": 17,
-      "cadors_count": 76
+      "cadors_count": 76,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 32,
+      "sdr_per_100k_fleet_hours": 0.104
     },
     "Continental IO-470-S": {
       "sdr_count": 28,
-      "cadors_count": 91
+      "cadors_count": 91,
+      "cadors_accidents": 13,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 27,
+      "sdr_per_100k_fleet_hours": 0.171
     },
     "Continental IO-470-U": {
       "sdr_count": 29,
-      "cadors_count": 8
+      "cadors_count": 8,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.177
     },
     "Continental IO-470-V": {
       "sdr_count": 25,
-      "cadors_count": 15
+      "cadors_count": 15,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.152
     },
     "Continental IO-470-VO": {
       "sdr_count": 32,
-      "cadors_count": 77
+      "cadors_count": 77,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 30,
+      "sdr_per_100k_fleet_hours": 0.195
     },
     "Continental IO-520": {
       "sdr_count": 448,
-      "cadors_count": 88
+      "cadors_count": 88,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 2.729
     },
     "Continental IO-520-A": {
       "sdr_count": 76,
-      "cadors_count": 219
+      "cadors_count": 219,
+      "cadors_accidents": 10,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 59,
+      "sdr_per_100k_fleet_hours": 0.463
     },
     "Continental IO-520-B": {
       "sdr_count": 77,
-      "cadors_count": 39
+      "cadors_count": 39,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 10,
+      "sdr_per_100k_fleet_hours": 0.469
     },
     "Continental IO-520-BA": {
       "sdr_count": 111,
-      "cadors_count": 82
+      "cadors_count": 82,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 20,
+      "sdr_per_100k_fleet_hours": 0.676
     },
     "Continental IO-520-BB": {
       "sdr_count": 390,
-      "cadors_count": 234
+      "cadors_count": 234,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 3,
+      "cadors_powerplant_events": 65,
+      "sdr_per_100k_fleet_hours": 2.376
     },
     "Continental IO-520-C": {
       "sdr_count": 335,
-      "cadors_count": 72
+      "cadors_count": 72,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 27,
+      "sdr_per_100k_fleet_hours": 2.041
     },
     "Continental IO-520-CB": {
       "sdr_count": 69,
-      "cadors_count": 32
+      "cadors_count": 32,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 15,
+      "sdr_per_100k_fleet_hours": 0.42
     },
     "Continental IO-520-D": {
       "sdr_count": 305,
-      "cadors_count": 1347
+      "cadors_count": 1347,
+      "cadors_accidents": 228,
+      "cadors_fatalities": 39,
+      "cadors_powerplant_events": 376,
+      "sdr_per_100k_fleet_hours": 1.858
     },
     "Continental IO-520-DCA": {
       "sdr_count": 0,
-      "cadors_count": 20
+      "cadors_count": 20,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 9,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental IO-520-DCF": {
       "sdr_count": 0,
-      "cadors_count": 34
+      "cadors_count": 34,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 10,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental IO-520-E": {
       "sdr_count": 12,
-      "cadors_count": 3
+      "cadors_count": 3,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.073
     },
     "Continental IO-520-F": {
       "sdr_count": 771,
-      "cadors_count": 705
+      "cadors_count": 705,
+      "cadors_accidents": 64,
+      "cadors_fatalities": 7,
+      "cadors_powerplant_events": 250,
+      "sdr_per_100k_fleet_hours": 4.697
     },
     "Continental IO-520-FCD": {
       "sdr_count": 0,
-      "cadors_count": 15
+      "cadors_count": 15,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental IO-520-J": {
       "sdr_count": 10,
-      "cadors_count": 5
+      "cadors_count": 5,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.061
     },
     "Continental IO-520-K": {
       "sdr_count": 14,
-      "cadors_count": 37
+      "cadors_count": 37,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 14,
+      "sdr_per_100k_fleet_hours": 0.085
     },
     "Continental IO-520-L": {
       "sdr_count": 264,
-      "cadors_count": 133
+      "cadors_count": 133,
+      "cadors_accidents": 9,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 53,
+      "sdr_per_100k_fleet_hours": 1.608
     },
     "Continental IO-520-M": {
       "sdr_count": 188,
-      "cadors_count": 93
+      "cadors_count": 93,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 30,
+      "sdr_per_100k_fleet_hours": 1.145
     },
     "Continental IO-520-MB": {
       "sdr_count": 31,
-      "cadors_count": 162
+      "cadors_count": 162,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 3,
+      "cadors_powerplant_events": 65,
+      "sdr_per_100k_fleet_hours": 0.189
     },
     "Continental IO-550": {
       "sdr_count": 239,
-      "cadors_count": 121
+      "cadors_count": 121,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 15,
+      "sdr_per_100k_fleet_hours": 1.456
     },
     "Continental IO-550-A": {
       "sdr_count": 6,
-      "cadors_count": 15
+      "cadors_count": 15,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.037
     },
     "Continental IO-550-B": {
       "sdr_count": 135,
-      "cadors_count": 164
+      "cadors_count": 164,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 33,
+      "sdr_per_100k_fleet_hours": 0.822
     },
     "Continental IO-550-C": {
       "sdr_count": 128,
-      "cadors_count": 117
+      "cadors_count": 117,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 44,
+      "sdr_per_100k_fleet_hours": 0.78
     },
     "Continental IO-550-D": {
       "sdr_count": 46,
-      "cadors_count": 284
+      "cadors_count": 284,
+      "cadors_accidents": 26,
+      "cadors_fatalities": 6,
+      "cadors_powerplant_events": 71,
+      "sdr_per_100k_fleet_hours": 0.28
     },
     "Continental IO-550-E1": {
       "sdr_count": 0,
-      "cadors_count": 10
+      "cadors_count": 10,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental IO-550-F": {
       "sdr_count": 81,
-      "cadors_count": 174
+      "cadors_count": 174,
+      "cadors_accidents": 21,
+      "cadors_fatalities": 11,
+      "cadors_powerplant_events": 74,
+      "sdr_per_100k_fleet_hours": 0.493
     },
     "Continental IO-550-G": {
       "sdr_count": 25,
-      "cadors_count": 83
+      "cadors_count": 83,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 24,
+      "sdr_per_100k_fleet_hours": 0.152
     },
     "Continental IO-550-G7": {
       "sdr_count": 0,
-      "cadors_count": 23
+      "cadors_count": 23,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental IO-550-L": {
       "sdr_count": 5,
-      "cadors_count": 9
+      "cadors_count": 9,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.03
     },
     "Continental IO-550-N": {
       "sdr_count": 335,
-      "cadors_count": 755
+      "cadors_count": 755,
+      "cadors_accidents": 15,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 194,
+      "sdr_per_100k_fleet_hours": 2.041
     },
     "Continental IO-550-N2": {
       "sdr_count": 0,
-      "cadors_count": 19
+      "cadors_count": 19,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental IO-550-N27": {
       "sdr_count": 0,
-      "cadors_count": 56
+      "cadors_count": 56,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 3,
+      "cadors_powerplant_events": 14,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental IO-550-N7": {
       "sdr_count": 0,
-      "cadors_count": 17
+      "cadors_count": 17,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental IOF-550": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental LTSIO-360": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 98,
+      "cadors_accidents": 6,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 45,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental LTSIO-360-E": {
       "sdr_count": 15,
-      "cadors_count": 2
+      "cadors_count": 2,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.091
     },
     "Continental LTSIO-360-EB": {
       "sdr_count": 48,
-      "cadors_count": 59
+      "cadors_count": 59,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 29,
+      "sdr_per_100k_fleet_hours": 0.292
     },
     "Continental LTSIO-360-EB1": {
       "sdr_count": 0,
-      "cadors_count": 11
+      "cadors_count": 11,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental LTSIO-360-KB": {
       "sdr_count": 17,
-      "cadors_count": 25
+      "cadors_count": 25,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 8,
+      "sdr_per_100k_fleet_hours": 0.104
     },
     "Continental LTSIO-360-RB": {
       "sdr_count": 30,
-      "cadors_count": 1
+      "cadors_count": 1,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.183
     },
     "Continental LTSIO-520": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 4,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental O-200": {
       "sdr_count": 67,
-      "cadors_count": 68
+      "cadors_count": 68,
+      "cadors_accidents": 10,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 11,
+      "sdr_per_100k_fleet_hours": 0.408
     },
     "Continental O-200-A": {
       "sdr_count": 451,
-      "cadors_count": 3692
+      "cadors_count": 3692,
+      "cadors_accidents": 181,
+      "cadors_fatalities": 31,
+      "cadors_powerplant_events": 1056,
+      "sdr_per_100k_fleet_hours": 2.748
     },
     "Continental O-200-A X": {
       "sdr_count": 0,
-      "cadors_count": 61
+      "cadors_count": 61,
+      "cadors_accidents": 9,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 19,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental O-200-A48": {
       "sdr_count": 0,
-      "cadors_count": 58
+      "cadors_count": 58,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental O-300": {
       "sdr_count": 37,
-      "cadors_count": 31
+      "cadors_count": 31,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.225
     },
     "Continental O-300-A": {
       "sdr_count": 39,
-      "cadors_count": 313
+      "cadors_count": 313,
+      "cadors_accidents": 24,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 75,
+      "sdr_per_100k_fleet_hours": 0.238
     },
     "Continental O-300-A X": {
       "sdr_count": 0,
-      "cadors_count": 10
+      "cadors_count": 10,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental O-300-B": {
       "sdr_count": 6,
-      "cadors_count": 46
+      "cadors_count": 46,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 17,
+      "sdr_per_100k_fleet_hours": 0.037
     },
     "Continental O-300-C": {
       "sdr_count": 40,
-      "cadors_count": 349
+      "cadors_count": 349,
+      "cadors_accidents": 24,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 92,
+      "sdr_per_100k_fleet_hours": 0.244
     },
     "Continental O-300-D": {
       "sdr_count": 89,
-      "cadors_count": 482
+      "cadors_count": 482,
+      "cadors_accidents": 30,
+      "cadors_fatalities": 5,
+      "cadors_powerplant_events": 122,
+      "sdr_per_100k_fleet_hours": 0.542
     },
     "Continental O-470": {
       "sdr_count": 138,
-      "cadors_count": 249
+      "cadors_count": 249,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 5,
+      "cadors_powerplant_events": 19,
+      "sdr_per_100k_fleet_hours": 0.841
     },
     "Continental O-470-11": {
       "sdr_count": 0,
-      "cadors_count": 59
+      "cadors_count": 59,
+      "cadors_accidents": 7,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 11,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental O-470-11B": {
       "sdr_count": 0,
-      "cadors_count": 19
+      "cadors_count": 19,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental O-470-50": {
       "sdr_count": 0,
-      "cadors_count": 92
+      "cadors_count": 92,
+      "cadors_accidents": 10,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 23,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental O-470-A": {
       "sdr_count": 1,
-      "cadors_count": 33
+      "cadors_count": 33,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 8,
+      "sdr_per_100k_fleet_hours": 0.006
     },
     "Continental O-470-J": {
       "sdr_count": 10,
-      "cadors_count": 55
+      "cadors_count": 55,
+      "cadors_accidents": 14,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 18,
+      "sdr_per_100k_fleet_hours": 0.061
     },
     "Continental O-470-K": {
       "sdr_count": 53,
-      "cadors_count": 248
+      "cadors_count": 248,
+      "cadors_accidents": 41,
+      "cadors_fatalities": 7,
+      "cadors_powerplant_events": 61,
+      "sdr_per_100k_fleet_hours": 0.323
     },
     "Continental O-470-L": {
       "sdr_count": 63,
-      "cadors_count": 317
+      "cadors_count": 317,
+      "cadors_accidents": 31,
+      "cadors_fatalities": 6,
+      "cadors_powerplant_events": 89,
+      "sdr_per_100k_fleet_hours": 0.384
     },
     "Continental O-470-LCR": {
       "sdr_count": 0,
-      "cadors_count": 30
+      "cadors_count": 30,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental O-470-R": {
       "sdr_count": 266,
-      "cadors_count": 1124
+      "cadors_count": 1124,
+      "cadors_accidents": 112,
+      "cadors_fatalities": 15,
+      "cadors_powerplant_events": 242,
+      "sdr_per_100k_fleet_hours": 1.621
     },
     "Continental O-470-RCS": {
       "sdr_count": 0,
-      "cadors_count": 13
+      "cadors_count": 13,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental O-470-S": {
       "sdr_count": 72,
-      "cadors_count": 203
+      "cadors_count": 203,
+      "cadors_accidents": 15,
+      "cadors_fatalities": 6,
+      "cadors_powerplant_events": 37,
+      "sdr_per_100k_fleet_hours": 0.439
     },
     "Continental O-470-U": {
       "sdr_count": 130,
-      "cadors_count": 413
+      "cadors_count": 413,
+      "cadors_accidents": 26,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 67,
+      "sdr_per_100k_fleet_hours": 0.792
     },
     "Continental O-520": {
       "sdr_count": 8,
-      "cadors_count": 12
+      "cadors_count": 12,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.049
     },
     "Continental O-520-FTS": {
       "sdr_count": 0,
-      "cadors_count": 27
+      "cadors_count": 27,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 11,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental O-520-U-TS": {
       "sdr_count": 0,
-      "cadors_count": 22
+      "cadors_count": 22,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental O47011": {
       "sdr_count": 24,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.146
     },
     "Continental R-670": {
       "sdr_count": 0,
-      "cadors_count": 11
+      "cadors_count": 11,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental TAE 125-01": {
       "sdr_count": 0,
-      "cadors_count": 37
+      "cadors_count": 37,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 26,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental TAE 125-02": {
       "sdr_count": 0,
-      "cadors_count": 43
+      "cadors_count": 43,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 14,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental TAE 125-02-114": {
       "sdr_count": 12,
-      "cadors_count": 8
+      "cadors_count": 8,
+      "sdr_per_100k_fleet_hours": 0.073
     },
     "Continental TAE 125-02-125": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental TAE 125-02-99": {
       "sdr_count": 69,
-      "cadors_count": 66
+      "cadors_count": 66,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 22,
+      "sdr_per_100k_fleet_hours": 0.42
     },
     "Continental TAE12501": {
       "sdr_count": 25,
-      "cadors_count": 5
+      "cadors_count": 5,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.152
     },
     "Continental TAE12502": {
       "sdr_count": 0,
-      "cadors_count": 13
+      "cadors_count": 13,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental TSIO-360": {
       "sdr_count": 77,
-      "cadors_count": 19
+      "cadors_count": 19,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 9,
+      "sdr_per_100k_fleet_hours": 0.469
     },
     "Continental TSIO-360-A": {
       "sdr_count": 7,
-      "cadors_count": 28
+      "cadors_count": 28,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 10,
+      "sdr_per_100k_fleet_hours": 0.043
     },
     "Continental TSIO-360-C": {
       "sdr_count": 7,
-      "cadors_count": 13
+      "cadors_count": 13,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 10,
+      "sdr_per_100k_fleet_hours": 0.043
     },
     "Continental TSIO-360-CB": {
       "sdr_count": 17,
-      "cadors_count": 19
+      "cadors_count": 19,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.104
     },
     "Continental TSIO-360-CB6": {
       "sdr_count": 0,
-      "cadors_count": 12
+      "cadors_count": 12,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental TSIO-360-E": {
       "sdr_count": 37,
-      "cadors_count": 98
+      "cadors_count": 98,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 30,
+      "sdr_per_100k_fleet_hours": 0.225
     },
     "Continental TSIO-360-EB": {
       "sdr_count": 76,
-      "cadors_count": 346
+      "cadors_count": 346,
+      "cadors_accidents": 9,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 137,
+      "sdr_per_100k_fleet_hours": 0.463
     },
     "Continental TSIO-360-EB1": {
       "sdr_count": 0,
-      "cadors_count": 32
+      "cadors_count": 32,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 10,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental TSIO-360-F": {
       "sdr_count": 28,
-      "cadors_count": 51
+      "cadors_count": 51,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 18,
+      "sdr_per_100k_fleet_hours": 0.171
     },
     "Continental TSIO-360-FB": {
       "sdr_count": 50,
-      "cadors_count": 247
+      "cadors_count": 247,
+      "cadors_accidents": 6,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 88,
+      "sdr_per_100k_fleet_hours": 0.305
     },
     "Continental TSIO-360-GB": {
       "sdr_count": 16,
-      "cadors_count": 69
+      "cadors_count": 69,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 24,
+      "sdr_per_100k_fleet_hours": 0.097
     },
     "Continental TSIO-360-KB": {
       "sdr_count": 57,
-      "cadors_count": 53
+      "cadors_count": 53,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 25,
+      "sdr_per_100k_fleet_hours": 0.347
     },
     "Continental TSIO-360-LB": {
       "sdr_count": 14,
-      "cadors_count": 60
+      "cadors_count": 60,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 16,
+      "sdr_per_100k_fleet_hours": 0.085
     },
     "Continental TSIO-360-MB": {
       "sdr_count": 19,
-      "cadors_count": 31
+      "cadors_count": 31,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 15,
+      "sdr_per_100k_fleet_hours": 0.116
     },
     "Continental TSIO-360-MB1": {
       "sdr_count": 0,
-      "cadors_count": 13
+      "cadors_count": 13,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental TSIO-360-RB": {
       "sdr_count": 96,
-      "cadors_count": 65
+      "cadors_count": 65,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 17,
+      "sdr_per_100k_fleet_hours": 0.585
     },
     "Continental TSIO-470": {
       "sdr_count": 2,
-      "cadors_count": 0
+      "cadors_count": 15,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.012
     },
     "Continental TSIO-470-B": {
       "sdr_count": 4,
-      "cadors_count": 12
+      "cadors_count": 12,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.024
     },
     "Continental TSIO-520": {
       "sdr_count": 403,
-      "cadors_count": 128
+      "cadors_count": 128,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 29,
+      "sdr_per_100k_fleet_hours": 2.455
     },
     "Continental TSIO-520-A": {
       "sdr_count": 2,
-      "cadors_count": 18
+      "cadors_count": 18,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.012
     },
     "Continental TSIO-520-AE": {
       "sdr_count": 16,
-      "cadors_count": 17
+      "cadors_count": 17,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 9,
+      "sdr_per_100k_fleet_hours": 0.097
     },
     "Continental TSIO-520-AF": {
       "sdr_count": 4,
-      "cadors_count": 19
+      "cadors_count": 19,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.024
     },
     "Continental TSIO-520-B": {
       "sdr_count": 25,
-      "cadors_count": 85
+      "cadors_count": 85,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 24,
+      "sdr_per_100k_fleet_hours": 0.152
     },
     "Continental TSIO-520-BB": {
       "sdr_count": 10,
-      "cadors_count": 17
+      "cadors_count": 17,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.061
     },
     "Continental TSIO-520-BE": {
       "sdr_count": 34,
-      "cadors_count": 29
+      "cadors_count": 29,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 14,
+      "sdr_per_100k_fleet_hours": 0.207
     },
     "Continental TSIO-520-C": {
       "sdr_count": 52,
-      "cadors_count": 90
+      "cadors_count": 90,
+      "cadors_accidents": 7,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 28,
+      "sdr_per_100k_fleet_hours": 0.317
     },
     "Continental TSIO-520-CE": {
       "sdr_count": 10,
-      "cadors_count": 2
+      "cadors_count": 2,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.061
     },
     "Continental TSIO-520-E": {
       "sdr_count": 217,
-      "cadors_count": 64
+      "cadors_count": 64,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 29,
+      "sdr_per_100k_fleet_hours": 1.322
     },
     "Continental TSIO-520-EB": {
       "sdr_count": 83,
-      "cadors_count": 56
+      "cadors_count": 56,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 30,
+      "sdr_per_100k_fleet_hours": 0.506
     },
     "Continental TSIO-520-H": {
       "sdr_count": 29,
-      "cadors_count": 105
+      "cadors_count": 105,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 39,
+      "sdr_per_100k_fleet_hours": 0.177
     },
     "Continental TSIO-520-J": {
       "sdr_count": 22,
-      "cadors_count": 20
+      "cadors_count": 20,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 10,
+      "sdr_per_100k_fleet_hours": 0.134
     },
     "Continental TSIO-520-K": {
       "sdr_count": 26,
-      "cadors_count": 2
+      "cadors_count": 2,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.158
     },
     "Continental TSIO-520-L": {
       "sdr_count": 13,
-      "cadors_count": 1
+      "cadors_count": 1,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.079
     },
     "Continental TSIO-520-LB": {
       "sdr_count": 2,
-      "cadors_count": 10
+      "cadors_count": 10,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.012
     },
     "Continental TSIO-520-M": {
       "sdr_count": 120,
-      "cadors_count": 177
+      "cadors_count": 177,
+      "cadors_accidents": 13,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 62,
+      "sdr_per_100k_fleet_hours": 0.731
     },
     "Continental TSIO-520-N": {
       "sdr_count": 70,
-      "cadors_count": 96
+      "cadors_count": 96,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 38,
+      "sdr_per_100k_fleet_hours": 0.426
     },
     "Continental TSIO-520-NB": {
       "sdr_count": 312,
-      "cadors_count": 475
+      "cadors_count": 475,
+      "cadors_accidents": 11,
+      "cadors_fatalities": 5,
+      "cadors_powerplant_events": 206,
+      "sdr_per_100k_fleet_hours": 1.901
     },
     "Continental TSIO-520-P": {
       "sdr_count": 34,
-      "cadors_count": 79
+      "cadors_count": 79,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 33,
+      "sdr_per_100k_fleet_hours": 0.207
     },
     "Continental TSIO-520-R": {
       "sdr_count": 130,
-      "cadors_count": 149
+      "cadors_count": 149,
+      "cadors_accidents": 11,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 49,
+      "sdr_per_100k_fleet_hours": 0.792
     },
     "Continental TSIO-520-T": {
       "sdr_count": 9,
-      "cadors_count": 10
+      "cadors_count": 10,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.055
     },
     "Continental TSIO-520-UB": {
       "sdr_count": 31,
-      "cadors_count": 42
+      "cadors_count": 42,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 9,
+      "sdr_per_100k_fleet_hours": 0.189
     },
     "Continental TSIO-520-VB": {
       "sdr_count": 657,
-      "cadors_count": 122
+      "cadors_count": 122,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 45,
+      "sdr_per_100k_fleet_hours": 4.003
     },
     "Continental TSIO-520-WB": {
       "sdr_count": 28,
-      "cadors_count": 74
+      "cadors_count": 74,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 23,
+      "sdr_per_100k_fleet_hours": 0.171
     },
     "Continental TSIO-550": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 377,
+      "cadors_accidents": 11,
+      "cadors_fatalities": 7,
+      "cadors_powerplant_events": 96,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental TSIO-550-A": {
       "sdr_count": 17,
-      "cadors_count": 28
+      "cadors_count": 28,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.104
     },
     "Continental TSIO-550-B": {
       "sdr_count": 6,
-      "cadors_count": 5
+      "cadors_count": 5,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.037
     },
     "Continental TSIO-550-C": {
       "sdr_count": 81,
-      "cadors_count": 109
+      "cadors_count": 109,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 3,
+      "cadors_powerplant_events": 38,
+      "sdr_per_100k_fleet_hours": 0.493
     },
     "Continental TSIO-550-C1B": {
       "sdr_count": 0,
-      "cadors_count": 16
+      "cadors_count": 16,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 9,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental TSIO-550-E": {
       "sdr_count": 12,
-      "cadors_count": 15
+      "cadors_count": 15,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.073
     },
     "Continental TSIO-550-G": {
       "sdr_count": 7,
-      "cadors_count": 7
+      "cadors_count": 7,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.043
     },
     "Continental TSIO-550-K": {
       "sdr_count": 61,
-      "cadors_count": 166
+      "cadors_count": 166,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 27,
+      "sdr_per_100k_fleet_hours": 0.372
     },
     "Continental TSIOF-550": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Continental W-670-6N": {
       "sdr_count": 0,
-      "cadors_count": 13
+      "cadors_count": 13,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell General": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-13X20": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-3BTF-7A": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-8": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-82KL": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-82VF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-82VK": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-82VL-2C": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-82VL-2C1": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-82X20": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-82XF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-82XG": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-82XK": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-83X20": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-83XF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-83XK": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-92W": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-92WK": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-92Z": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-92ZK": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-A2VK-1": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-A2VK-2": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-A2XF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-A2XK": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-A2XL": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-A2YK-2": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-A3MVF-7B": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-A3V": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-A3VF-2D": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-A3VF-7": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-A3VK": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-A3XK": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-A6A-3": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-A6A-3A": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-ASBA-61-279": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3M": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3MN-3": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3P": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3R": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3T": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3TF-7": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3TF-7A": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3TN-2": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3TN-3": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3TN-3AE": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3TN-3AEY": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3TN-3C": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3TN-3D": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3TN-3DY": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3TN-3G": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3TN-3N": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3TN-5": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3TN-5DL": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3TN-5E": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3TN-5FL": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3TN-5K": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3TN-5U": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3TN-5V": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3W": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B3Z": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4M": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4MN-5": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4MN-5AL": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4MN-5B": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4MN-5BL": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4MP-3": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4MP-3A": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4MP-3B": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4MP-3C": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4MP-5": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4N-ML": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4T": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4TN": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4TN-3": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4TN-5": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4TN-5DL": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4TN-5EL": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4TN-5L": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4TN-5ML": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4TN-5NL": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B4TN-S": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B5M": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B5MA-2": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B5MA-3": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B5MA-3D": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B5MA-3M": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B5MA-5A": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B5MA-5H": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B5MP-3": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B5MP-3A": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B5MP-3C": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B5MP-3D": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B5MP-3F": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B5MP-3G": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B5MP-5": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-B5MP-5BL": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-BCTN-3B": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-BM5P-3C": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2Y": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YF-2CUF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YK": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YK-1B": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YK-1BF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YK-2CEUF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YK-2CGUF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YK-2CLEUF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YK-2CLGUF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YK-2CU": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YK-2CUF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YK-4BF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YK-4CF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YK-4FC7666A": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YK-CUF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YKR-1BF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YL-1BF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YR-1BF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YR-1RF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YR-2CGUF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YR-2CLEUF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C2YR-4CF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C3YF-1RF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C3YF-5F": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C3YR-1RF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C3YR-2LUF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-C3YR-2UF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-D3X20": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-E2YL-2BLSF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-E2YL-2BSF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-E2YL-2BTF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-E2YR-1BF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-E2YR-2RBS": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-E2YR-2RBSF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-E3YR-2AFT": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-E3YR-2ALTF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-E3YR-2ATF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-E3YR-2UF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-E4A": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-E4A-3": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-E4A-3J": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-E4N-3": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-E4N-3G": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-E5B": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-E5B-5": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-E5N-3": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-F2YL-2UF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-F2YR-1F": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-I3YR-1RF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-M2YR-2CEUF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Hartzell HC-M2YR-2CLEUF": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Kelly Aerospace General": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming 125 HP": {
       "sdr_count": 0,
-      "cadors_count": 68
+      "cadors_count": 68,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 12,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming A320-E2D": {
       "sdr_count": 0,
-      "cadors_count": 21
+      "cadors_count": 21,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming AEIO-320": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 18,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming AEIO-320-E1B": {
       "sdr_count": 12,
-      "cadors_count": 8
+      "cadors_count": 8,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.073
     },
     "Lycoming AEIO-320-E2B": {
       "sdr_count": 6,
-      "cadors_count": 6
+      "cadors_count": 6,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.037
     },
     "Lycoming AEIO-360": {
       "sdr_count": 29,
-      "cadors_count": 11
+      "cadors_count": 11,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.177
     },
     "Lycoming AEIO-360-A1A": {
       "sdr_count": 11,
-      "cadors_count": 40
+      "cadors_count": 40,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.067
     },
     "Lycoming AEIO-360-A1B6": {
       "sdr_count": 191,
-      "cadors_count": 199
+      "cadors_count": 199,
+      "cadors_accidents": 7,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 45,
+      "sdr_per_100k_fleet_hours": 1.164
     },
     "Lycoming AEIO-360-A1E": {
       "sdr_count": 3,
-      "cadors_count": 34
+      "cadors_count": 34,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.018
     },
     "Lycoming AEIO-360-B2F": {
       "sdr_count": 15,
-      "cadors_count": 2
+      "cadors_count": 2,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.091
     },
     "Lycoming AEIO-360-H1A": {
       "sdr_count": 7,
-      "cadors_count": 16
+      "cadors_count": 16,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.043
     },
     "Lycoming AEIO-360-H1B": {
       "sdr_count": 8,
-      "cadors_count": 36
+      "cadors_count": 36,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.049
     },
     "Lycoming AEIO-390": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming AEIO-540": {
       "sdr_count": 21,
-      "cadors_count": 47
+      "cadors_count": 47,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 8,
+      "sdr_per_100k_fleet_hours": 0.128
     },
     "Lycoming AEIO-540-D4A": {
       "sdr_count": 0,
-      "cadors_count": 25
+      "cadors_count": 25,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 14,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming AEIO-540-D4A5": {
       "sdr_count": 75,
-      "cadors_count": 22
+      "cadors_count": 22,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 9,
+      "sdr_per_100k_fleet_hours": 0.457
     },
     "Lycoming AEIO-540-D4D5": {
       "sdr_count": 129,
-      "cadors_count": 173
+      "cadors_count": 173,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 127,
+      "sdr_per_100k_fleet_hours": 0.786
     },
     "Lycoming AEIO-540-L1B5": {
       "sdr_count": 12,
-      "cadors_count": 18
+      "cadors_count": 18,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.073
     },
     "Lycoming AEIO-580": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 6,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming AIO-320": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 1,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming AIO-360": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming ALF502L": {
       "sdr_count": 11,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.067
     },
     "Lycoming ALF502L2": {
       "sdr_count": 14,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.085
     },
     "Lycoming ALF502R": {
       "sdr_count": 20,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.122
     },
     "Lycoming ALF502R3A": {
       "sdr_count": 38,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.232
     },
     "Lycoming ALF502R5": {
       "sdr_count": 830,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 5.057
     },
     "Lycoming GO-435": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 38,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 12,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming GO-435-C2": {
       "sdr_count": 1,
-      "cadors_count": 20
+      "cadors_count": 20,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.006
     },
     "Lycoming GO-435-C2B2": {
       "sdr_count": 1,
-      "cadors_count": 9
+      "cadors_count": 9,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.006
     },
     "Lycoming GO-480": {
       "sdr_count": 10,
-      "cadors_count": 5
+      "cadors_count": 5,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.061
     },
     "Lycoming GO-480-G1D6": {
       "sdr_count": 16,
-      "cadors_count": 19
+      "cadors_count": 19,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.097
     },
     "Lycoming GSO-480": {
       "sdr_count": 1,
-      "cadors_count": 0
+      "cadors_count": 3,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.006
     },
     "Lycoming General": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming HIO-360": {
       "sdr_count": 26,
-      "cadors_count": 4
+      "cadors_count": 4,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.158
     },
     "Lycoming HIO-360-C1A": {
       "sdr_count": 21,
-      "cadors_count": 3
+      "cadors_count": 3,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.128
     },
     "Lycoming HIO-360-D1A": {
       "sdr_count": 84,
-      "cadors_count": 73
+      "cadors_count": 73,
+      "cadors_accidents": 15,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 20,
+      "sdr_per_100k_fleet_hours": 0.512
     },
     "Lycoming HIO-360-E1AD": {
       "sdr_count": 20,
-      "cadors_count": 13
+      "cadors_count": 13,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.122
     },
     "Lycoming HIO-360-E1BD": {
       "sdr_count": 2,
-      "cadors_count": 8
+      "cadors_count": 8,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.012
     },
     "Lycoming HIO-360-F1AD": {
       "sdr_count": 19,
-      "cadors_count": 21
+      "cadors_count": 21,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.116
     },
     "Lycoming HIO-360-G1A": {
       "sdr_count": 8,
-      "cadors_count": 35
+      "cadors_count": 35,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.049
     },
     "Lycoming HIO-390": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming HIO-540": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming HO-360": {
       "sdr_count": 7,
-      "cadors_count": 0
+      "cadors_count": 34,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.043
     },
     "Lycoming HO-360-C1A": {
       "sdr_count": 56,
-      "cadors_count": 33
+      "cadors_count": 33,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.341
     },
     "Lycoming IGO-480": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IGO-540": {
       "sdr_count": 3,
-      "cadors_count": 0
+      "cadors_count": 1,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.018
     },
     "Lycoming IGSO-480": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 10,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IGSO-540": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 3,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-320": {
       "sdr_count": 40,
-      "cadors_count": 16
+      "cadors_count": 16,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.244
     },
     "Lycoming IO-320-B1A": {
       "sdr_count": 78,
-      "cadors_count": 500
+      "cadors_count": 500,
+      "cadors_accidents": 31,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 201,
+      "sdr_per_100k_fleet_hours": 0.475
     },
     "Lycoming IO-320-C1A": {
       "sdr_count": 8,
-      "cadors_count": 48
+      "cadors_count": 48,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 14,
+      "sdr_per_100k_fleet_hours": 0.049
     },
     "Lycoming IO-320-D1A": {
       "sdr_count": 0,
-      "cadors_count": 14
+      "cadors_count": 14,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-320-E1A": {
       "sdr_count": 2,
-      "cadors_count": 14
+      "cadors_count": 14,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.012
     },
     "Lycoming IO-320-E2A": {
       "sdr_count": 10,
-      "cadors_count": 20
+      "cadors_count": 20,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.061
     },
     "Lycoming IO-320-E2D": {
       "sdr_count": 3,
-      "cadors_count": 7
+      "cadors_count": 7,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.018
     },
     "Lycoming IO-360": {
       "sdr_count": 0,
-      "cadors_count": 102
+      "cadors_count": 102,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 18,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-360-A1A": {
       "sdr_count": 317,
-      "cadors_count": 421
+      "cadors_count": 421,
+      "cadors_accidents": 28,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 137,
+      "sdr_per_100k_fleet_hours": 1.931
     },
     "Lycoming IO-360-A1B": {
       "sdr_count": 38,
-      "cadors_count": 268
+      "cadors_count": 268,
+      "cadors_accidents": 36,
+      "cadors_fatalities": 10,
+      "cadors_powerplant_events": 102,
+      "sdr_per_100k_fleet_hours": 0.232
     },
     "Lycoming IO-360-A1B6": {
       "sdr_count": 203,
-      "cadors_count": 285
+      "cadors_count": 285,
+      "cadors_accidents": 18,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 71,
+      "sdr_per_100k_fleet_hours": 1.237
     },
     "Lycoming IO-360-A1B6D": {
       "sdr_count": 3,
-      "cadors_count": 253
+      "cadors_count": 253,
+      "cadors_accidents": 12,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 78,
+      "sdr_per_100k_fleet_hours": 0.018
     },
     "Lycoming IO-360-A1C": {
       "sdr_count": 11,
-      "cadors_count": 2
+      "cadors_count": 2,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.067
     },
     "Lycoming IO-360-A1D6": {
       "sdr_count": 2,
-      "cadors_count": 23
+      "cadors_count": 23,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.012
     },
     "Lycoming IO-360-A2B": {
       "sdr_count": 9,
-      "cadors_count": 16
+      "cadors_count": 16,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.055
     },
     "Lycoming IO-360-A3B6": {
       "sdr_count": 68,
-      "cadors_count": 32
+      "cadors_count": 32,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.414
     },
     "Lycoming IO-360-A3B6D": {
       "sdr_count": 19,
-      "cadors_count": 165
+      "cadors_count": 165,
+      "cadors_accidents": 12,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 50,
+      "sdr_per_100k_fleet_hours": 0.116
     },
     "Lycoming IO-360-B1A": {
       "sdr_count": 3,
-      "cadors_count": 16
+      "cadors_count": 16,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.018
     },
     "Lycoming IO-360-B1B": {
       "sdr_count": 49,
-      "cadors_count": 144
+      "cadors_count": 144,
+      "cadors_accidents": 10,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 80,
+      "sdr_per_100k_fleet_hours": 0.299
     },
     "Lycoming IO-360-B1E": {
       "sdr_count": 31,
-      "cadors_count": 216
+      "cadors_count": 216,
+      "cadors_accidents": 16,
+      "cadors_fatalities": 5,
+      "cadors_powerplant_events": 59,
+      "sdr_per_100k_fleet_hours": 0.189
     },
     "Lycoming IO-360-B1G6": {
       "sdr_count": 0,
-      "cadors_count": 22
+      "cadors_count": 22,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-360-B2B": {
       "sdr_count": 0,
-      "cadors_count": 18
+      "cadors_count": 18,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-360-B4A": {
       "sdr_count": 65,
-      "cadors_count": 15
+      "cadors_count": 15,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.396
     },
     "Lycoming IO-360-C1C": {
       "sdr_count": 86,
-      "cadors_count": 338
+      "cadors_count": 338,
+      "cadors_accidents": 10,
+      "cadors_fatalities": 7,
+      "cadors_powerplant_events": 128,
+      "sdr_per_100k_fleet_hours": 0.524
     },
     "Lycoming IO-360-C1C6": {
       "sdr_count": 104,
-      "cadors_count": 132
+      "cadors_count": 132,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 46,
+      "sdr_per_100k_fleet_hours": 0.634
     },
     "Lycoming IO-360-C1D6": {
       "sdr_count": 13,
-      "cadors_count": 77
+      "cadors_count": 77,
+      "cadors_accidents": 9,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 40,
+      "sdr_per_100k_fleet_hours": 0.079
     },
     "Lycoming IO-360-C1E6": {
       "sdr_count": 72,
-      "cadors_count": 273
+      "cadors_count": 273,
+      "cadors_accidents": 17,
+      "cadors_fatalities": 5,
+      "cadors_powerplant_events": 110,
+      "sdr_per_100k_fleet_hours": 0.439
     },
     "Lycoming IO-360-C1F": {
       "sdr_count": 0,
-      "cadors_count": 12
+      "cadors_count": 12,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-360-L2A": {
       "sdr_count": 1000,
-      "cadors_count": 3970
+      "cadors_count": 3970,
+      "cadors_accidents": 70,
+      "cadors_fatalities": 12,
+      "cadors_powerplant_events": 662,
+      "sdr_per_100k_fleet_hours": 6.092
     },
     "Lycoming IO-360-LYC": {
       "sdr_count": 18,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.11
     },
     "Lycoming IO-360-M1": {
       "sdr_count": 0,
-      "cadors_count": 12
+      "cadors_count": 12,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-360-M1A": {
       "sdr_count": 128,
-      "cadors_count": 466
+      "cadors_count": 466,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 92,
+      "sdr_per_100k_fleet_hours": 0.78
     },
     "Lycoming IO-360-M1BD": {
       "sdr_count": 0,
-      "cadors_count": 13
+      "cadors_count": 13,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-390": {
       "sdr_count": 0,
-      "cadors_count": 18
+      "cadors_count": 18,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-390-C3B6": {
       "sdr_count": 1,
-      "cadors_count": 12
+      "cadors_count": 12,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.006
     },
     "Lycoming IO-390-X": {
       "sdr_count": 0,
-      "cadors_count": 14
+      "cadors_count": 14,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-540": {
       "sdr_count": 270,
-      "cadors_count": 128
+      "cadors_count": 128,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 29,
+      "sdr_per_100k_fleet_hours": 1.645
     },
     "Lycoming IO-540-A1A5": {
       "sdr_count": 6,
-      "cadors_count": 30
+      "cadors_count": 30,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.037
     },
     "Lycoming IO-540-AA1A5": {
       "sdr_count": 0,
-      "cadors_count": 12
+      "cadors_count": 12,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-540-AB1A5": {
       "sdr_count": 138,
-      "cadors_count": 330
+      "cadors_count": 330,
+      "cadors_accidents": 8,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 52,
+      "sdr_per_100k_fleet_hours": 0.841
     },
     "Lycoming IO-540-AC1A5": {
       "sdr_count": 45,
-      "cadors_count": 39
+      "cadors_count": 39,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.274
     },
     "Lycoming IO-540-AE1A5": {
       "sdr_count": 924,
-      "cadors_count": 956
+      "cadors_count": 956,
+      "cadors_accidents": 64,
+      "cadors_fatalities": 20,
+      "cadors_powerplant_events": 108,
+      "sdr_per_100k_fleet_hours": 5.629
     },
     "Lycoming IO-540-B1A5": {
       "sdr_count": 15,
-      "cadors_count": 2
+      "cadors_count": 2,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.091
     },
     "Lycoming IO-540-C1B5": {
       "sdr_count": 3,
-      "cadors_count": 8
+      "cadors_count": 8,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.018
     },
     "Lycoming IO-540-C4B5": {
       "sdr_count": 189,
-      "cadors_count": 600
+      "cadors_count": 600,
+      "cadors_accidents": 26,
+      "cadors_fatalities": 7,
+      "cadors_powerplant_events": 254,
+      "sdr_per_100k_fleet_hours": 1.151
     },
     "Lycoming IO-540-C4D5": {
       "sdr_count": 14,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.085
     },
     "Lycoming IO-540-C4D5D": {
       "sdr_count": 0,
-      "cadors_count": 34
+      "cadors_count": 34,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-540-D4A5": {
       "sdr_count": 18,
-      "cadors_count": 132
+      "cadors_count": 132,
+      "cadors_accidents": 7,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 39,
+      "sdr_per_100k_fleet_hours": 0.11
     },
     "Lycoming IO-540-E1A5": {
       "sdr_count": 39,
-      "cadors_count": 18
+      "cadors_count": 18,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.238
     },
     "Lycoming IO-540-E1B5": {
       "sdr_count": 87,
-      "cadors_count": 23
+      "cadors_count": 23,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.53
     },
     "Lycoming IO-540-G1D5": {
       "sdr_count": 0,
-      "cadors_count": 22
+      "cadors_count": 22,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 10,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-540-J4A5": {
       "sdr_count": 4,
-      "cadors_count": 15
+      "cadors_count": 15,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.024
     },
     "Lycoming IO-540-K": {
       "sdr_count": 0,
-      "cadors_count": 22
+      "cadors_count": 22,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 14,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-540-K1A5": {
       "sdr_count": 169,
-      "cadors_count": 203
+      "cadors_count": 203,
+      "cadors_accidents": 12,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 57,
+      "sdr_per_100k_fleet_hours": 1.03
     },
     "Lycoming IO-540-K1A5D": {
       "sdr_count": 3,
-      "cadors_count": 13
+      "cadors_count": 13,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 9,
+      "sdr_per_100k_fleet_hours": 0.018
     },
     "Lycoming IO-540-K1B5": {
       "sdr_count": 104,
-      "cadors_count": 45
+      "cadors_count": 45,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 19,
+      "sdr_per_100k_fleet_hours": 0.634
     },
     "Lycoming IO-540-K1E5": {
       "sdr_count": 4,
-      "cadors_count": 18
+      "cadors_count": 18,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 8,
+      "sdr_per_100k_fleet_hours": 0.024
     },
     "Lycoming IO-540-K1F5": {
       "sdr_count": 7,
-      "cadors_count": 10
+      "cadors_count": 10,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.043
     },
     "Lycoming IO-540-K1G5": {
       "sdr_count": 166,
-      "cadors_count": 44
+      "cadors_count": 44,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 14,
+      "sdr_per_100k_fleet_hours": 1.011
     },
     "Lycoming IO-540-K1G5D": {
       "sdr_count": 42,
-      "cadors_count": 84
+      "cadors_count": 84,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 45,
+      "sdr_per_100k_fleet_hours": 0.256
     },
     "Lycoming IO-540-K1H5": {
       "sdr_count": 0,
-      "cadors_count": 16
+      "cadors_count": 16,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-540-K1J5": {
       "sdr_count": 70,
-      "cadors_count": 25
+      "cadors_count": 25,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 8,
+      "sdr_per_100k_fleet_hours": 0.426
     },
     "Lycoming IO-540-L1A5": {
       "sdr_count": 11,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.067
     },
     "Lycoming IO-540-L1C5": {
       "sdr_count": 0,
-      "cadors_count": 72
+      "cadors_count": 72,
+      "cadors_accidents": 11,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 21,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-540-M1A5": {
       "sdr_count": 11,
-      "cadors_count": 44
+      "cadors_count": 44,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 23,
+      "sdr_per_100k_fleet_hours": 0.067
     },
     "Lycoming IO-540-N1A5": {
       "sdr_count": 2,
-      "cadors_count": 29
+      "cadors_count": 29,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 8,
+      "sdr_per_100k_fleet_hours": 0.012
     },
     "Lycoming IO-540-S1A5": {
       "sdr_count": 32,
-      "cadors_count": 42
+      "cadors_count": 42,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 16,
+      "sdr_per_100k_fleet_hours": 0.195
     },
     "Lycoming IO-540-T4A5D": {
       "sdr_count": 0,
-      "cadors_count": 10
+      "cadors_count": 10,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-540-T4B5": {
       "sdr_count": 18,
-      "cadors_count": 17
+      "cadors_count": 17,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.11
     },
     "Lycoming IO-540-T4B5D": {
       "sdr_count": 0,
-      "cadors_count": 29
+      "cadors_count": 29,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-540-V4A5": {
       "sdr_count": 3,
-      "cadors_count": 10
+      "cadors_count": 10,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.018
     },
     "Lycoming IO-540-W1A5": {
       "sdr_count": 18,
-      "cadors_count": 16
+      "cadors_count": 16,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.11
     },
     "Lycoming IO-540-W1A5D": {
       "sdr_count": 0,
-      "cadors_count": 50
+      "cadors_count": 50,
+      "cadors_accidents": 6,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-580": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 24,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-580-B1A": {
       "sdr_count": 0,
-      "cadors_count": 23
+      "cadors_count": 23,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IO-720": {
       "sdr_count": 13,
-      "cadors_count": 1
+      "cadors_count": 1,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.079
     },
     "Lycoming IO-720-A1B": {
       "sdr_count": 50,
-      "cadors_count": 7
+      "cadors_count": 7,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.305
     },
     "Lycoming IO-720-B1B": {
       "sdr_count": 10,
-      "cadors_count": 9
+      "cadors_count": 9,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.061
     },
     "Lycoming IVO-360": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 1,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IVO-435": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming IVO-540": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming LF5071F": {
       "sdr_count": 128,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.78
     },
     "Lycoming LHIO-360": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming LIO-320": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 11,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming LIO-320-B1A": {
       "sdr_count": 0,
-      "cadors_count": 11
+      "cadors_count": 11,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming LIO-360": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 82,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 27,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming LIO-360-C1E6": {
       "sdr_count": 18,
-      "cadors_count": 82
+      "cadors_count": 82,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 27,
+      "sdr_per_100k_fleet_hours": 0.11
     },
     "Lycoming LO-360": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 71,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 36,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming LO-360-A1G6": {
       "sdr_count": 25,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.152
     },
     "Lycoming LO-360-A1G6D": {
       "sdr_count": 0,
-      "cadors_count": 37
+      "cadors_count": 37,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 17,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming LO-360-A1H6": {
       "sdr_count": 95,
-      "cadors_count": 13
+      "cadors_count": 13,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.579
     },
     "Lycoming LO-360-E1A6": {
       "sdr_count": 51,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.311
     },
     "Lycoming LO-360-E1A6D": {
       "sdr_count": 0,
-      "cadors_count": 21
+      "cadors_count": 21,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 14,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming LTIO-360": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming LTIO-540": {
       "sdr_count": 23,
-      "cadors_count": 0
+      "cadors_count": 186,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 92,
+      "sdr_per_100k_fleet_hours": 0.14
     },
     "Lycoming LTIO-540-F2BD": {
       "sdr_count": 14,
-      "cadors_count": 29
+      "cadors_count": 29,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 13,
+      "sdr_per_100k_fleet_hours": 0.085
     },
     "Lycoming LTIO-540-J2B": {
       "sdr_count": 39,
-      "cadors_count": 2
+      "cadors_count": 2,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.238
     },
     "Lycoming LTIO-540-J2BD": {
       "sdr_count": 457,
-      "cadors_count": 154
+      "cadors_count": 154,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 78,
+      "sdr_per_100k_fleet_hours": 2.784
     },
     "Lycoming LTO-360": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 3,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming LTS101600A": {
       "sdr_count": 31,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.189
     },
     "Lycoming LTS101600A2": {
       "sdr_count": 26,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.158
     },
     "Lycoming LTS101600A3": {
       "sdr_count": 75,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.457
     },
     "Lycoming LTS101650B1": {
       "sdr_count": 621,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 3.783
     },
     "Lycoming LTS101700D2": {
       "sdr_count": 118,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.719
     },
     "Lycoming LTS101750B1": {
       "sdr_count": 362,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 2.205
     },
     "Lycoming LTS101750B2": {
       "sdr_count": 11,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.067
     },
     "Lycoming LTS101750C1": {
       "sdr_count": 70,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.426
     },
     "Lycoming O-145": {
       "sdr_count": 1,
-      "cadors_count": 0
+      "cadors_count": 15,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.006
     },
     "Lycoming O-233": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-235": {
       "sdr_count": 84,
-      "cadors_count": 55
+      "cadors_count": 55,
+      "cadors_accidents": 6,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 13,
+      "sdr_per_100k_fleet_hours": 0.512
     },
     "Lycoming O-235-C": {
       "sdr_count": 4,
-      "cadors_count": 40
+      "cadors_count": 40,
+      "cadors_accidents": 10,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 13,
+      "sdr_per_100k_fleet_hours": 0.024
     },
     "Lycoming O-235-C1": {
       "sdr_count": 17,
-      "cadors_count": 166
+      "cadors_count": 166,
+      "cadors_accidents": 26,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 33,
+      "sdr_per_100k_fleet_hours": 0.104
     },
     "Lycoming O-235-C1B": {
       "sdr_count": 5,
-      "cadors_count": 28
+      "cadors_count": 28,
+      "cadors_accidents": 10,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.03
     },
     "Lycoming O-235-C2C": {
       "sdr_count": 10,
-      "cadors_count": 73
+      "cadors_count": 73,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 20,
+      "sdr_per_100k_fleet_hours": 0.061
     },
     "Lycoming O-235-H2C": {
       "sdr_count": 17,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.104
     },
     "Lycoming O-235-K2C": {
       "sdr_count": 17,
-      "cadors_count": 72
+      "cadors_count": 72,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 9,
+      "sdr_per_100k_fleet_hours": 0.104
     },
     "Lycoming O-235-L2A": {
       "sdr_count": 4,
-      "cadors_count": 25
+      "cadors_count": 25,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.024
     },
     "Lycoming O-235-L2C": {
       "sdr_count": 527,
-      "cadors_count": 4687
+      "cadors_count": 4687,
+      "cadors_accidents": 110,
+      "cadors_fatalities": 8,
+      "cadors_powerplant_events": 1092,
+      "sdr_per_100k_fleet_hours": 3.211
     },
     "Lycoming O-235-L2CM": {
       "sdr_count": 0,
-      "cadors_count": 138
+      "cadors_count": 138,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 32,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-235-N2C": {
       "sdr_count": 55,
-      "cadors_count": 188
+      "cadors_count": 188,
+      "cadors_accidents": 9,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 56,
+      "sdr_per_100k_fleet_hours": 0.335
     },
     "Lycoming O-290": {
       "sdr_count": 21,
-      "cadors_count": 60
+      "cadors_count": 60,
+      "cadors_accidents": 9,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 18,
+      "sdr_per_100k_fleet_hours": 0.128
     },
     "Lycoming O-290-D": {
       "sdr_count": 3,
-      "cadors_count": 87
+      "cadors_count": 87,
+      "cadors_accidents": 16,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 35,
+      "sdr_per_100k_fleet_hours": 0.018
     },
     "Lycoming O-290-D X": {
       "sdr_count": 0,
-      "cadors_count": 10
+      "cadors_count": 10,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-290-D2": {
       "sdr_count": 11,
-      "cadors_count": 102
+      "cadors_count": 102,
+      "cadors_accidents": 26,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 33,
+      "sdr_per_100k_fleet_hours": 0.067
     },
     "Lycoming O-290-D2 X": {
       "sdr_count": 0,
-      "cadors_count": 20
+      "cadors_count": 20,
+      "cadors_accidents": 7,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-290-D2B": {
       "sdr_count": 0,
-      "cadors_count": 13
+      "cadors_count": 13,
+      "cadors_accidents": 6,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-290-G": {
       "sdr_count": 0,
-      "cadors_count": 15
+      "cadors_count": 15,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 3,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-320": {
       "sdr_count": 346,
-      "cadors_count": 394
+      "cadors_count": 394,
+      "cadors_accidents": 24,
+      "cadors_fatalities": 8,
+      "cadors_powerplant_events": 46,
+      "sdr_per_100k_fleet_hours": 2.108
     },
     "Lycoming O-320 X": {
       "sdr_count": 0,
-      "cadors_count": 20
+      "cadors_count": 20,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-320-A": {
       "sdr_count": 0,
-      "cadors_count": 12
+      "cadors_count": 12,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-320-A1A": {
       "sdr_count": 6,
-      "cadors_count": 164
+      "cadors_count": 164,
+      "cadors_accidents": 25,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 52,
+      "sdr_per_100k_fleet_hours": 0.037
     },
     "Lycoming O-320-A2A": {
       "sdr_count": 5,
-      "cadors_count": 41
+      "cadors_count": 41,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 11,
+      "sdr_per_100k_fleet_hours": 0.03
     },
     "Lycoming O-320-A2B": {
       "sdr_count": 73,
-      "cadors_count": 523
+      "cadors_count": 523,
+      "cadors_accidents": 114,
+      "cadors_fatalities": 23,
+      "cadors_powerplant_events": 118,
+      "sdr_per_100k_fleet_hours": 0.445
     },
     "Lycoming O-320-A2B X": {
       "sdr_count": 0,
-      "cadors_count": 43
+      "cadors_count": 43,
+      "cadors_accidents": 12,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 8,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-320-A2D": {
       "sdr_count": 18,
-      "cadors_count": 69
+      "cadors_count": 69,
+      "cadors_accidents": 12,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 20,
+      "sdr_per_100k_fleet_hours": 0.11
     },
     "Lycoming O-320-A3B": {
       "sdr_count": 3,
-      "cadors_count": 32
+      "cadors_count": 32,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 8,
+      "sdr_per_100k_fleet_hours": 0.018
     },
     "Lycoming O-320-B1A": {
       "sdr_count": 3,
-      "cadors_count": 13
+      "cadors_count": 13,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.018
     },
     "Lycoming O-320-B2A": {
       "sdr_count": 3,
-      "cadors_count": 38
+      "cadors_count": 38,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 13,
+      "sdr_per_100k_fleet_hours": 0.018
     },
     "Lycoming O-320-B2B": {
       "sdr_count": 27,
-      "cadors_count": 150
+      "cadors_count": 150,
+      "cadors_accidents": 25,
+      "cadors_fatalities": 5,
+      "cadors_powerplant_events": 35,
+      "sdr_per_100k_fleet_hours": 0.164
     },
     "Lycoming O-320-B2C": {
       "sdr_count": 173,
-      "cadors_count": 295
+      "cadors_count": 295,
+      "cadors_accidents": 46,
+      "cadors_fatalities": 8,
+      "cadors_powerplant_events": 42,
+      "sdr_per_100k_fleet_hours": 1.054
     },
     "Lycoming O-320-B3B": {
       "sdr_count": 4,
-      "cadors_count": 58
+      "cadors_count": 58,
+      "cadors_accidents": 16,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 15,
+      "sdr_per_100k_fleet_hours": 0.024
     },
     "Lycoming O-320-D1A": {
       "sdr_count": 24,
-      "cadors_count": 62
+      "cadors_count": 62,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 17,
+      "sdr_per_100k_fleet_hours": 0.146
     },
     "Lycoming O-320-D1D": {
       "sdr_count": 13,
-      "cadors_count": 41
+      "cadors_count": 41,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 19,
+      "sdr_per_100k_fleet_hours": 0.079
     },
     "Lycoming O-320-D1F": {
       "sdr_count": 0,
-      "cadors_count": 10
+      "cadors_count": 10,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-320-D2A": {
       "sdr_count": 67,
-      "cadors_count": 177
+      "cadors_count": 177,
+      "cadors_accidents": 9,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 54,
+      "sdr_per_100k_fleet_hours": 0.408
     },
     "Lycoming O-320-D2B": {
       "sdr_count": 2,
-      "cadors_count": 47
+      "cadors_count": 47,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 13,
+      "sdr_per_100k_fleet_hours": 0.012
     },
     "Lycoming O-320-D2G": {
       "sdr_count": 28,
-      "cadors_count": 144
+      "cadors_count": 144,
+      "cadors_accidents": 6,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 34,
+      "sdr_per_100k_fleet_hours": 0.171
     },
     "Lycoming O-320-D2H": {
       "sdr_count": 0,
-      "cadors_count": 24
+      "cadors_count": 24,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-320-D2J": {
       "sdr_count": 295,
-      "cadors_count": 3376
+      "cadors_count": 3376,
+      "cadors_accidents": 58,
+      "cadors_fatalities": 12,
+      "cadors_powerplant_events": 715,
+      "sdr_per_100k_fleet_hours": 1.797
     },
     "Lycoming O-320-D3G": {
       "sdr_count": 282,
-      "cadors_count": 597
+      "cadors_count": 597,
+      "cadors_accidents": 18,
+      "cadors_fatalities": 7,
+      "cadors_powerplant_events": 119,
+      "sdr_per_100k_fleet_hours": 1.718
     },
     "Lycoming O-320-E2A": {
       "sdr_count": 88,
-      "cadors_count": 864
+      "cadors_count": 864,
+      "cadors_accidents": 52,
+      "cadors_fatalities": 11,
+      "cadors_powerplant_events": 209,
+      "sdr_per_100k_fleet_hours": 0.536
     },
     "Lycoming O-320-E2C": {
       "sdr_count": 8,
-      "cadors_count": 45
+      "cadors_count": 45,
+      "cadors_accidents": 10,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 12,
+      "sdr_per_100k_fleet_hours": 0.049
     },
     "Lycoming O-320-E2D": {
       "sdr_count": 506,
-      "cadors_count": 7513
+      "cadors_count": 7513,
+      "cadors_accidents": 247,
+      "cadors_fatalities": 30,
+      "cadors_powerplant_events": 1679,
+      "sdr_per_100k_fleet_hours": 3.083
     },
     "Lycoming O-320-E2D X": {
       "sdr_count": 0,
-      "cadors_count": 16
+      "cadors_count": 16,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-320-E2G": {
       "sdr_count": 25,
-      "cadors_count": 253
+      "cadors_count": 253,
+      "cadors_accidents": 10,
+      "cadors_fatalities": 3,
+      "cadors_powerplant_events": 51,
+      "sdr_per_100k_fleet_hours": 0.152
     },
     "Lycoming O-320-E2H": {
       "sdr_count": 2,
-      "cadors_count": 70
+      "cadors_count": 70,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 13,
+      "sdr_per_100k_fleet_hours": 0.012
     },
     "Lycoming O-320-E3D": {
       "sdr_count": 120,
-      "cadors_count": 1195
+      "cadors_count": 1195,
+      "cadors_accidents": 42,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 274,
+      "sdr_per_100k_fleet_hours": 0.731
     },
     "Lycoming O-320-E3H": {
       "sdr_count": 1,
-      "cadors_count": 10
+      "cadors_count": 10,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.006
     },
     "Lycoming O-320-H2AD": {
       "sdr_count": 332,
-      "cadors_count": 2748
+      "cadors_count": 2748,
+      "cadors_accidents": 85,
+      "cadors_fatalities": 5,
+      "cadors_powerplant_events": 682,
+      "sdr_per_100k_fleet_hours": 2.023
     },
     "Lycoming O-340": {
       "sdr_count": 4,
-      "cadors_count": 5
+      "cadors_count": 5,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.024
     },
     "Lycoming O-360": {
       "sdr_count": 289,
-      "cadors_count": 111
+      "cadors_count": 111,
+      "cadors_accidents": 9,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 12,
+      "sdr_per_100k_fleet_hours": 1.761
     },
     "Lycoming O-360-A1A": {
       "sdr_count": 107,
-      "cadors_count": 754
+      "cadors_count": 754,
+      "cadors_accidents": 80,
+      "cadors_fatalities": 7,
+      "cadors_powerplant_events": 200,
+      "sdr_per_100k_fleet_hours": 0.652
     },
     "Lycoming O-360-A1A X": {
       "sdr_count": 0,
-      "cadors_count": 14
+      "cadors_count": 14,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 5,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-360-A1D": {
       "sdr_count": 87,
-      "cadors_count": 347
+      "cadors_count": 347,
+      "cadors_accidents": 26,
+      "cadors_fatalities": 15,
+      "cadors_powerplant_events": 100,
+      "sdr_per_100k_fleet_hours": 0.53
     },
     "Lycoming O-360-A1F": {
       "sdr_count": 3,
-      "cadors_count": 13
+      "cadors_count": 13,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.018
     },
     "Lycoming O-360-A1F6": {
       "sdr_count": 91,
-      "cadors_count": 169
+      "cadors_count": 169,
+      "cadors_accidents": 8,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 46,
+      "sdr_per_100k_fleet_hours": 0.554
     },
     "Lycoming O-360-A1F6D": {
       "sdr_count": 5,
-      "cadors_count": 123
+      "cadors_count": 123,
+      "cadors_accidents": 8,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 31,
+      "sdr_per_100k_fleet_hours": 0.03
     },
     "Lycoming O-360-A1G": {
       "sdr_count": 16,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.097
     },
     "Lycoming O-360-A1G6D": {
       "sdr_count": 29,
-      "cadors_count": 178
+      "cadors_count": 178,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 87,
+      "sdr_per_100k_fleet_hours": 0.177
     },
     "Lycoming O-360-A1H": {
       "sdr_count": 31,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.189
     },
     "Lycoming O-360-A1H6": {
       "sdr_count": 169,
-      "cadors_count": 220
+      "cadors_count": 220,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 80,
+      "sdr_per_100k_fleet_hours": 1.03
     },
     "Lycoming O-360-A1P": {
       "sdr_count": 6,
-      "cadors_count": 73
+      "cadors_count": 73,
+      "cadors_accidents": 12,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 11,
+      "sdr_per_100k_fleet_hours": 0.037
     },
     "Lycoming O-360-A2A": {
       "sdr_count": 4,
-      "cadors_count": 76
+      "cadors_count": 76,
+      "cadors_accidents": 6,
+      "cadors_fatalities": 3,
+      "cadors_powerplant_events": 16,
+      "sdr_per_100k_fleet_hours": 0.024
     },
     "Lycoming O-360-A2F": {
       "sdr_count": 4,
-      "cadors_count": 54
+      "cadors_count": 54,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 12,
+      "sdr_per_100k_fleet_hours": 0.024
     },
     "Lycoming O-360-A2G": {
       "sdr_count": 1,
-      "cadors_count": 16
+      "cadors_count": 16,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.006
     },
     "Lycoming O-360-A3A": {
       "sdr_count": 40,
-      "cadors_count": 268
+      "cadors_count": 268,
+      "cadors_accidents": 29,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 72,
+      "sdr_per_100k_fleet_hours": 0.244
     },
     "Lycoming O-360-A4A": {
       "sdr_count": 77,
-      "cadors_count": 445
+      "cadors_count": 445,
+      "cadors_accidents": 15,
+      "cadors_fatalities": 3,
+      "cadors_powerplant_events": 106,
+      "sdr_per_100k_fleet_hours": 0.469
     },
     "Lycoming O-360-A4G": {
       "sdr_count": 3,
-      "cadors_count": 27
+      "cadors_count": 27,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.018
     },
     "Lycoming O-360-A4J": {
       "sdr_count": 5,
-      "cadors_count": 11
+      "cadors_count": 11,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.03
     },
     "Lycoming O-360-A4K": {
       "sdr_count": 59,
-      "cadors_count": 539
+      "cadors_count": 539,
+      "cadors_accidents": 18,
+      "cadors_fatalities": 3,
+      "cadors_powerplant_events": 125,
+      "sdr_per_100k_fleet_hours": 0.359
     },
     "Lycoming O-360-A4M": {
       "sdr_count": 561,
-      "cadors_count": 885
+      "cadors_count": 885,
+      "cadors_accidents": 40,
+      "cadors_fatalities": 9,
+      "cadors_powerplant_events": 190,
+      "sdr_per_100k_fleet_hours": 3.418
     },
     "Lycoming O-360-A4ML": {
       "sdr_count": 0,
-      "cadors_count": 12
+      "cadors_count": 12,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-360-A4N": {
       "sdr_count": 2,
-      "cadors_count": 32
+      "cadors_count": 32,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.012
     },
     "Lycoming O-360-B2B": {
       "sdr_count": 0,
-      "cadors_count": 15
+      "cadors_count": 15,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-360-C1F": {
       "sdr_count": 21,
-      "cadors_count": 29
+      "cadors_count": 29,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 9,
+      "sdr_per_100k_fleet_hours": 0.128
     },
     "Lycoming O-360-C1G": {
       "sdr_count": 11,
-      "cadors_count": 37
+      "cadors_count": 37,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.067
     },
     "Lycoming O-360-C2A": {
       "sdr_count": 19,
-      "cadors_count": 31
+      "cadors_count": 31,
+      "cadors_accidents": 6,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 8,
+      "sdr_per_100k_fleet_hours": 0.116
     },
     "Lycoming O-360-C2B": {
       "sdr_count": 17,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.104
     },
     "Lycoming O-360-C2E": {
       "sdr_count": 134,
-      "cadors_count": 74
+      "cadors_count": 74,
+      "cadors_accidents": 16,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 16,
+      "sdr_per_100k_fleet_hours": 0.816
     },
     "Lycoming O-360-C4P": {
       "sdr_count": 13,
-      "cadors_count": 31
+      "cadors_count": 31,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 8,
+      "sdr_per_100k_fleet_hours": 0.079
     },
     "Lycoming O-360-E1A6": {
       "sdr_count": 128,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.78
     },
     "Lycoming O-360-E1A6D": {
       "sdr_count": 27,
-      "cadors_count": 386
+      "cadors_count": 386,
+      "cadors_accidents": 14,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 188,
+      "sdr_per_100k_fleet_hours": 0.164
     },
     "Lycoming O-360-F1A6": {
       "sdr_count": 148,
-      "cadors_count": 266
+      "cadors_count": 266,
+      "cadors_accidents": 12,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 95,
+      "sdr_per_100k_fleet_hours": 0.902
     },
     "Lycoming O-360-J2A": {
       "sdr_count": 276,
-      "cadors_count": 157
+      "cadors_count": 157,
+      "cadors_accidents": 9,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 14,
+      "sdr_per_100k_fleet_hours": 1.681
     },
     "Lycoming O-435": {
       "sdr_count": 0,
-      "cadors_count": 2
+      "cadors_count": 2,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-435-C": {
       "sdr_count": 2,
-      "cadors_count": 13
+      "cadors_count": 13,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.012
     },
     "Lycoming O-480": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-540": {
       "sdr_count": 107,
-      "cadors_count": 80
+      "cadors_count": 80,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 7,
+      "cadors_powerplant_events": 14,
+      "sdr_per_100k_fleet_hours": 0.652
     },
     "Lycoming O-540-A1A": {
       "sdr_count": 7,
-      "cadors_count": 4
+      "cadors_count": 4,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.043
     },
     "Lycoming O-540-A1A5": {
       "sdr_count": 7,
-      "cadors_count": 54
+      "cadors_count": 54,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 13,
+      "sdr_per_100k_fleet_hours": 0.043
     },
     "Lycoming O-540-A1B5": {
       "sdr_count": 2,
-      "cadors_count": 22
+      "cadors_count": 22,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 8,
+      "sdr_per_100k_fleet_hours": 0.012
     },
     "Lycoming O-540-A1C5": {
       "sdr_count": 9,
-      "cadors_count": 44
+      "cadors_count": 44,
+      "cadors_accidents": 6,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 10,
+      "sdr_per_100k_fleet_hours": 0.055
     },
     "Lycoming O-540-A1D5": {
       "sdr_count": 28,
-      "cadors_count": 209
+      "cadors_count": 209,
+      "cadors_accidents": 19,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 72,
+      "sdr_per_100k_fleet_hours": 0.171
     },
     "Lycoming O-540-A4B5": {
       "sdr_count": 4,
-      "cadors_count": 17
+      "cadors_count": 17,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.024
     },
     "Lycoming O-540-B1A5": {
       "sdr_count": 0,
-      "cadors_count": 17
+      "cadors_count": 17,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 6,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-540-B2B5": {
       "sdr_count": 10,
-      "cadors_count": 34
+      "cadors_count": 34,
+      "cadors_accidents": 7,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 8,
+      "sdr_per_100k_fleet_hours": 0.061
     },
     "Lycoming O-540-B2C5": {
       "sdr_count": 16,
-      "cadors_count": 27
+      "cadors_count": 27,
+      "cadors_accidents": 12,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 12,
+      "sdr_per_100k_fleet_hours": 0.097
     },
     "Lycoming O-540-B4B5": {
       "sdr_count": 17,
-      "cadors_count": 92
+      "cadors_count": 92,
+      "cadors_accidents": 7,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 23,
+      "sdr_per_100k_fleet_hours": 0.104
     },
     "Lycoming O-540-E4B5": {
       "sdr_count": 40,
-      "cadors_count": 75
+      "cadors_count": 75,
+      "cadors_accidents": 7,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 27,
+      "sdr_per_100k_fleet_hours": 0.244
     },
     "Lycoming O-540-E4C5": {
       "sdr_count": 143,
-      "cadors_count": 90
+      "cadors_count": 90,
+      "cadors_accidents": 7,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 25,
+      "sdr_per_100k_fleet_hours": 0.871
     },
     "Lycoming O-540-F1A5": {
       "sdr_count": 13,
-      "cadors_count": 1
+      "cadors_count": 1,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.079
     },
     "Lycoming O-540-F1B5": {
       "sdr_count": 378,
-      "cadors_count": 585
+      "cadors_count": 585,
+      "cadors_accidents": 55,
+      "cadors_fatalities": 16,
+      "cadors_powerplant_events": 51,
+      "sdr_per_100k_fleet_hours": 2.303
     },
     "Lycoming O-540-G1A5": {
       "sdr_count": 8,
-      "cadors_count": 22
+      "cadors_count": 22,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.049
     },
     "Lycoming O-540-J1A5D": {
       "sdr_count": 0,
-      "cadors_count": 52
+      "cadors_count": 52,
+      "cadors_accidents": 11,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 15,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-540-J3A5": {
       "sdr_count": 22,
-      "cadors_count": 2
+      "cadors_count": 2,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.134
     },
     "Lycoming O-540-J3A5D": {
       "sdr_count": 0,
-      "cadors_count": 38
+      "cadors_count": 38,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-540-J3C5": {
       "sdr_count": 117,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.713
     },
     "Lycoming O-540-J3C5D": {
       "sdr_count": 0,
-      "cadors_count": 274
+      "cadors_count": 274,
+      "cadors_accidents": 11,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 97,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming O-540-L3C5": {
       "sdr_count": 44,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.268
     },
     "Lycoming O-540-L3C5D": {
       "sdr_count": 0,
-      "cadors_count": 161
+      "cadors_count": 161,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 36,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming SO-580": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming T5311B": {
       "sdr_count": 37,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.225
     },
     "Lycoming T5313A": {
       "sdr_count": 12,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.073
     },
     "Lycoming T5313B": {
       "sdr_count": 151,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.92
     },
     "Lycoming T5317A": {
       "sdr_count": 91,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.554
     },
     "Lycoming T5317BLYC": {
       "sdr_count": 22,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.134
     },
     "Lycoming T53L13B": {
       "sdr_count": 10,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.061
     },
     "Lycoming T5508D": {
       "sdr_count": 19,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.116
     },
     "Lycoming TEO-540": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming TEO-540-C1A": {
       "sdr_count": 43,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.262
     },
     "Lycoming TIGO-541": {
       "sdr_count": 3,
-      "cadors_count": 0
+      "cadors_count": 17,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 8,
+      "sdr_per_100k_fleet_hours": 0.018
     },
     "Lycoming TIGO-541-E1A": {
       "sdr_count": 55,
-      "cadors_count": 17
+      "cadors_count": 17,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 8,
+      "sdr_per_100k_fleet_hours": 0.335
     },
     "Lycoming TIO-360": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 1,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming TIO-540": {
       "sdr_count": 340,
-      "cadors_count": 141
+      "cadors_count": 141,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 40,
+      "sdr_per_100k_fleet_hours": 2.071
     },
     "Lycoming TIO-540-A1A": {
       "sdr_count": 32,
-      "cadors_count": 63
+      "cadors_count": 63,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 22,
+      "sdr_per_100k_fleet_hours": 0.195
     },
     "Lycoming TIO-540-A1B": {
       "sdr_count": 10,
-      "cadors_count": 30
+      "cadors_count": 30,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.061
     },
     "Lycoming TIO-540-A2B": {
       "sdr_count": 189,
-      "cadors_count": 464
+      "cadors_count": 464,
+      "cadors_accidents": 13,
+      "cadors_fatalities": 3,
+      "cadors_powerplant_events": 219,
+      "sdr_per_100k_fleet_hours": 1.151
     },
     "Lycoming TIO-540-A2C": {
       "sdr_count": 267,
-      "cadors_count": 787
+      "cadors_count": 787,
+      "cadors_accidents": 20,
+      "cadors_fatalities": 11,
+      "cadors_powerplant_events": 320,
+      "sdr_per_100k_fleet_hours": 1.627
     },
     "Lycoming TIO-540-AA1AD": {
       "sdr_count": 0,
-      "cadors_count": 10
+      "cadors_count": 10,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming TIO-540-AE2A": {
       "sdr_count": 109,
-      "cadors_count": 152
+      "cadors_count": 152,
+      "cadors_accidents": 7,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 55,
+      "sdr_per_100k_fleet_hours": 0.664
     },
     "Lycoming TIO-540-AF1A": {
       "sdr_count": 9,
-      "cadors_count": 4
+      "cadors_count": 4,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.055
     },
     "Lycoming TIO-540-AF1B": {
       "sdr_count": 9,
-      "cadors_count": 81
+      "cadors_count": 81,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 18,
+      "sdr_per_100k_fleet_hours": 0.055
     },
     "Lycoming TIO-540-AH1A": {
       "sdr_count": 28,
-      "cadors_count": 59
+      "cadors_count": 59,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 20,
+      "sdr_per_100k_fleet_hours": 0.171
     },
     "Lycoming TIO-540-AJ1A": {
       "sdr_count": 102,
-      "cadors_count": 186
+      "cadors_count": 186,
+      "cadors_accidents": 6,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 36,
+      "sdr_per_100k_fleet_hours": 0.621
     },
     "Lycoming TIO-540-AK1A": {
       "sdr_count": 26,
-      "cadors_count": 228
+      "cadors_count": 228,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 52,
+      "sdr_per_100k_fleet_hours": 0.158
     },
     "Lycoming TIO-540-C1A": {
       "sdr_count": 40,
-      "cadors_count": 147
+      "cadors_count": 147,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 52,
+      "sdr_per_100k_fleet_hours": 0.244
     },
     "Lycoming TIO-540-F2BD": {
       "sdr_count": 38,
-      "cadors_count": 221
+      "cadors_count": 221,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 77,
+      "sdr_per_100k_fleet_hours": 0.232
     },
     "Lycoming TIO-540-J2B": {
       "sdr_count": 63,
-      "cadors_count": 196
+      "cadors_count": 196,
+      "cadors_accidents": 6,
+      "cadors_fatalities": 6,
+      "cadors_powerplant_events": 69,
+      "sdr_per_100k_fleet_hours": 0.384
     },
     "Lycoming TIO-540-J2BD": {
       "sdr_count": 885,
-      "cadors_count": 1784
+      "cadors_count": 1784,
+      "cadors_accidents": 41,
+      "cadors_fatalities": 12,
+      "cadors_powerplant_events": 811,
+      "sdr_per_100k_fleet_hours": 5.392
     },
     "Lycoming TIO-540-R2AD": {
       "sdr_count": 16,
-      "cadors_count": 29
+      "cadors_count": 29,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 18,
+      "sdr_per_100k_fleet_hours": 0.097
     },
     "Lycoming TIO-540-S1AD": {
       "sdr_count": 52,
-      "cadors_count": 106
+      "cadors_count": 106,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 40,
+      "sdr_per_100k_fleet_hours": 0.317
     },
     "Lycoming TIO-540-U2A": {
       "sdr_count": 8,
-      "cadors_count": 25
+      "cadors_count": 25,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 6,
+      "cadors_powerplant_events": 12,
+      "sdr_per_100k_fleet_hours": 0.049
     },
     "Lycoming TIO-540-V2AD": {
       "sdr_count": 10,
-      "cadors_count": 2
+      "cadors_count": 2,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.061
     },
     "Lycoming TIO-541": {
       "sdr_count": 15,
-      "cadors_count": 11
+      "cadors_count": 11,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.091
     },
     "Lycoming TIO-541-E1A4": {
       "sdr_count": 5,
-      "cadors_count": 12
+      "cadors_count": 12,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.03
     },
     "Lycoming TIO-541-E1C4": {
       "sdr_count": 37,
-      "cadors_count": 66
+      "cadors_count": 66,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 23,
+      "sdr_per_100k_fleet_hours": 0.225
     },
     "Lycoming TIO-720": {
       "sdr_count": 0,
-      "cadors_count": 1
+      "cadors_count": 1,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming TIVO-540": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming TO-360": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 41,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 24,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming TO-360-C1A6D": {
       "sdr_count": 0,
-      "cadors_count": 19
+      "cadors_count": 19,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 12,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming TO-360-E1A6D": {
       "sdr_count": 0,
-      "cadors_count": 19
+      "cadors_count": 19,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 10,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming TVO-435": {
       "sdr_count": 3,
-      "cadors_count": 0
+      "cadors_count": 7,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.018
     },
     "Lycoming TVO-435-B1A": {
       "sdr_count": 24,
-      "cadors_count": 6
+      "cadors_count": 6,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.146
     },
     "Lycoming TVO-540": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming VO-360": {
       "sdr_count": 16,
-      "cadors_count": 26
+      "cadors_count": 26,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.097
     },
     "Lycoming VO-360-A1A": {
       "sdr_count": 0,
-      "cadors_count": 15
+      "cadors_count": 15,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming VO-435": {
       "sdr_count": 2,
-      "cadors_count": 0
+      "cadors_count": 56,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 8,
+      "sdr_per_100k_fleet_hours": 0.012
     },
     "Lycoming VO-435-A1D": {
       "sdr_count": 5,
-      "cadors_count": 22
+      "cadors_count": 22,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.03
     },
     "Lycoming VO-435-A1E": {
       "sdr_count": 6,
-      "cadors_count": 25
+      "cadors_count": 25,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.037
     },
     "Lycoming VO-435-A1F": {
       "sdr_count": 9,
-      "cadors_count": 4
+      "cadors_count": 4,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.055
     },
     "Lycoming VO-435-B1A": {
       "sdr_count": 12,
-      "cadors_count": 2
+      "cadors_count": 2,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.073
     },
     "Lycoming VO-540": {
       "sdr_count": 1,
-      "cadors_count": 0
+      "cadors_count": 24,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 8,
+      "sdr_per_100k_fleet_hours": 0.006
     },
     "Lycoming VO-540-B1B3": {
       "sdr_count": 11,
-      "cadors_count": 9
+      "cadors_count": 9,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.067
     },
     "Lycoming VO-540-C2A": {
       "sdr_count": 23,
-      "cadors_count": 14
+      "cadors_count": 14,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.14
     },
     "Lycoming VSO-580": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming XP-IO-360": {
       "sdr_count": 0,
-      "cadors_count": 13
+      "cadors_count": 13,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming YIO-360-M1B": {
       "sdr_count": 0,
-      "cadors_count": 11
+      "cadors_count": 11,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming YIO-390": {
       "sdr_count": 0,
-      "cadors_count": 11
+      "cadors_count": 11,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Lycoming YIO-540-D4A5": {
       "sdr_count": 0,
-      "cadors_count": 12
+      "cadors_count": 12,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-1": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-10": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-11": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-12": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-14": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-14-B": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-14-D": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-15": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-16": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-17": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-18": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-2": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-20": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-21": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-22": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-24": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-25": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-27": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-3": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-3-B-C": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-5": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-5-1": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-6": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-7": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-9": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "MT-Propeller MTV-9-B-C": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "McCauley 1A103/TCM": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "McCauley General": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-28-140": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-28-150": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-28-151": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-28-160": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-28-161": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-28-180": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-28-180R": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-28-181": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-28-200R": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-28-201T": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-28-235": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-28-236": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-32R-301T": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-34-200": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-34-200T": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-34-220T": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-44-180": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-44-180T": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Piper PA-46-350P": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax 501 X": {
       "sdr_count": 0,
-      "cadors_count": 10
+      "cadors_count": 10,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 7,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax 503": {
       "sdr_count": 4,
-      "cadors_count": 7
+      "cadors_count": 7,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.024
     },
     "Rotax 582": {
       "sdr_count": 19,
-      "cadors_count": 17
+      "cadors_count": 17,
+      "cadors_accidents": 7,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 11,
+      "sdr_per_100k_fleet_hours": 0.116
     },
     "Rotax 912": {
       "sdr_count": 124,
-      "cadors_count": 10
+      "cadors_count": 10,
+      "cadors_accidents": 3,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 3,
+      "sdr_per_100k_fleet_hours": 0.755
     },
     "Rotax 912 ULS2": {
       "sdr_count": 0,
-      "cadors_count": 12
+      "cadors_count": 12,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 2,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax 912A": {
       "sdr_count": 0,
-      "cadors_count": 16
+      "cadors_count": 16,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax 912A1": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax 912A2": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax 912A3": {
       "sdr_count": 0,
-      "cadors_count": 35
+      "cadors_count": 35,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax 912A4": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax 912F": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax 912F2": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax 912F3": {
       "sdr_count": 43,
-      "cadors_count": 213
+      "cadors_count": 213,
+      "sdr_per_100k_fleet_hours": 0.262
     },
     "Rotax 912F4": {
       "sdr_count": 0,
-      "cadors_count": 1
+      "cadors_count": 1,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax 912IS": {
       "sdr_count": 0,
-      "cadors_count": 31
+      "cadors_count": 31,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 1,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax 912S": {
       "sdr_count": 10,
-      "cadors_count": 46
+      "cadors_count": 46,
+      "sdr_per_100k_fleet_hours": 0.061
     },
     "Rotax 912S2": {
       "sdr_count": 3,
-      "cadors_count": 6
+      "cadors_count": 6,
+      "sdr_per_100k_fleet_hours": 0.018
     },
     "Rotax 912S3": {
       "sdr_count": 47,
-      "cadors_count": 99
+      "cadors_count": 99,
+      "sdr_per_100k_fleet_hours": 0.286
     },
     "Rotax 912S4": {
       "sdr_count": 1,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.006
     },
     "Rotax 912UL": {
       "sdr_count": 4,
-      "cadors_count": 86
+      "cadors_count": 86,
+      "cadors_accidents": 9,
+      "cadors_fatalities": 5,
+      "cadors_powerplant_events": 16,
+      "sdr_per_100k_fleet_hours": 0.024
     },
     "Rotax 912ULS": {
       "sdr_count": 29,
-      "cadors_count": 116
+      "cadors_count": 116,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 2,
+      "cadors_powerplant_events": 9,
+      "sdr_per_100k_fleet_hours": 0.177
     },
     "Rotax 914": {
       "sdr_count": 13,
-      "cadors_count": 28
+      "cadors_count": 28,
+      "cadors_accidents": 7,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 12,
+      "sdr_per_100k_fleet_hours": 0.079
     },
     "Rotax 914F": {
       "sdr_count": 0,
-      "cadors_count": 3
+      "cadors_count": 3,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax 914F2": {
       "sdr_count": 0,
-      "cadors_count": 3
+      "cadors_count": 3,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax 914F3": {
       "sdr_count": 0,
-      "cadors_count": 22
+      "cadors_count": 22,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax 914F4": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax 914UL": {
       "sdr_count": 1,
-      "cadors_count": 63
+      "cadors_count": 63,
+      "cadors_accidents": 2,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 4,
+      "sdr_per_100k_fleet_hours": 0.006
     },
     "Rotax 915": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 14,
+      "cadors_accidents": 1,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax 915IS": {
       "sdr_count": 0,
-      "cadors_count": 10
+      "cadors_count": 10,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax 916": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 2,
+      "cadors_accidents": 0,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax General": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Rotax RECIPROCATING": {
       "sdr_count": 0,
-      "cadors_count": 862
+      "cadors_count": 862,
+      "cadors_accidents": 353,
+      "cadors_fatalities": 68,
+      "cadors_powerplant_events": 364,
+      "sdr_per_100k_fleet_hours": 0.0
     },
     "Sensenich General": {
       "sdr_count": 0,
-      "cadors_count": 0
+      "cadors_count": 0,
+      "sdr_per_100k_fleet_hours": 0.0
     }
   },
   "aircraft_types": [
@@ -3959,6 +6219,731 @@
       "engine_model": "Lycoming IO-540",
       "observed_count": 23,
       "source": "FAA SDR + TC CADORS"
+    }
+  ],
+  "ga_survey_2025": {
+    "source": "FAA 2025 General Aviation and Part 135 Activity Survey (Table 2.1)",
+    "fixed_wing_piston": {
+      "population": 179893.0,
+      "active_aircraft": 138926.1,
+      "total_hours": 15861368.7
+    },
+    "rotorcraft_piston": {
+      "population": 4166.0,
+      "active_aircraft": 2961.5,
+      "total_hours": 553013.9
+    },
+    "total_piston_active_aircraft": 141887.6,
+    "total_piston_flight_hours": 16414382.6,
+    "breakdown": {
+      "Fixed Wing - Piston :: 1 Engine: Total": {
+        "population": 164749.0,
+        "active_aircraft": 127118.1,
+        "total_hours": 14346484.0
+      },
+      "Fixed Wing - Piston :: 2 Engine: Total": {
+        "population": 15144.0,
+        "active_aircraft": 11808.0,
+        "total_hours": 1514884.6
+      },
+      "Fixed Wing - Piston :: Piston: Total": {
+        "population": 179893.0,
+        "active_aircraft": 138926.1,
+        "total_hours": 15861368.7
+      },
+      "Rotorcraft :: Piston": {
+        "population": 4166.0,
+        "active_aircraft": 2961.5,
+        "total_hours": 553013.9
+      }
+    }
+  },
+  "uk_aaib": {
+    "total_scanned": 11373,
+    "piston_matched_reports": 1956,
+    "family_samples": {
+      "Piper PA-28/32/34": [
+        {
+          "date": "2014-12-10",
+          "title": "Piper PA-28-180 Cherokee, G-ATVS, 18 August 1984",
+          "url": "https://www.gov.uk/aaib-reports/piper-pa-28-180-cherokee-g-atvs-18-august-1984"
+        },
+        {
+          "date": "2014-12-10",
+          "title": "Piper PA-34-200T Seneca II, G-BSUW, 8 October 1994",
+          "url": "https://www.gov.uk/aaib-reports/piper-pa-34-200t-seneca-ii-g-bsuw-8-october-1994"
+        },
+        {
+          "date": "2014-12-10",
+          "title": "Piper PA-34-220T Seneca IV, G-BZTG, 15 December 2001",
+          "url": "https://www.gov.uk/aaib-reports/piper-pa-34-220t-seneca-iv-g-bztg-15-december-2001"
+        },
+        {
+          "date": "2014-12-10",
+          "title": "Piper PA-28-151 Warrior, G-BDGM, 28 October 2004",
+          "url": "https://www.gov.uk/aaib-reports/piper-pa-28-151-warrior-g-bdgm-28-october-2004"
+        },
+        {
+          "date": "2014-12-10",
+          "title": "Piper PA-28-140 Cherokee, G-BBBK, 3 February 2007",
+          "url": "https://www.gov.uk/aaib-reports/piper-pa-28-140-cherokee-g-bbbk-3-february-2007"
+        }
+      ],
+      "Cessna 172/152": [
+        {
+          "date": "2014-12-10",
+          "title": "Cessna 152\tG-BGIB, 9 October 2005",
+          "url": "https://www.gov.uk/aaib-reports/cessna-152-g-bgib-9-october-2005"
+        },
+        {
+          "date": "2014-12-10",
+          "title": "Cessna 152, G-OIMC, 9 December 1989",
+          "url": "https://www.gov.uk/aaib-reports/cessna-152-g-oimc-9-december-1989"
+        },
+        {
+          "date": "2018-06-14",
+          "title": "AAIB investigation to Cessna 152, G-WACF",
+          "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-cessna-152-g-wacf"
+        },
+        {
+          "date": "2018-11-08",
+          "title": "AAIB investigation to Cessna 152, G-WACG and Guimbal Cabri G2, G-JAMM",
+          "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-cessna-152-g-wacg-and-guimbal-cabri-g2-g-jamm"
+        },
+        {
+          "date": "2016-12-08",
+          "title": "AAIB investigation to Cessna 152, G-MASS",
+          "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-cessna-152-g-mass"
+        }
+      ],
+      "Propeller / Magneto": [
+        {
+          "date": "2018-01-11",
+          "title": "AAIB investigation to Piper PA-25-235 Pawnee, G-BCBJ",
+          "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-piper-pa-25-235-pawnee-g-bcbj"
+        },
+        {
+          "date": "2018-07-12",
+          "title": "AAIB investigation to Cessna 152, G-BOLW",
+          "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-cessna-152-g-bolw"
+        },
+        {
+          "date": "2017-08-10",
+          "title": "AAIB investigation to Piper PA-28-161 Cherokee Warrior II, G-BNSZ",
+          "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-piper-pa-28-161-cherokee-warrior-ii-g-bnsz"
+        },
+        {
+          "date": "2016-05-12",
+          "title": "AAIB investigation to Piper PA-28-181 Cherokee Archer II, G-BRUD",
+          "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-piper-pa-28-181-cherokee-archer-ii-g-brud"
+        },
+        {
+          "date": "2015-09-10",
+          "title": "AAIB investigation to Piper PA-28-140 Cherokee, G-CGHM",
+          "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-piper-pa-28-140-cherokee-g-cghm"
+        }
+      ],
+      "Lycoming": [
+        {
+          "date": "2014-12-10",
+          "title": "DHC-1 Chipmunk 22 (Lycoming), G-AOUO, 18 February 1987",
+          "url": "https://www.gov.uk/aaib-reports/dhc-1-chipmunk-22-lycoming-g-aouo-18-february-1987"
+        },
+        {
+          "date": "2014-12-10",
+          "title": "DHC-1 Chipmunk 22 (Lycoming), G-BCSB, 4 March 2000",
+          "url": "https://www.gov.uk/aaib-reports/dhc-1-chipmunk-22-lycoming-g-bcsb-4-march-2000"
+        },
+        {
+          "date": "2014-12-10",
+          "title": "DHC Chipmunk 22 (Lycoming), G-BCCX, 14 January 1989",
+          "url": "https://www.gov.uk/aaib-reports/dhc-chipmunk-22-lycoming-g-bccx-14-january-1989"
+        }
+      ]
+    },
+    "recent_samples": [
+      {
+        "date": "2026-04-09",
+        "title": "AAIB investigation to Piper PA-22-108, G-ARNE",
+        "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-piper-pa-22-108-g-arne"
+      },
+      {
+        "date": "2025-09-11",
+        "title": "AAIB investigation to Piper PA-46-350P, N3117J",
+        "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-piper-pa-46-350p-n3117j"
+      },
+      {
+        "date": "2025-08-14",
+        "title": "AAIB investigation to Piper PA-28-181, G-JACS",
+        "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-piper-pa-28-181-g-jacs"
+      },
+      {
+        "date": "2025-08-14",
+        "title": "AAIB investigation to Piper PA-24 Comanche, D-EKKE",
+        "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-piper-pa-24-comanche-d-ekke"
+      },
+      {
+        "date": "2025-07-10",
+        "title": "AAIB investigation to Piper PA-28-161, G-SACS",
+        "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-piper-pa-28-161-g-sacs"
+      },
+      {
+        "date": "2025-06-26",
+        "title": "AAIB investigation to Piper PA-23-250, G-BKJW",
+        "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-piper-pa-23-250-g-bkjw"
+      },
+      {
+        "date": "2025-06-12",
+        "title": "AAIB investigation to Cessna 152, G-BSZW",
+        "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-cessna-152-g-bszw"
+      },
+      {
+        "date": "2025-05-29",
+        "title": "AAIB investigation to Piper PA-18-150, G-CUBX",
+        "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-piper-pa-18-150-g-cubx"
+      },
+      {
+        "date": "2025-03-13",
+        "title": "AAIB investigation to Piper PA-28-181, G-EPYW",
+        "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-piper-pa-28-181-g-epyw"
+      },
+      {
+        "date": "2025-03-13",
+        "title": "AAIB investigation to Piper PA-28-140, G-BAXZ",
+        "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-piper-pa-28-140-g-baxz"
+      },
+      {
+        "date": "2025-01-09",
+        "title": "AAIB investigation to Piper PA-28R-200 Cherokee Arrow II, N747MM",
+        "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-piper-pa-28r-200-cherokee-arrow-ii-n747mm"
+      },
+      {
+        "date": "2025-01-09",
+        "title": "AAIB investigation to Piper PA-28-140, G-AWBS",
+        "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-piper-pa-28-140-g-awbs"
+      }
+    ]
+  },
+  "pre_ad_signal_clusters": [
+    {
+      "model": "Lycoming O-320-E2D",
+      "sdr_count": 506,
+      "cadors_count": 7513,
+      "cadors_accidents": 247,
+      "cadors_fatalities": 30,
+      "cadors_powerplant_events": 1679,
+      "sdr_per_100k_fleet_hours": 3.083,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 15,
+      "risk_score": 7364.4,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming O-235-L2C",
+      "sdr_count": 527,
+      "cadors_count": 4687,
+      "cadors_accidents": 110,
+      "cadors_fatalities": 8,
+      "cadors_powerplant_events": 1092,
+      "sdr_per_100k_fleet_hours": 3.211,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 7,
+      "risk_score": 4439.1,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Continental O-200-A",
+      "sdr_count": 451,
+      "cadors_count": 3692,
+      "cadors_accidents": 181,
+      "cadors_fatalities": 31,
+      "cadors_powerplant_events": 1056,
+      "sdr_per_100k_fleet_hours": 2.748,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 2,
+      "risk_score": 4094.1,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming IO-360-L2A",
+      "sdr_count": 1000,
+      "cadors_count": 3970,
+      "cadors_accidents": 70,
+      "cadors_fatalities": 12,
+      "cadors_powerplant_events": 662,
+      "sdr_per_100k_fleet_hours": 6.092,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 33,
+      "risk_score": 4030.0,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming O-320-D2J",
+      "sdr_count": 295,
+      "cadors_count": 3376,
+      "cadors_accidents": 58,
+      "cadors_fatalities": 12,
+      "cadors_powerplant_events": 715,
+      "sdr_per_100k_fleet_hours": 1.797,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 15,
+      "risk_score": 3166.3,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Continental IO-240-B",
+      "sdr_count": 346,
+      "cadors_count": 3194,
+      "cadors_accidents": 38,
+      "cadors_fatalities": 3,
+      "cadors_powerplant_events": 917,
+      "sdr_per_100k_fleet_hours": 2.108,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 1,
+      "risk_score": 2878.2,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming O-320-H2AD",
+      "sdr_count": 332,
+      "cadors_count": 2748,
+      "cadors_accidents": 85,
+      "cadors_fatalities": 5,
+      "cadors_powerplant_events": 682,
+      "sdr_per_100k_fleet_hours": 2.023,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 15,
+      "risk_score": 2679.4,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Rotax RECIPROCATING",
+      "sdr_count": 0,
+      "cadors_count": 862,
+      "cadors_accidents": 353,
+      "cadors_fatalities": 68,
+      "cadors_powerplant_events": 364,
+      "sdr_per_100k_fleet_hours": 0.0,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 0,
+      "risk_score": 2564.6,
+      "signal_flag": "PRE_AD_WATCH"
+    },
+    {
+      "model": "Continental IO-520-D",
+      "sdr_count": 305,
+      "cadors_count": 1347,
+      "cadors_accidents": 228,
+      "cadors_fatalities": 39,
+      "cadors_powerplant_events": 376,
+      "sdr_per_100k_fleet_hours": 1.858,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 17,
+      "risk_score": 2382.1,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming TIO-540-J2BD",
+      "sdr_count": 885,
+      "cadors_count": 1784,
+      "cadors_accidents": 41,
+      "cadors_fatalities": 12,
+      "cadors_powerplant_events": 811,
+      "sdr_per_100k_fleet_hours": 5.392,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 37,
+      "risk_score": 2136.7,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming IO-540-AE1A5",
+      "sdr_count": 924,
+      "cadors_count": 956,
+      "cadors_accidents": 64,
+      "cadors_fatalities": 20,
+      "cadors_powerplant_events": 108,
+      "sdr_per_100k_fleet_hours": 5.629,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 36,
+      "risk_score": 1658.8,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Continental O-470-R",
+      "sdr_count": 266,
+      "cadors_count": 1124,
+      "cadors_accidents": 112,
+      "cadors_fatalities": 15,
+      "cadors_powerplant_events": 242,
+      "sdr_per_100k_fleet_hours": 1.621,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 16,
+      "risk_score": 1548.2,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Continental IO-520-F",
+      "sdr_count": 771,
+      "cadors_count": 705,
+      "cadors_accidents": 64,
+      "cadors_fatalities": 7,
+      "cadors_powerplant_events": 250,
+      "sdr_per_100k_fleet_hours": 4.697,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 17,
+      "risk_score": 1225.5,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming O-360-A4M",
+      "sdr_count": 561,
+      "cadors_count": 885,
+      "cadors_accidents": 40,
+      "cadors_fatalities": 9,
+      "cadors_powerplant_events": 190,
+      "sdr_per_100k_fleet_hours": 3.418,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 23,
+      "risk_score": 1216.5,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming O-320-E3D",
+      "sdr_count": 120,
+      "cadors_count": 1195,
+      "cadors_accidents": 42,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 274,
+      "sdr_per_100k_fleet_hours": 0.731,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 15,
+      "risk_score": 1190.0,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming O-320-A2B",
+      "sdr_count": 73,
+      "cadors_count": 523,
+      "cadors_accidents": 114,
+      "cadors_fatalities": 23,
+      "cadors_powerplant_events": 118,
+      "sdr_per_100k_fleet_hours": 0.445,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 15,
+      "risk_score": 1072.9,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming O-320-E2A",
+      "sdr_count": 88,
+      "cadors_count": 864,
+      "cadors_accidents": 52,
+      "cadors_fatalities": 11,
+      "cadors_powerplant_events": 209,
+      "sdr_per_100k_fleet_hours": 0.536,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 15,
+      "risk_score": 1023.2,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming O-540-F1B5",
+      "sdr_count": 378,
+      "cadors_count": 585,
+      "cadors_accidents": 55,
+      "cadors_fatalities": 16,
+      "cadors_powerplant_events": 51,
+      "sdr_per_100k_fleet_hours": 2.303,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 27,
+      "risk_score": 1014.0,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming O-360-A1A",
+      "sdr_count": 107,
+      "cadors_count": 754,
+      "cadors_accidents": 80,
+      "cadors_fatalities": 7,
+      "cadors_powerplant_events": 200,
+      "sdr_per_100k_fleet_hours": 0.652,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 23,
+      "risk_score": 980.7,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming TIO-540-A2C",
+      "sdr_count": 267,
+      "cadors_count": 787,
+      "cadors_accidents": 20,
+      "cadors_fatalities": 11,
+      "cadors_powerplant_events": 320,
+      "sdr_per_100k_fleet_hours": 1.627,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 37,
+      "risk_score": 955.1,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Continental IO-550-N",
+      "sdr_count": 335,
+      "cadors_count": 755,
+      "cadors_accidents": 15,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 194,
+      "sdr_per_100k_fleet_hours": 2.041,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 19,
+      "risk_score": 864.5,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming O-320-D3G",
+      "sdr_count": 282,
+      "cadors_count": 597,
+      "cadors_accidents": 18,
+      "cadors_fatalities": 7,
+      "cadors_powerplant_events": 119,
+      "sdr_per_100k_fleet_hours": 1.718,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 15,
+      "risk_score": 756.6,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming IO-540-C4B5",
+      "sdr_count": 189,
+      "cadors_count": 600,
+      "cadors_accidents": 26,
+      "cadors_fatalities": 7,
+      "cadors_powerplant_events": 254,
+      "sdr_per_100k_fleet_hours": 1.151,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 36,
+      "risk_score": 736.5,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming O-320",
+      "sdr_count": 346,
+      "cadors_count": 394,
+      "cadors_accidents": 24,
+      "cadors_fatalities": 8,
+      "cadors_powerplant_events": 46,
+      "sdr_per_100k_fleet_hours": 2.108,
+      "direct_corpus_ad_count": 15,
+      "family_corpus_ad_count": 15,
+      "risk_score": 656.2,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Continental TSIO-520-NB",
+      "sdr_count": 312,
+      "cadors_count": 475,
+      "cadors_accidents": 11,
+      "cadors_fatalities": 5,
+      "cadors_powerplant_events": 206,
+      "sdr_per_100k_fleet_hours": 1.901,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 23,
+      "risk_score": 629.0,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming IO-360-A1A",
+      "sdr_count": 317,
+      "cadors_count": 421,
+      "cadors_accidents": 28,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 137,
+      "sdr_per_100k_fleet_hours": 1.931,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 33,
+      "risk_score": 627.3,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Continental O-300-D",
+      "sdr_count": 89,
+      "cadors_count": 482,
+      "cadors_accidents": 30,
+      "cadors_fatalities": 5,
+      "cadors_powerplant_events": 122,
+      "sdr_per_100k_fleet_hours": 0.542,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 6,
+      "risk_score": 580.1,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming IO-320-B1A",
+      "sdr_count": 78,
+      "cadors_count": 500,
+      "cadors_accidents": 31,
+      "cadors_fatalities": 4,
+      "cadors_powerplant_events": 201,
+      "sdr_per_100k_fleet_hours": 0.475,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 19,
+      "risk_score": 580.0,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming O-360-A1D",
+      "sdr_count": 87,
+      "cadors_count": 347,
+      "cadors_accidents": 26,
+      "cadors_fatalities": 15,
+      "cadors_powerplant_events": 100,
+      "sdr_per_100k_fleet_hours": 0.53,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 23,
+      "risk_score": 579.1,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming O-320-B2C",
+      "sdr_count": 173,
+      "cadors_count": 295,
+      "cadors_accidents": 46,
+      "cadors_fatalities": 8,
+      "cadors_powerplant_events": 42,
+      "sdr_per_100k_fleet_hours": 1.054,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 15,
+      "risk_score": 556.5,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming O-360-A4K",
+      "sdr_count": 59,
+      "cadors_count": 539,
+      "cadors_accidents": 18,
+      "cadors_fatalities": 3,
+      "cadors_powerplant_events": 125,
+      "sdr_per_100k_fleet_hours": 0.359,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 23,
+      "risk_score": 550.7,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming TIO-540-A2B",
+      "sdr_count": 189,
+      "cadors_count": 464,
+      "cadors_accidents": 13,
+      "cadors_fatalities": 3,
+      "cadors_powerplant_events": 219,
+      "sdr_per_100k_fleet_hours": 1.151,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 37,
+      "risk_score": 540.7,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming O-360-A4A",
+      "sdr_count": 77,
+      "cadors_count": 445,
+      "cadors_accidents": 15,
+      "cadors_fatalities": 3,
+      "cadors_powerplant_events": 106,
+      "sdr_per_100k_fleet_hours": 0.469,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 23,
+      "risk_score": 475.5,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Continental O-470-U",
+      "sdr_count": 130,
+      "cadors_count": 413,
+      "cadors_accidents": 26,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 67,
+      "sdr_per_100k_fleet_hours": 0.792,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 16,
+      "risk_score": 473.4,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming IO-360-A1B",
+      "sdr_count": 38,
+      "cadors_count": 268,
+      "cadors_accidents": 36,
+      "cadors_fatalities": 10,
+      "cadors_powerplant_events": 102,
+      "sdr_per_100k_fleet_hours": 0.232,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 33,
+      "risk_score": 461.4,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Lycoming IO-360-M1A",
+      "sdr_count": 128,
+      "cadors_count": 466,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 1,
+      "cadors_powerplant_events": 92,
+      "sdr_per_100k_fleet_hours": 0.78,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 33,
+      "risk_score": 460.8,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Continental O-470-L",
+      "sdr_count": 63,
+      "cadors_count": 317,
+      "cadors_accidents": 31,
+      "cadors_fatalities": 6,
+      "cadors_powerplant_events": 89,
+      "sdr_per_100k_fleet_hours": 0.384,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 16,
+      "risk_score": 450.1,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Continental TSIO-520-VB",
+      "sdr_count": 657,
+      "cadors_count": 122,
+      "cadors_accidents": 4,
+      "cadors_fatalities": 0,
+      "cadors_powerplant_events": 45,
+      "sdr_per_100k_fleet_hours": 4.003,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 23,
+      "risk_score": 438.1,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Continental IO-520-BB",
+      "sdr_count": 390,
+      "cadors_count": 234,
+      "cadors_accidents": 5,
+      "cadors_fatalities": 3,
+      "cadors_powerplant_events": 65,
+      "sdr_per_100k_fleet_hours": 2.376,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 17,
+      "risk_score": 433.2,
+      "signal_flag": "CORROBORATED"
+    },
+    {
+      "model": "Continental O-470-K",
+      "sdr_count": 53,
+      "cadors_count": 248,
+      "cadors_accidents": 41,
+      "cadors_fatalities": 7,
+      "cadors_powerplant_events": 61,
+      "sdr_per_100k_fleet_hours": 0.323,
+      "direct_corpus_ad_count": 0,
+      "family_corpus_ad_count": 16,
+      "risk_score": 431.9,
+      "signal_flag": "CORROBORATED"
     }
   ]
 }

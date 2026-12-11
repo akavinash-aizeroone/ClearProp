@@ -5,6 +5,7 @@ import hashlib
 import json
 import logging
 import random
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -47,7 +48,11 @@ def default_http_get(url: str, max_retries: int = 4) -> bytes:
                 return resp.read()
         except urllib.error.HTTPError as exc:
             if exc.code in (429, 500, 502, 503, 504) and attempt < max_retries - 1:
-                time.sleep(delay + random.uniform(0.2, 0.8))
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                wait_s = delay + random.uniform(0.2, 0.8)
+                if retry_after and retry_after.strip().isdigit():
+                    wait_s = min(30.0, float(retry_after.strip()))
+                time.sleep(wait_s)
                 delay *= 2
                 continue
             raise
@@ -256,7 +261,8 @@ def sync_raw_corpus(
 
     def _download_one(doc: dict[str, Any]) -> None:
         nonlocal skipped_no_xml, skipped_404
-        doc_num = doc["document_number"]
+        raw_doc_num = str(doc["document_number"])
+        doc_num = re.sub(r"[^A-Za-z0-9._-]", "_", Path(raw_doc_num).name)
         xml_url = doc.get("xml_url")
         body_html_url = doc.get("body_html_url")
 
@@ -328,7 +334,6 @@ def sync_raw_corpus(
         _download_one(doc)
 
     if resolve_references and raw_texts_for_refs:
-        import re
         ad_hdr_re = re.compile(r"\b((?:19|20)\d{2}-\d{2}-\d{2}(?:\s*R\d+)?)\b")
         known_ads = set()
         for txt in raw_texts_for_refs:

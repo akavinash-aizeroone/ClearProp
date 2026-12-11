@@ -1,5 +1,38 @@
 {
   "total_parsed": 256,
+  "manifest_sync": {
+    "manifest_present": true,
+    "tracked_count": 296,
+    "on_disk_count": 414,
+    "untracked_count": 118,
+    "untracked_sample": [
+      ".DS_Store",
+      "00-13873.xml",
+      "00-29050.xml",
+      "00-6033.xml",
+      "01-17159.xml",
+      "01-20589.xml",
+      "01-21220.xml",
+      "01-26967.xml",
+      "01-30951.xml",
+      "02-11216.xml"
+    ]
+  },
+  "benford_audit": {
+    "sample_size": 89,
+    "leading_digit_freqs": {
+      "1": 0.382,
+      "2": 0.1348,
+      "3": 0.0225,
+      "4": 0.0337,
+      "5": 0.3483,
+      "6": 0.0787,
+      "7": 0.0,
+      "8": 0.0,
+      "9": 0.0
+    },
+    "monotone_ok": true
+  },
   "sample_size": 50,
   "passed_count": 50,
   "pass_rate": 1.0,

@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
+from typing import Any
 
 from still_in_force.ingest.parser import parse_manifest_corpus
 from still_in_force.models import ADRecord, PartCondition
@@ -29,10 +31,14 @@ def _part_evidence_clause(part: PartCondition, rec: ADRecord) -> str:
     return _fallback_clause(default_clause, rec)
 
 
-def _ad_node_and_detail_statements(rec: ADRecord) -> list[str]:
+def _ad_node_and_detail_statements(
+    rec: ADRecord, ad_vectors: dict[str, list[float]] | None = None
+) -> list[str]:
     """Generate Cypher statements for one AD node and its model, SB, part, and AMOC edges."""
     ad_url = _fallback_url("", rec)
     ad_clause = _fallback_clause("", rec)
+    vec = (ad_vectors or {}).get(rec.number)
+    vec_clause = f", a.embedding = {json.dumps(vec)}" if vec else ""
     stmts: list[str] = [
         f"MERGE (a:AD {{number: {cypher_str(rec.number)}}}) "
         f"SET a.fr_doc_num = {cypher_str(rec.fr_doc_num)}, "
@@ -46,7 +52,9 @@ def _ad_node_and_detail_statements(rec: ADRecord) -> list[str]:
         f"a.missing_field_hint = {cypher_str(rec.missing_field_hint)}, "
         f"a.compliance_interval = {cypher_str(rec.compliance_interval)}, "
         f"a.terminating_action = {'true' if rec.terminating_action else 'false'}, "
-        f"a.in_corpus = true;"
+        f"a.urgency_tier = {cypher_str(getattr(rec, 'urgency_tier', 'STANDARD'))}, "
+        f"a.date_estimated = {'true' if getattr(rec, 'date_estimated', False) else 'false'}, "
+        f"a.in_corpus = true{vec_clause};"
     ]
 
     for model in rec.models:
@@ -100,7 +108,7 @@ def _ad_node_and_detail_statements(rec: ADRecord) -> list[str]:
         )
         cutoff_cypher = f"date({cypher_str(part.cutoff_date)})" if part.cutoff_date else "null"
         rule_key = (
-            f"{rec.number}:{part.condition_field or 'direct'}:"
+            f"{rec.number}:{part.condition_field or 'direct'}:{part.comparator or ''}:"
             f"{part.ship_date_start or ''}:{part.ship_date_end or ''}:"
             f"{part.cutoff_date or ''}:{part.serial_range or ''}"
         )
@@ -150,25 +158,29 @@ def _supersession_statements(rec: ADRecord) -> list[str]:
     return stmts
 
 
-def _easa_statements(easa_items: list[dict], known_ads: set[str]) -> list[str]:
-    """Generate Cypher statements for EASA cross-authority directives, SIBs, and links."""
+def _easa_statements(
+    easa_items: list[dict], known_ads: set[str], *, default_agency: str = "EASA"
+) -> list[str]:
+    """Generate Cypher statements for EASA/CASA cross-authority directives, SIBs, and links."""
     stmts: list[str] = []
     for item in easa_items:
         eid = str(item.get("id") or "").strip()
         if not eid:
             continue
-        url = str(item.get("source_url") or "https://ad.easa.europa.eu/").strip()
+        agency = str(item.get("agency") or default_agency).strip() or default_agency
+        default_url = "https://www.legislation.gov.au/" if agency == "CASA" else "https://ad.easa.europa.eu/"
+        url = str(item.get("source_url") or default_url).strip()
         eff = str(item.get("effective_date") or "").strip()
         eff_expr = f"date({cypher_str(eff)})" if len(eff) == 10 and eff[4] == "-" and eff[7] == "-" else "null"
         stmts.append(
             f"MERGE (e:AuthorityDirective {{id: {cypher_str(eid)}}}) "
             f"SET e.ad_number = {cypher_str(item.get('ad_number'))}, "
-            f"e.agency = 'EASA', e.kind = {cypher_str(item.get('kind') or 'AD')}, "
+            f"e.agency = {cypher_str(agency)}, e.kind = {cypher_str(item.get('kind') or 'AD')}, "
             f"e.effective = {eff_expr}, e.effective_str = {cypher_str(eff)}, "
             f"e.subject = {cypher_str(item.get('subject'))}, "
             f"e.type_designation = {cypher_str(item.get('type_designation'))}, "
             f"e.ata_chapter = {cypher_str(item.get('ata_chapter'))}, "
-            f"e.issued_by = {cypher_str(item.get('issued_by') or 'EASA')}, "
+            f"e.issued_by = {cypher_str(item.get('issued_by') or agency)}, "
             f"e.superseded_by_faa = {cypher_str(item.get('superseded_by_faa'))}, "
             f"e.superseded_by_easa = {cypher_str(item.get('superseded_by_easa'))}, "
             f"e.source_url = {cypher_str(url)};"
@@ -182,7 +194,7 @@ def _easa_statements(easa_items: list[dict], known_ads: set[str]) -> list[str]:
             stmts.append(
                 f"MATCH (e:AuthorityDirective {{id: {cypher_str(eid)}}}), (m:EngineModel {{name: {cypher_str(model)}}}) "
                 f"MERGE (e)-[r:APPLIES_TO]->(m) "
-                f"SET r.source_url = {cypher_str(url)}, r.agency = 'EASA';"
+                f"SET r.source_url = {cypher_str(url)}, r.agency = {cypher_str(agency)};"
             )
         mirrors = item.get("mirrors_faa")
         if mirrors and mirrors in known_ads:
@@ -254,16 +266,47 @@ def _field_signal_statements(signals: dict, known_ads: set[str]) -> list[str]:
     for model, msig in (signals.get("model_signals") or {}).items():
         sdr_c = int(msig.get("sdr_count") or 0)
         cad_c = int(msig.get("cadors_count") or 0)
-        if sdr_c == 0 and cad_c == 0:
+        acc_c = int(msig.get("cadors_accidents") or 0)
+        fat_c = int(msig.get("cadors_fatalities") or 0)
+        pwr_c = int(msig.get("cadors_powerplant_events") or 0)
+        rate = float(msig.get("sdr_per_100k_fleet_hours") or 0.0)
+        if sdr_c == 0 and cad_c == 0 and acc_c == 0:
             continue
         stmts.append(
             f"MATCH (m:EngineModel {{name: {cypher_str(model)}}}) "
-            f"SET m.sdr_count = {sdr_c}, m.cadors_count = {cad_c};"
+            f"SET m.sdr_count = {sdr_c}, m.cadors_count = {cad_c}, "
+            f"m.cadors_accidents = {acc_c}, m.cadors_fatalities = {fat_c}, "
+            f"m.cadors_powerplant_events = {pwr_c}, m.sdr_per_100k_fleet_hours = {rate};"
+        )
+    ga = signals.get("ga_survey_2025") or {}
+    if ga.get("total_piston_flight_hours"):
+        stmts.append(
+            f"MERGE (d:DefectSignal {{id: 'GA-SURVEY-2025-PISTON'}}) "
+            f"SET d.entity_kind = 'FLEET_EXPOSURE', d.key = 'PISTON_2025', "
+            f"d.total_hours = {float(ga['total_piston_flight_hours'])}, "
+            f"d.active_aircraft = {float(ga.get('total_piston_active_aircraft') or 0)}, "
+            f"d.source = {cypher_str(str(ga.get('source') or 'FAA 2025 GA Survey'))};"
+        )
+    aaib = signals.get("uk_aaib") or {}
+    if aaib.get("piston_matched_reports"):
+        stmts.append(
+            f"MERGE (d:DefectSignal {{id: 'UK-AAIB-PISTON-CORPUS'}}) "
+            f"SET d.entity_kind = 'INVESTIGATION', d.key = 'UK_AAIB', "
+            f"d.report_count = {int(aaib['piston_matched_reports'])}, "
+            f"d.total_scanned = {int(aaib.get('total_scanned') or 0)}, "
+            f"d.source = 'UK AAIB Official Reports';"
         )
     return stmts
 
 
-def _export_seed_json(client: RelateClient, seed_out: Path) -> None:
+def _export_seed_json(
+    client: RelateClient,
+    seed_out: Path,
+    *,
+    signals_data: dict[str, Any] | None = None,
+    embeddings_data: dict[str, Any] | None = None,
+    ecfr_data: dict[str, Any] | None = None,
+) -> None:
     """Export UI seed JSON directly from the built Relate store."""
     seed_out.parent.mkdir(parents=True, exist_ok=True)
     ads_rows = client.execute(
@@ -274,8 +317,10 @@ def _export_seed_json(client: RelateClient, seed_out: Path) -> None:
         "RETURN a.number AS number, toString(a.effective) AS effective, a.title AS title, "
         "a.summary AS summary, a.manufacturer AS manufacturer, a.source_url AS source_url, "
         "a.missing_field_hint AS missing_field_hint, a.compliance_interval AS compliance_interval, "
-        "coalesce(a.terminating_action, false) AS terminating_action, a.in_corpus AS in_corpus, "
+        "coalesce(a.terminating_action, false) AS terminating_action, "
+        "coalesce(a.urgency_tier, 'STANDARD') AS urgency_tier, a.in_corpus AS in_corpus, "
         "coalesce(a.sdr_count, 0) AS sdr_count, coalesce(a.sdr_sample, '') AS sdr_sample, "
+        "a.embedding AS embedding, "
         "collect(DISTINCT m.name) AS models, collect(DISTINCT sb.id) AS service_bulletins, "
         "collect(DISTINCT p.pn) AS parts ORDER BY effective DESC, number DESC"
     )[0]["rows"]
@@ -295,7 +340,8 @@ def _export_seed_json(client: RelateClient, seed_out: Path) -> None:
         "MATCH (e:AuthorityDirective) "
         "OPTIONAL MATCH (e)-[:APPLIES_TO]->(m:EngineModel) "
         "OPTIONAL MATCH (e)-[:MIRRORS]->(a:AD) "
-        "RETURN e.id AS id, e.ad_number AS ad_number, e.kind AS kind, e.effective_str AS effective, "
+        "RETURN e.id AS id, e.ad_number AS ad_number, coalesce(e.agency, 'EASA') AS agency, "
+        "e.kind AS kind, e.effective_str AS effective, "
         "e.subject AS subject, e.type_designation AS type_designation, e.ata_chapter AS ata_chapter, "
         "e.superseded_by_faa AS superseded_by_faa, e.superseded_by_easa AS superseded_by_easa, "
         "e.source_url AS source_url, a.number AS mirrors_faa, collect(DISTINCT m.name) AS models "
@@ -308,22 +354,39 @@ def _export_seed_json(client: RelateClient, seed_out: Path) -> None:
     )[0]["rows"]
     model_rows = client.execute(
         "MATCH (m:EngineModel) WHERE coalesce(m.sdr_count, 0) > 0 OR coalesce(m.cadors_count, 0) > 0 "
-        "RETURN m.name AS model, coalesce(m.sdr_count, 0) AS sdr_count, coalesce(m.cadors_count, 0) AS cadors_count"
+        "RETURN m.name AS model, coalesce(m.sdr_count, 0) AS sdr_count, coalesce(m.cadors_count, 0) AS cadors_count, "
+        "coalesce(m.cadors_accidents, 0) AS cadors_accidents, coalesce(m.cadors_fatalities, 0) AS cadors_fatalities, "
+        "coalesce(m.cadors_powerplant_events, 0) AS cadors_powerplant_events, "
+        "coalesce(m.sdr_per_100k_fleet_hours, 0.0) AS sdr_per_100k_fleet_hours"
     )[0]["rows"]
-    seed_out.write_text(
-        json.dumps(
-            {
-                "ads": ads_rows,
-                "supersedes": sup_rows,
-                "part_rules": part_rules,
-                "easa": easa_rows,
-                "aircraft_types": aircraft_rows,
-                "model_signals": model_rows,
-            },
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
+
+    search_vocab: dict[str, Any] | None = None
+    if embeddings_data and embeddings_data.get("vocab_centroids"):
+        idf = embeddings_data.get("idf") or {}
+        centroids = embeddings_data.get("vocab_centroids") or {}
+        # Keep top 450 high-signal domain tokens so Graph Seed stays fast & compact in WASM
+        top_tokens = sorted(centroids.keys(), key=lambda t: idf.get(t, 0.0), reverse=True)[:450]
+        search_vocab = {
+            "dimensions": int(embeddings_data.get("dimensions") or 64),
+            "idf": {t: idf[t] for t in top_tokens if t in idf},
+            "centroids": {t: centroids[t] for t in top_tokens},
+        }
+
+    seed_payload: dict[str, Any] = {
+        "ads": ads_rows,
+        "supersedes": sup_rows,
+        "part_rules": part_rules,
+        "easa": easa_rows,
+        "aircraft_types": aircraft_rows,
+        "model_signals": model_rows,
+        "sources": (signals_data or {}).get("sources") or {},
+        "ga_survey_2025": (signals_data or {}).get("ga_survey_2025") or {},
+        "pre_ad_signal_clusters": ((signals_data or {}).get("pre_ad_signal_clusters") or [])[:12],
+        "ecfr_anchors": ecfr_data or {},
+    }
+    if search_vocab:
+        seed_payload["search_vocab"] = search_vocab
+    seed_out.write_text(json.dumps(seed_payload, separators=(",", ":")), encoding="utf-8")
 
 
 def _export_eval_corpus(client: RelateClient, corpus_out: Path) -> None:
@@ -347,54 +410,93 @@ def build_store_from_records(
     seed_out: Path | None = None,
     corpus_out: Path | None = None,
     easa_path: Path | None = None,
+    casa_path: Path | None = None,
     signals_path: Path | None = None,
+    embeddings_path: Path | None = None,
+    ecfr_path: Path | None = None,
 ) -> dict[str, int]:
-    """Deterministically recreate a clean Relate .rl graph from parsed ADRecords + EASA/SDR enrichments."""
+    """Deterministically recreate a clean atomic Relate .rl graph from parsed ADRecords + enrichments."""
+    is_memory = str(db_path) == ":memory:"
     db_file = Path(db_path)
-    if str(db_path) != ":memory:":
-        if db_file.exists():
-            db_file.unlink()
+    if is_memory:
+        target_db: Path | str = ":memory:"
+    else:
         db_file.parent.mkdir(parents=True, exist_ok=True)
+        target_db = db_file.with_name(f".{db_file.stem}.{os.getpid()}.tmp{db_file.suffix or '.rl'}")
+        if target_db.exists():
+            target_db.unlink()
 
-    client = RelateClient(db_path)
-    client.init_schema()
+    emb_data: dict[str, Any] | None = None
+    ad_vectors: dict[str, list[float]] | None = None
+    if embeddings_path is not None and embeddings_path.exists():
+        emb_data = json.loads(embeddings_path.read_text(encoding="utf-8"))
+        ad_vectors = emb_data.get("ad_vectors") or {}
 
-    stmts: list[str] = []
-    for rec in records:
-        stmts.extend(_ad_node_and_detail_statements(rec))
-    # Second pass: create supersession/amendment/rescission links (creating placeholder legacy nodes if outside fetch window)
-    for rec in records:
-        stmts.extend(_supersession_statements(rec))
-
-    known_ads = {r.number for r in records}
-    easa_count = 0
-    if easa_path is not None and easa_path.exists():
-        easa_items = json.loads(easa_path.read_text(encoding="utf-8"))
-        easa_count = len(easa_items)
-        stmts.extend(_easa_statements(easa_items, known_ads))
+    sig_data: dict[str, Any] | None = None
     if signals_path is not None and signals_path.exists():
         sig_data = json.loads(signals_path.read_text(encoding="utf-8"))
-        stmts.extend(_field_signal_statements(sig_data, known_ads))
 
-    client.execute_script(stmts, batch_size=35)
+    ecfr_data: dict[str, Any] | None = None
+    if ecfr_path is not None and ecfr_path.exists():
+        ecfr_data = json.loads(ecfr_path.read_text(encoding="utf-8"))
 
-    if seed_out is not None:
-        _export_seed_json(client, seed_out)
-    if corpus_out is not None:
-        _export_eval_corpus(client, corpus_out)
+    try:
+        client = RelateClient(target_db)
+        client.init_schema()
 
-    return {"ads": len(records), "easa": easa_count}
+        stmts: list[str] = []
+        for rec in records:
+            stmts.extend(_ad_node_and_detail_statements(rec, ad_vectors=ad_vectors))
+        for rec in records:
+            stmts.extend(_supersession_statements(rec))
+
+        known_ads = {r.number for r in records}
+        easa_count = 0
+        if easa_path is not None and easa_path.exists():
+            easa_items = json.loads(easa_path.read_text(encoding="utf-8"))
+            easa_count = len(easa_items)
+            stmts.extend(_easa_statements(easa_items, known_ads, default_agency="EASA"))
+        casa_count = 0
+        if casa_path is not None and casa_path.exists():
+            casa_items = json.loads(casa_path.read_text(encoding="utf-8"))
+            casa_count = len(casa_items)
+            stmts.extend(_easa_statements(casa_items, known_ads, default_agency="CASA"))
+        if sig_data is not None:
+            stmts.extend(_field_signal_statements(sig_data, known_ads))
+
+        client.execute_script(stmts, batch_size=35)
+        # Integrity check before atomic swap
+        chk = client.execute("MATCH (a:AD) RETURN count(a) AS c")[0]["rows"]
+        if records and (not chk or int(chk[0].get("c", 0)) < len(records)):
+            raise RuntimeError("Relate store integrity check failed before atomic commit")
+
+        if seed_out is not None:
+            _export_seed_json(client, seed_out, signals_data=sig_data, embeddings_data=emb_data, ecfr_data=ecfr_data)
+        if corpus_out is not None:
+            _export_eval_corpus(client, corpus_out)
+
+        if not is_memory:
+            os.replace(target_db, db_file)
+
+        return {"ads": len(records), "easa": easa_count, "casa": casa_count, "vectors": len(ad_vectors or {})}
+    except Exception:
+        if not is_memory and Path(target_db).exists():
+            Path(target_db).unlink()
+        raise
 
 
 def main() -> None:
     """CLI entry point to build the Relate .rl store and exports from raw Federal Register XML."""
-    ap = argparse.ArgumentParser(description="Build deterministic Relate .rl store from Federal Register + EASA + field telemetry")
+    ap = argparse.ArgumentParser(description="Build deterministic Relate .rl store from Federal Register + EASA + CASA + telemetry")
     ap.add_argument("--raw-dir", type=Path, default=Path("data/raw"))
     ap.add_argument("--db", type=Path, default=Path("data/still_in_force.rl"))
     ap.add_argument("--seed-out", type=Path, default=Path("docs/graph_seed.json"))
     ap.add_argument("--corpus-out", type=Path, default=Path("data/eval_corpus.jsonl"))
     ap.add_argument("--easa-path", type=Path, default=Path("data/easa_piston.json"))
+    ap.add_argument("--casa-path", type=Path, default=Path("data/casa_piston.json"))
     ap.add_argument("--signals-path", type=Path, default=Path("data/field_signals.json"))
+    ap.add_argument("--embeddings-path", type=Path, default=Path("data/ad_embeddings.json"))
+    ap.add_argument("--ecfr-path", type=Path, default=Path("data/ecfr_anchors.json"))
     args = ap.parse_args()
     records = parse_manifest_corpus(args.raw_dir)
     stats = build_store_from_records(
@@ -403,9 +505,15 @@ def main() -> None:
         seed_out=args.seed_out,
         corpus_out=args.corpus_out,
         easa_path=args.easa_path if args.easa_path.exists() else None,
+        casa_path=args.casa_path if args.casa_path.exists() else None,
         signals_path=args.signals_path if args.signals_path.exists() else None,
+        embeddings_path=args.embeddings_path if args.embeddings_path.exists() else None,
+        ecfr_path=args.ecfr_path if args.ecfr_path.exists() else None,
     )
-    print(f"Built Relate store {args.db} from {stats['ads']} parsed FAA ADs + {stats['easa']} EASA directives/SIBs")
+    print(
+        f"Built Relate store {args.db} atomically: {stats['ads']} FAA ADs + "
+        f"{stats['easa']} EASA + {stats['casa']} CASA + {stats['vectors']} 64-D vectors"
+    )
 
 
 if __name__ == "__main__":

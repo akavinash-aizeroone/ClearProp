@@ -8,3 +8,4 @@ data/raw/*
 !data/raw/.gitkeep
 !data/still_in_force.rl
 data/gate_g1_sample50.json
+data/markdown_vault/

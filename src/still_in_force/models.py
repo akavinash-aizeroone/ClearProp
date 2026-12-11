@@ -89,6 +89,8 @@ class ADRecord:
     missing_field_hint: Optional[str] = None
     compliance_interval: Optional[str] = None
     terminating_action: bool = False
+    urgency_tier: str = "STANDARD"  # BEFORE_FURTHER_FLIGHT | URGENT_TIS | RECURRING | STANDARD
+    date_estimated: bool = False
 
 
 @dataclass
@@ -105,6 +107,13 @@ class ComplianceFinding:
     missing_field: Optional[str] = None
     reason: str = ""
     source_url: Optional[str] = None
+    urgency_tier: str = "STANDARD"
+    compliance_interval: Optional[str] = None
+    terminating_action: bool = False
+    has_provenance_gap: bool = False
+    has_supersession_cycle: bool = False
+    exempt_proof: Optional[str] = None
+    what_to_log: Optional[str] = None
 
 
 @dataclass
@@ -120,3 +129,10 @@ class ComplianceReport:
     query_aircraft: Optional[str] = None
     easa_cross_checks: list[dict[str, Any]] = field(default_factory=list)
     field_telemetry: dict[str, Any] = field(default_factory=dict)
+    authority_directives: list[dict[str, Any]] = field(default_factory=list)
+    coalesced_missing_fields: dict[str, list[str]] = field(default_factory=dict)
+    coalesced_service_bulletins: list[dict[str, Any]] = field(default_factory=list)
+    boundary_advisories: list[dict[str, Any]] = field(default_factory=list)
+    summary_stats: dict[str, Any] = field(default_factory=dict)
+    ecfr_anchors: list[dict[str, str]] = field(default_factory=list)
+    receipt: Optional[dict[str, Any]] = None

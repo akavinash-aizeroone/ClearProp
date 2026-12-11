@@ -2,11 +2,12 @@ import init, { RelateDb } from './vendor/relate-wasm/relate.js';
 
 let db = null;
 let bootMs = 0;
+let searchVocab = null;
 
 function normalizeAdNumber(raw) {
   const s = String(raw || '').trim();
   if (!s) return '';
-  const m = s.match(/\b(?:AD\s*)?((?:19\d{2}|20\d{2}|\d{2})-\d{2}-\d{2}(?:\s*R\d+)?)\b/i);
+  const m = s.match(/\b(?:AD\s*)?((?:1[89]\d{2}|2\d{3}|\d{2})-\d{2}-\d{2}(?:\s*R\d+)?)\b/i);
   const token = (m ? m[1] : s).toUpperCase().replace(/\s+/g, '');
   if (!token.includes('-')) return token;
   const idx = token.indexOf('-');
@@ -27,16 +28,49 @@ function isValidIsoDate(s) {
 }
 
 function sanitizeLucene(raw) {
-  return (String(raw || '').match(/[A-Za-z0-9]+/g) || []).join(' ');
+  const folded = String(raw || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+  return (folded.match(/[A-Za-z0-9]+/g) || []).join(' ');
+}
+
+function embedQueryOfflineJs(raw) {
+  if (!searchVocab || !searchVocab.centroids) return null;
+  const dim = Number(searchVocab.dimensions || 64);
+  const idf = searchVocab.idf || {};
+  const centroids = searchVocab.centroids;
+  const folded = String(raw || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const toks = folded.match(/[a-z0-9][a-z0-9-]{1,}/g) || [];
+  const vec = new Array(dim).fill(0);
+  let hits = 0;
+  for (const tok of toks) {
+    if (centroids[tok]) {
+      const w = Number(idf[tok] || 1.0);
+      const c = centroids[tok];
+      for (let i = 0; i < dim; i++) vec[i] += w * Number(c[i] || 0);
+      hits += 1;
+    } else if (tok.includes('-')) {
+      for (const sub of tok.split('-')) {
+        if (centroids[sub]) {
+          const w = Number(idf[sub] || 1.0) * 0.7;
+          const c = centroids[sub];
+          for (let i = 0; i < dim; i++) vec[i] += w * Number(c[i] || 0);
+          hits += 1;
+        }
+      }
+    }
+  }
+  if (!hits) return null;
+  const norm = Math.sqrt(vec.reduce((s, v) => s + v * v, 0)) || 1.0;
+  return vec.map(v => +(v / norm).toFixed(5));
 }
 
 function normalizeModel(raw) {
   let s = String(raw || '').trim().replace(/\s+/g, ' ').replace(/\*+$/, '');
   if (!s) return '';
-  s = s.replace(/^(?:Avco|Textron)\s+Lycoming\b/i, 'Lycoming');
+  s = s.replace(/^(?:Avco|Textron)\s+Lycoming\b(?:\s+Engines)?/i, 'Lycoming');
+  s = s.replace(/^Lycoming\s+Engines\b/i, 'Lycoming');
   s = s.replace(/^LYC\b/i, 'Lycoming');
   s = s.replace(/^Teledyne\s+Continental(?:\s+Motors)?\b/i, 'Continental');
-  s = s.replace(/^Continental\s+(?:Motors|Aerospace(?:\s+Technologies)?)\b/i, 'Continental');
+  s = s.replace(/^Continental\s+(?:Motors|Aerospace(?:\s+Technologies)?|Engines)\b/i, 'Continental');
   s = s.replace(/^(?:CONT|TCM|TELED)\b/i, 'Continental');
   s = s.replace(/^(?:Bombardier|BRP)[-\s]*(?:Rotax|Powertrain)\b/i, 'Rotax');
   s = s.replace(/^Rotax\s+ROTAX/i, 'Rotax ');
@@ -46,7 +80,10 @@ function normalizeModel(raw) {
   s = s.replace(/^MCAULY\b/i, 'McCauley');
   s = s.replace(/^SNSNCH\b/i, 'Sensenich');
   s = s.replace(/\s+SERIES$/i, '');
-  s = s.replace(/\b0-(\d{3,4})\b/g, 'O-$1');
+  s = s.replace(/\b0-?(\d{3,4})(?:-?([A-Z]\w*))?\b/g, (_, n, suf) => `O-${n}${suf ? '-' + suf : ''}`);
+  if (s.includes('/') && !/\b[A-Z]?\d[A-Z]\d{3}\//.test(s)) {
+    s = s.replace(/\/[A-Z0-9-]+$/i, '');
+  }
   s = s.replace(/\bTAE\s*(\d{3})-?(\d{2})-?(\d{2,3})\b/gi, 'TAE $1-$2-$3');
   s = s.replace(
     /\b(AEIO|AIO|GO|GSO|GTSIO|HIO|HO|IGSO|IGO|IO|IOF|IVO|LHIO|LIO|LO|LTIO|LTSIO|LTO|O|SO|TEO|TIGO|TIO|TIVO|TO|TSIO|TSIOF|TVO|VO|VSO)(?:[-\s]+)?(\d{3,4})(?:-?([A-Z]\w*))?\b/gi,
@@ -66,6 +103,7 @@ function runCypher(statement, params = null) {
   return parsed;
 }
 
+const SHORT_M_EXPR = "replace(replace(replace(toLower(m.name), 'lycoming ', ''), 'continental ', ''), 'rotax ', '')";
 function buildModelMatchExpr(paramName = '$model') {
   return (
     `(toLower(m.name) = toLower(${paramName}) ` +
@@ -73,6 +111,7 @@ function buildModelMatchExpr(paramName = '$model') {
     `OR toLower(m.name) STARTS WITH (toLower(${paramName}) + '-') ` +
     `OR toLower(m.name) CONTAINS (' ' + toLower(${paramName}) + '-') ` +
     `OR toLower(${paramName}) STARTS WITH (toLower(m.name) + '-') ` +
+    `OR toLower(' ' + ${paramName}) CONTAINS (' ' + ${SHORT_M_EXPR} + '-') ` +
     `OR (toLower(m.name) STARTS WITH 'rotax 91' ` +
     `AND (toLower(m.name) ENDS WITH '2a' OR toLower(m.name) ENDS WITH '2f' OR toLower(m.name) ENDS WITH '2s' OR toLower(m.name) ENDS WITH '4f') ` +
     `AND toLower(${paramName}) IN [toLower(m.name) + '1', toLower(m.name) + '2', toLower(m.name) + '3', toLower(m.name) + '4']))`
@@ -83,6 +122,7 @@ const MODEL_EXPR = buildModelMatchExpr('$model');
 
 async function bootGraph(seed) {
   const t0 = performance.now();
+  searchVocab = seed.search_vocab || null;
   await init();
   db = new RelateDb();
   db.begin();
@@ -97,11 +137,15 @@ async function bootGraph(seed) {
          ad.in_corpus = coalesce(a.in_corpus, true),
          ad.source_url = a.source_url,
          ad.manufacturer = a.manufacturer,
+         ad.urgency_tier = coalesce(a.urgency_tier, 'STANDARD'),
          ad.sdr_count = coalesce(a.sdr_count, 0),
          ad.sdr_sample = coalesce(a.sdr_sample, ''),
          ad.compliance_interval = a.compliance_interval,
          ad.terminating_action = coalesce(a.terminating_action, false),
-         ad.missing_field_hint = a.missing_field_hint`,
+         ad.missing_field_hint = a.missing_field_hint
+     FOREACH (vec IN CASE WHEN a.embedding IS NOT NULL THEN [a.embedding] ELSE [] END |
+       SET ad.embedding = vec
+     )`,
     { ads: seed.ads || [] }
   );
   runCypher(
@@ -157,8 +201,9 @@ async function bootGraph(seed) {
   );
   runCypher(
     `UNWIND $ea AS e
-     MERGE (d:AuthorityDirective {ad_number: e.ad_number})
+     MERGE (d:AuthorityDirective {ad_number: e.ad_number, agency: coalesce(e.agency, 'EASA')})
      SET d.kind = e.kind,
+         d.agency = coalesce(e.agency, 'EASA'),
          d.effective_str = e.effective,
          d.subject = e.subject,
          d.type_designation = e.type_designation,
@@ -182,7 +227,11 @@ async function bootGraph(seed) {
     `UNWIND $ms AS s
      MERGE (m:EngineModel {name: s.model})
      SET m.sdr_count = coalesce(s.sdr_count, 0),
-         m.cadors_count = coalesce(s.cadors_count, 0)`,
+         m.cadors_count = coalesce(s.cadors_count, 0),
+         m.cadors_accidents = coalesce(s.cadors_accidents, 0),
+         m.cadors_fatalities = coalesce(s.cadors_fatalities, 0),
+         m.cadors_powerplant_events = coalesce(s.cadors_powerplant_events, 0),
+         m.sdr_per_100k_fleet_hours = coalesce(s.sdr_per_100k_fleet_hours, 0.0)`,
     { ms: seed.model_signals || [] }
   );
   runCypher(
@@ -191,6 +240,12 @@ async function bootGraph(seed) {
   runCypher(
     `CREATE FULLTEXT INDEX easa_text_ft IF NOT EXISTS FOR (d:AuthorityDirective) ON EACH [d.ad_number, d.subject, d.type_designation]`
   );
+  try {
+    const dim = Number((searchVocab && searchVocab.dimensions) || 64);
+    runCypher(
+      `CREATE VECTOR INDEX ad_emb_idx IF NOT EXISTS FOR (a:AD) ON (a.embedding) OPTIONS {indexConfig: {\`vector.dimensions\`: ${dim}, \`vector.similarity_function\`: 'cosine'}}`
+    );
+  } catch (_) {}
   db.commit();
   bootMs = +(performance.now() - t0).toFixed(1);
   const counts = runCypher(
@@ -316,40 +371,59 @@ function queryGraph(payload) {
     const mHits = runCypher(
       `MATCH (e:AuthorityDirective)-[:APPLIES_TO]->(m:EngineModel)
        WHERE ${MODEL_EXPR}
-       RETURN DISTINCT e.ad_number AS ad_number, e.kind AS kind, e.effective_str AS effective,
+       RETURN DISTINCT e.ad_number AS ad_number, coalesce(e.agency, 'EASA') AS agency, e.kind AS kind, e.effective_str AS effective,
               e.subject AS subject, e.source_url AS source_url, e.mirrors_faa AS mirrors_faa
-       ORDER BY effective DESC LIMIT 12`,
+       ORDER BY effective DESC LIMIT 16`,
       { model: mItem }
     ).rows;
     for (const r of mHits) {
-      if (!easaSeen.has(r.ad_number)) easaSeen.set(r.ad_number, r);
+      const k = `${r.agency || 'EASA'}:${r.ad_number}`;
+      if (!easaSeen.has(k)) easaSeen.set(k, r);
     }
   }
   if (activeAds.length) {
     const mirrorHits = runCypher(
       `MATCH (e:AuthorityDirective)-[:MIRRORS]->(a:AD)
        WHERE a.number IN $ads
-       RETURN DISTINCT e.ad_number AS ad_number, e.kind AS kind, e.effective_str AS effective,
+       RETURN DISTINCT e.ad_number AS ad_number, coalesce(e.agency, 'EASA') AS agency, e.kind AS kind, e.effective_str AS effective,
               e.subject AS subject, e.source_url AS source_url, e.mirrors_faa AS mirrors_faa
-       ORDER BY effective DESC LIMIT 12`,
+       ORDER BY effective DESC LIMIT 16`,
       { ads: activeAds }
     ).rows;
     for (const r of mirrorHits) {
-      if (!easaSeen.has(r.ad_number)) easaSeen.set(r.ad_number, r);
+      const k = `${r.agency || 'EASA'}:${r.ad_number}`;
+      if (!easaSeen.has(k)) easaSeen.set(k, r);
     }
   }
-  const easaHits = [...easaSeen.values()].slice(0, 12);
+  const easaHits = [...easaSeen.values()].slice(0, 16);
 
-  let telemetry = { model_sdr_count: 0, model_cadors_count: 0, part_sdr_count: 0 };
+  let telemetry = {
+    model_sdr_count: 0,
+    model_cadors_count: 0,
+    model_cadors_accidents: 0,
+    model_cadors_fatalities: 0,
+    model_cadors_powerplant_events: 0,
+    sdr_per_100k_fleet_hours: 0,
+    part_sdr_count: 0,
+  };
   if (resolvedModels.length) {
     const mr = runCypher(
       `MATCH (m:EngineModel) WHERE ${MODEL_EXPR}
-       RETURN sum(coalesce(m.sdr_count, 0)) AS sdr_count, sum(coalesce(m.cadors_count, 0)) AS cadors_count`,
+       RETURN sum(coalesce(m.sdr_count, 0)) AS sdr_count,
+              sum(coalesce(m.cadors_count, 0)) AS cadors_count,
+              sum(coalesce(m.cadors_accidents, 0)) AS cadors_accidents,
+              sum(coalesce(m.cadors_fatalities, 0)) AS cadors_fatalities,
+              sum(coalesce(m.cadors_powerplant_events, 0)) AS cadors_powerplant_events,
+              max(coalesce(m.sdr_per_100k_fleet_hours, 0.0)) AS sdr_per_100k_fleet_hours`,
       { model: resolvedModels[0] }
     ).rows[0];
     if (mr) {
       telemetry.model_sdr_count = Number(mr.sdr_count || 0);
       telemetry.model_cadors_count = Number(mr.cadors_count || 0);
+      telemetry.model_cadors_accidents = Number(mr.cadors_accidents || 0);
+      telemetry.model_cadors_fatalities = Number(mr.cadors_fatalities || 0);
+      telemetry.model_cadors_powerplant_events = Number(mr.cadors_powerplant_events || 0);
+      telemetry.sdr_per_100k_fleet_hours = Number(mr.sdr_per_100k_fleet_hours || 0);
     }
   }
   if (part) {
@@ -363,27 +437,62 @@ function queryGraph(payload) {
   let fulltextResult = null;
   const ftClean = sanitizeLucene(payload.fulltext || '');
   if (ftClean) {
-    const ftRows = runCypher(
+    const bm25Rows = runCypher(
       `CALL db.index.fulltext.queryNodes('ad_text_ft', $q) YIELD node, score
        WITH node AS ad, score
        WHERE coalesce(ad.in_corpus, true) = true AND ad.effective <= date($asOf)
-       OPTIONAL MATCH sp = (newer:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad)
-       WHERE all(x IN nodes(sp) WHERE x.effective <= date($asOf))
+       OPTIONAL MATCH sp = (newer:AD)-[:SUPERSEDES|RESCINDS*1..12]->(ad)
+       WHERE newer.number <> ad.number AND all(x IN nodes(sp) WHERE x.effective <= date($asOf))
        WITH ad, score, collect(DISTINCT newer.number) AS replaced_by
        RETURN ad.number AS ad_number, ad.title AS title, ad.effective_str AS effective,
               score, replaced_by, size(replaced_by) > 0 AS is_superseded
-       ORDER BY score DESC LIMIT 10`,
+       ORDER BY score DESC LIMIT 12`,
       { q: ftClean, asOf }
     ).rows;
+    let vecRows = [];
+    const qVec = embedQueryOfflineJs(payload.fulltext || '');
+    if (qVec) {
+      try {
+        vecRows = runCypher(
+          `CALL db.index.vector.queryNodes('ad_emb_idx', 12, $qvec) YIELD node, score
+           WITH node AS ad, score
+           WHERE coalesce(ad.in_corpus, true) = true AND ad.effective <= date($asOf)
+           OPTIONAL MATCH sp = (newer:AD)-[:SUPERSEDES|RESCINDS*1..12]->(ad)
+           WHERE newer.number <> ad.number AND all(x IN nodes(sp) WHERE x.effective <= date($asOf))
+           WITH ad, score, collect(DISTINCT newer.number) AS replaced_by
+           RETURN ad.number AS ad_number, ad.title AS title, ad.effective_str AS effective,
+                  score, replaced_by, size(replaced_by) > 0 AS is_superseded`,
+          { qvec: qVec, asOf }
+        ).rows;
+      } catch (_) {
+        vecRows = [];
+      }
+    }
+    const fused = new Map();
+    bm25Rows.forEach((r, idx) => {
+      const item = fused.get(r.ad_number) || { ...r, rrf: 0 };
+      item.rrf += 1.0 / (60 + idx + 1);
+      fused.set(r.ad_number, item);
+    });
+    vecRows.forEach((r, idx) => {
+      const item = fused.get(r.ad_number) || { ...r, rrf: 0 };
+      item.rrf += 1.0 / (60 + idx + 1);
+      fused.set(r.ad_number, item);
+    });
+    const ftRows = [...fused.values()]
+      .sort((a, b) => b.rrf - a.rrf)
+      .slice(0, 10)
+      .map(r => ({ ...r, score: Number((vecRows.length ? r.rrf : r.score).toFixed(4)) }));
     const easaFt = runCypher(
       `CALL db.index.fulltext.queryNodes('easa_text_ft', $q) YIELD node, score
-       RETURN node.ad_number AS ad_number, node.kind AS kind, node.effective_str AS effective,
+       RETURN node.ad_number AS ad_number, coalesce(node.agency, 'EASA') AS agency, node.kind AS kind, node.effective_str AS effective,
               node.subject AS subject, node.source_url AS source_url, score
        ORDER BY score DESC LIMIT 5`,
       { q: ftClean }
     ).rows;
     fulltextResult = {
       query: ftClean,
+      searchMode: vecRows.length ? 'Hybrid Vector + BM25 RRF' : 'Fulltext BM25',
       active_hits: ftRows.filter(r => !r.is_superseded),
       superseded_traps_filtered: ftRows.filter(r => r.is_superseded),
       easa_hits: easaFt,
@@ -413,6 +522,38 @@ self.onmessage = async (ev) => {
     } else if (msg.type === 'query') {
       const res = queryGraph(msg.payload || {});
       self.postMessage({ type: 'result', id: msg.id, ...res });
+    } else if (msg.type === 'batch_query') {
+      const fleet = Array.isArray(msg.payload?.fleet) ? msg.payload.fleet : [];
+      const defaultAsOf = msg.payload?.asOf || '2026-11-28';
+      const t0 = performance.now();
+      const items = fleet.map((row, idx) => {
+        const asOf = row.asOf || defaultAsOf;
+        const graphOut = queryGraph({
+          aircraft: row.aircraft || '',
+          model: row.model || '',
+          part: row.part || '',
+          adNumber: row.adNumber || '',
+          asOf,
+        });
+        return {
+          tail: row.tail || `ROW-${idx + 1}`,
+          aircraft: row.aircraft || '',
+          model: row.model || '',
+          part: row.part || '',
+          serial: row.serial || '',
+          shippedAt: row.shippedAt || '',
+          installedAt: row.installedAt || '',
+          adNumber: row.adNumber || '',
+          asOf,
+          ...graphOut,
+        };
+      });
+      self.postMessage({
+        type: 'batch_result',
+        id: msg.id,
+        wasmMs: +(performance.now() - t0).toFixed(1),
+        items,
+      });
     }
   } catch (err) {
     self.postMessage({ type: 'error', id: msg.id, error: err ? err.message : String(err) });

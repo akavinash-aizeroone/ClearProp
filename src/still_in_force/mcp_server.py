@@ -8,6 +8,11 @@ from pathlib import Path
 from typing import Any
 
 from still_in_force import SAFETY_DISCLAIMER
+from still_in_force.compliance_ops import (
+    batch_audit_fleet,
+    get_pre_ad_signal_radar,
+    search_directives_hybrid,
+)
 from still_in_force.engine import (
     check_compliance,
     cross_authority_easa,
@@ -15,6 +20,7 @@ from still_in_force.engine import (
     search_directives_fulltext,
     trace_ad,
 )
+from still_in_force.ingest.logbook_parser import parse_fleet_csv, parse_maintenance_logbook_text
 from still_in_force.ingest.parser import normalize_ad_number
 from still_in_force.relate_client import RelateClient
 
@@ -37,6 +43,7 @@ _TOOLS: list[dict[str, Any]] = [
                 "shipped_at": {"type": "string", "description": "ISO YYYY-MM-DD manufacture/ship date"},
                 "serial_number": {"type": "string", "description": "Component or engine serial number"},
                 "as_of": {"type": "string", "default": "2026-11-28", "description": "Point-in-time evaluation date"},
+                "generate_receipt": {"type": "boolean", "default": False, "description": "Include deterministic SHA-256 W3C PROV-O proof receipt"},
             },
         },
     },
@@ -51,19 +58,20 @@ _TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "search_directives_fulltext",
-        "description": "Search Relate native fulltext index (ad_text_ft + easa_text_ft) and deterministically filter out superseded AD traps.",
+        "description": "Search Relate native fulltext index (ad_text_ft + easa_text_ft) or hybrid VECTOR+BM25 RRF and filter out superseded AD traps.",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "query": {"type": "string", "description": "Free-text keyword/symptom query, e.g. 'connecting rod bushing'"},
                 "as_of": {"type": "string", "default": "2026-11-28"},
+                "hybrid": {"type": "boolean", "default": True, "description": "Fuse Relate VECTOR INDEX + FULLTEXT via RRF"},
             },
             "required": ["query"],
         },
     },
     {
         "name": "cross_check_easa",
-        "description": "Retrieve parallel European EASA Airworthiness Directives and Safety Information Bulletins (SIBs) for a model or FAA AD.",
+        "description": "Retrieve parallel European EASA and Australian CASA Airworthiness Directives and SIBs for a model or FAA AD.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -74,7 +82,7 @@ _TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "get_field_failure_signals",
-        "description": "Query aggregated FAA Service Difficulty Reports (1.78M rows) and Transport Canada CADORS counts linked in the Relate graph.",
+        "description": "Query aggregated FAA SDR (1.78M rows), CADORS accidents/fatalities, and flight-hour rates linked in Relate.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -82,6 +90,35 @@ _TOOLS: list[dict[str, Any]] = [
                 "part": {"type": "string"},
                 "ad_number": {"type": "string"},
             },
+        },
+    },
+    {
+        "name": "batch_audit_fleet",
+        "description": "Evaluate an entire fleet roster (JSON list or CSV text) offline in one pass with aggregate grounding summary.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "fleet": {"type": "array", "items": {"type": "object"}},
+                "fleet_csv": {"type": "string", "description": "Optional CSV or multiline logbook entries"},
+                "as_of": {"type": "string", "default": "2026-11-28"},
+            },
+        },
+    },
+    {
+        "name": "parse_logbook_entry",
+        "description": "Deterministically parse messy A&P maintenance logbook strings into structured airframe/engine/P-N/S-N/date fields.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"raw_text": {"type": "string"}},
+            "required": ["raw_text"],
+        },
+    },
+    {
+        "name": "get_pre_ad_signal_radar",
+        "description": "Return exposure-normalized defect risk clusters combining FAA SDR, CADORS fatalities, 2025 GA Survey hours, and UK AAIB reports.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"limit": {"type": "integer", "default": 12}},
         },
     },
 ]
@@ -153,13 +190,16 @@ def handle_mcp_request(req: Any, client: RelateClient) -> dict[str, Any] | None:
                         shipped_at=_opt_str(args.get("shipped_at")),
                         serial_number=_opt_str(args.get("serial_number")),
                         as_of=as_of,
+                        generate_receipt=bool(args.get("generate_receipt", False)),
                     )
                 )
             elif name == "trace_supersession_chain":
                 out = {**trace_ad(client, _opt_str(args.get("ad_number")) or ""), "disclaimer": SAFETY_DISCLAIMER}
             elif name == "search_directives_fulltext":
+                use_hybrid = bool(args.get("hybrid", False))
+                search_fn = search_directives_hybrid if use_hybrid else search_directives_fulltext
                 out = {
-                    **search_directives_fulltext(client, _opt_str(args.get("query")) or "", as_of=as_of),
+                    **search_fn(client, _opt_str(args.get("query")) or "", as_of=as_of),
                     "disclaimer": SAFETY_DISCLAIMER,
                 }
             elif name == "cross_check_easa":
@@ -181,6 +221,20 @@ def handle_mcp_request(req: Any, client: RelateClient) -> dict[str, Any] | None:
                     ),
                     "disclaimer": SAFETY_DISCLAIMER,
                 }
+            elif name == "batch_audit_fleet":
+                fleet_rows = args.get("fleet") if isinstance(args.get("fleet"), list) else parse_fleet_csv(_opt_str(args.get("fleet_csv")) or "")
+                out = {
+                    **batch_audit_fleet(client, fleet_rows, as_of=as_of, evaluator=check_compliance),
+                    "disclaimer": SAFETY_DISCLAIMER,
+                }
+            elif name == "parse_logbook_entry":
+                out = {
+                    "parsed": parse_maintenance_logbook_text(_opt_str(args.get("raw_text")) or ""),
+                    "disclaimer": SAFETY_DISCLAIMER,
+                }
+            elif name == "get_pre_ad_signal_radar":
+                lim = int(args.get("limit") or 12)
+                out = {**get_pre_ad_signal_radar(client, limit=lim), "disclaimer": SAFETY_DISCLAIMER}
             else:
                 return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Unknown tool: {name}"}}
 

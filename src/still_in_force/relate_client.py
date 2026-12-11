@@ -8,11 +8,17 @@ from pathlib import Path
 from typing import Any
 
 
+import re
+
+_CTRL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+
+
 def cypher_str(value: str | None) -> str:
     """Escape a Python string into a single-quoted Cypher string literal."""
     if value is None:
         return "null"
-    escaped = value.replace("\\", "\\\\").replace("'", "\\'").replace("\n", "\\n").replace("\r", "")
+    cleaned = _CTRL_RE.sub("", value.replace("\t", " "))
+    escaped = cleaned.replace("\\", "\\\\").replace("'", "\\'").replace("\n", "\\n").replace("\r", "")
     return f"'{escaped}'"
 
 
@@ -26,6 +32,7 @@ SCHEMA_STATEMENTS = [
     "CREATE INDEX defect_id_idx IF NOT EXISTS FOR (d:DefectSignal) ON (d.id);",
     "CREATE FULLTEXT INDEX ad_text_ft IF NOT EXISTS FOR (a:AD) ON EACH [a.title, a.summary, a.body_snippet];",
     "CREATE FULLTEXT INDEX easa_text_ft IF NOT EXISTS FOR (e:AuthorityDirective) ON EACH [e.subject, e.type_designation];",
+    "CREATE VECTOR INDEX ad_emb_idx IF NOT EXISTS FOR (a:AD) ON (a.embedding) OPTIONS {indexConfig: {`vector.dimensions`: 64, `vector.similarity_function`: 'cosine'}};",
 ]
 
 

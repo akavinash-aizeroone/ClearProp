@@ -16,7 +16,7 @@ from still_in_force.models import (
     SupersessionRef,
 )
 
-AD_NUM_RE = re.compile(r"\b(?:AD\s*)?((?:19\d{2}|20\d{2}|\d{2})-\d{2}-\d{2}(?:\s*R\d+)?)\b", re.IGNORECASE)
+AD_NUM_RE = re.compile(r"\b(?:AD\s*)?((?:1[89]\d{2}|2\d{3}|\d{2})-\d{2}-\d{2}(?:\s*R\d+)?)\b", re.IGNORECASE)
 MONTH_DATE_RE = re.compile(
     r"\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})\b"
 )
@@ -844,6 +844,21 @@ def _extract_compliance_meta(full_text: str) -> tuple[str | None, bool]:
     return interval, terminating
 
 
+def classify_urgency_tier(full_text: str, comp_interval: str | None = None) -> str:
+    """Classify AD operational urgency tier from Federal Register compliance language."""
+    hay = f"{comp_interval or ''} {full_text}".lower()
+    if re.search(r"\bbefore\s+further\s+flight\b|\bimmediately\s+before\s+(?:the\s+next|each)\s+flight\b", hay):
+        return "BEFORE_FURTHER_FLIGHT"
+    if re.search(
+        r"\bwithin\s+(?:the\s+next\s+)?(?:[1-9]|[1-4]\d|50)\s+hours?\s+(?:time-in-service|tis)\b|\bwithin\s+(?:[1-9]|[12]\d|30)\s+days?\b|\bupon\s+receipt\b",
+        hay,
+    ):
+        return "URGENT_TIS"
+    if re.search(r"\brepetitive\b|\bevery\s+\d+(?:,\d{3})?\s+hours?\b|\bat\s+intervals?\s+not\s+to\s+exceed\b", hay):
+        return "RECURRING"
+    return "STANDARD"
+
+
 class _FRHtmlExtractor(HTMLParser):
     """Extract headings, paragraphs, and tables from Federal Register body HTML documents."""
 
@@ -853,8 +868,9 @@ class _FRHtmlExtractor(HTMLParser):
         self.headings: list[str] = []
         self.tables: list[tuple[list[str], list[list[str]]]] = []
         self._buf: list[str] = []
-        self._in_block = False
-        self._in_head = False
+        self._block_depth = 0
+        self._pre_depth = 0
+        self._head_depth = 0
         self._in_table = False
         self._in_th = False
         self._cur_heads: list[str] = []
@@ -865,11 +881,17 @@ class _FRHtmlExtractor(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         t = tag.lower()
         if t in ("h1", "h2", "h3"):
-            self._in_head = True
-            self._buf = []
-        elif t in ("p", "li", "pre"):
-            self._in_block = True
-            self._buf = []
+            if self._head_depth == 0:
+                self._buf = []
+            self._head_depth += 1
+        elif t == "pre":
+            if self._pre_depth == 0 and self._block_depth == 0:
+                self._buf = []
+            self._pre_depth += 1
+        elif t in ("p", "li"):
+            if self._block_depth == 0 and self._pre_depth == 0:
+                self._buf = []
+            self._block_depth += 1
         elif t == "table":
             self._in_table = True
             self._cur_heads = []
@@ -882,24 +904,27 @@ class _FRHtmlExtractor(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         t = tag.lower()
-        if t in ("h1", "h2", "h3") and self._in_head:
-            txt = re.sub(r"\s+", " ", "".join(self._buf)).strip()
-            if txt:
-                self.headings.append(txt)
-                self.blocks.append(txt)
-            self._in_head = False
-        elif t == "pre" and self._in_block:
-            raw_pre = "".join(self._buf)
-            for para in re.split(r"\r?\n\s*\r?\n", raw_pre):
-                txt = re.sub(r"\s+", " ", para).strip()
+        if t in ("h1", "h2", "h3") and self._head_depth > 0:
+            self._head_depth -= 1
+            if self._head_depth == 0:
+                txt = re.sub(r"\s+", " ", "".join(self._buf)).strip()
+                if txt:
+                    self.headings.append(txt)
+                    self.blocks.append(txt)
+        elif t == "pre" and self._pre_depth > 0:
+            self._pre_depth -= 1
+            if self._pre_depth == 0 and self._block_depth == 0:
+                raw_pre = "".join(self._buf)
+                for para in re.split(r"\r?\n\s*\r?\n", raw_pre):
+                    txt = re.sub(r"\s+", " ", para).strip()
+                    if txt:
+                        self.blocks.append(txt)
+        elif t in ("p", "li") and self._block_depth > 0:
+            self._block_depth -= 1
+            if self._block_depth == 0 and self._pre_depth == 0:
+                txt = re.sub(r"\s+", " ", "".join(self._buf)).strip()
                 if txt:
                     self.blocks.append(txt)
-            self._in_block = False
-        elif t in ("p", "li") and self._in_block:
-            txt = re.sub(r"\s+", " ", "".join(self._buf)).strip()
-            if txt:
-                self.blocks.append(txt)
-            self._in_block = False
         elif self._in_table and t in ("th", "td"):
             cell = re.sub(r"\s+", " ", "".join(self._cell_buf)).strip()
             if self._in_th and not self._cur_rows:
@@ -916,7 +941,7 @@ class _FRHtmlExtractor(HTMLParser):
     def handle_data(self, data: str) -> None:
         if self._in_table:
             self._cell_buf.append(data)
-        if self._in_head or self._in_block:
+        if self._head_depth > 0 or self._block_depth > 0 or self._pre_depth > 0:
             self._buf.append(data)
 
 
@@ -987,6 +1012,8 @@ def parse_ad_xml(xml_text: str, meta: dict[str, Any], *, ad_number_hint: str | N
     amocs = _extract_amocs(full_reg, ad_number, source_url)
     missing_hint = next((p.condition_field for p in parts if p.condition_field), None)
     comp_interval, term_action = _extract_compliance_meta(full_text)
+    urgency_tier = classify_urgency_tier(full_text, comp_interval)
+    raw_ad_head = (ad_match.group(1) if ad_match else (ad_number_hint or "")).split("-", 1)[0]
 
     return ADRecord(
         number=ad_number,
@@ -1006,6 +1033,8 @@ def parse_ad_xml(xml_text: str, meta: dict[str, Any], *, ad_number_hint: str | N
         missing_field_hint=missing_hint,
         compliance_interval=comp_interval,
         terminating_action=term_action,
+        urgency_tier=urgency_tier,
+        date_estimated=(len(raw_ad_head) == 2 and raw_ad_head.isdigit()),
     )
 
 
@@ -1027,7 +1056,11 @@ def parse_manifest_corpus(raw_dir: Path) -> list[ADRecord]:
     by_number: dict[str, ADRecord] = {}
     for meta in manifest.get("documents", []):
         xml_path = raw_dir / meta["xml_relpath"]
-        rec = parse_ad_xml(xml_path.read_text(encoding="utf-8"), meta)
+        try:
+            raw_doc = xml_path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            raw_doc = xml_path.read_text(encoding="latin-1", errors="replace")
+        rec = parse_ad_xml(raw_doc, meta)
         if rec is None:
             continue
         prev = by_number.get(rec.number)

@@ -1,0 +1,38 @@
+{
+  "14 CFR \u00a7 39.13": {
+    "section": "14 CFR \u00a7 39.13",
+    "heading": "\u00a7 39.13   Are airworthiness directives part of the Code of Federal Regulations?",
+    "excerpt": "Yes, airworthiness directives are part of the Code of Federal Regulations, but they are not codified in the annual edition. FAA publishes airworthiness directives in full in the Federal Register as amendments to \u00a7 39.13.",
+    "source_url": "https://www.ecfr.gov/current/title-14/section-39.13"
+  },
+  "14 CFR \u00a7 39.19": {
+    "section": "14 CFR \u00a7 39.19",
+    "heading": "\u00a7 39.19   May I address the unsafe condition in a way other than that set out in the airworthiness directive?",
+    "excerpt": "Yes, anyone may propose to FAA an alternative method of compliance or a change in the compliance time, if the proposal provides an acceptable level of safety. Unless FAA authorizes otherwise, send your proposal to your principal inspector. Include the specific actions you are proposing to address the unsafe condition. The principal inspector may add comments",
+    "source_url": "https://www.ecfr.gov/current/title-14/section-39.19"
+  },
+  "14 CFR \u00a7 39.21": {
+    "section": "14 CFR \u00a7 39.21",
+    "heading": "\u00a7 39.21   Where can I get information about FAA-approved alternative methods of compliance?",
+    "excerpt": "Each airworthiness directive identifies the office responsible for approving alternative methods of compliance. That office can provide information about alternatives it has already approved.",
+    "source_url": "https://www.ecfr.gov/current/title-14/section-39.21"
+  },
+  "14 CFR \u00a7 43.9": {
+    "section": "14 CFR \u00a7 43.9",
+    "heading": "\u00a7 43.9   Content, form, and disposition of maintenance, preventive maintenance, rebuilding, and alteration records (except inspections performed in accordance with part 91, part 125, \u00a7 135.411(a)(1), and \u00a7 135.419 of this chapter).",
+    "excerpt": "(a) Maintenance record entries. Except as provided in paragraphs (b) and (c) of this section, each person who maintains, performs preventive maintenance, rebuilds, or alters an aircraft, airframe, aircraft engine, propeller, appliance, or component part shall make an entry in the maintenance record of that equipment containing the following information: (1) ",
+    "source_url": "https://www.ecfr.gov/current/title-14/section-43.9"
+  },
+  "14 CFR \u00a7 43.13": {
+    "section": "14 CFR \u00a7 43.13",
+    "heading": "\u00a7 43.13   Performance rules (general).",
+    "excerpt": "(a) Each person performing maintenance, alteration, or preventive maintenance on an aircraft, engine, propeller, or appliance shall use the methods, techniques, and practices prescribed in the current manufacturer's maintenance manual or Instructions for Continued Airworthiness prepared by its manufacturer, or other methods, techniques, and practices accepta",
+    "source_url": "https://www.ecfr.gov/current/title-14/section-43.13"
+  },
+  "14 CFR \u00a7 91.417(a)(2)(v)": {
+    "section": "14 CFR \u00a7 91.417(a)(2)(v)",
+    "heading": "\u00a7 91.417 Maintenance records \u2014 Current status of applicable ADs",
+    "excerpt": "Keep permanent record of the current status of applicable airworthiness directives including AD number, revision date, method of compliance, and next due time/date if recurring.",
+    "source_url": "https://www.ecfr.gov/current/title-14/section-91.417"
+  }
+}

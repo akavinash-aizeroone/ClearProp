@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -78,12 +79,66 @@ def _error_entry(
 def _superseded_ads_as_of(client: RelateClient, as_of: str) -> set[str]:
     """Return the set of AD numbers superseded or rescinded on or before as_of."""
     rows = client.execute(
-        "MATCH sp = (newer:AD)-[:SUPERSEDES|RESCINDS*1..6]->(old:AD) "
+        "MATCH sp = (newer:AD)-[:SUPERSEDES|RESCINDS*1..20]->(old:AD) "
         "WHERE all(x IN nodes(sp) WHERE x.effective <= date($asOf)) "
         "RETURN DISTINCT old.number AS old_ad",
         {"asOf": as_of},
     )[0]["rows"]
     return {str(r["old_ad"]) for r in rows if r.get("old_ad")}
+
+
+def wilson_score_interval(hits: int, total: int, z: float = 1.959963984540054) -> list[float]:
+    """Compute a 95% Wilson score binomial confidence interval [lower, upper]."""
+    if total <= 0:
+        return [0.0, 0.0]
+    p = hits / total
+    z2 = z * z
+    denom = 1.0 + z2 / total
+    center = (p + z2 / (2.0 * total)) / denom
+    half = (z * math.sqrt((p * (1.0 - p) + z2 / (4.0 * total)) / total)) / denom
+    return [round(max(0.0, center - half), 4), round(min(1.0, center + half), 4)]
+
+
+def mcnemar_exact_p_value(b: int, c: int) -> float:
+    """Exact two-sided McNemar binomial test on discordant pairs (b, c)."""
+    total = b + c
+    if total == 0:
+        return 1.0
+    k = min(b, c)
+    prob = sum(math.comb(total, i) for i in range(k + 1)) * (0.5 ** total)
+    return round(min(1.0, 2.0 * prob), 8)
+
+
+def compute_statistical_significance(
+    details: list[dict[str, Any]],
+    summary: dict[str, Any],
+) -> dict[str, Any]:
+    """Compute Wilson 95% CIs and exact McNemar p-values vs each flat/hybrid baseline."""
+    n = summary.get("total_questions", len(details))
+    wilson = {
+        "relate": wilson_score_interval(summary["relate_correct"], n),
+        "bm25": wilson_score_interval(summary["rag_correct"], n),
+        "vector_cosine": wilson_score_interval(summary["vector_rag_correct"], n),
+        "hybrid_rrf": wilson_score_interval(summary["hybrid_rag_correct"], n),
+    }
+    for key in ("nim_dense_rag", "nim_llm_rag"):
+        if isinstance(summary.get(key), dict) and "correct" in summary[key]:
+            wilson[key] = wilson_score_interval(int(summary[key]["correct"]), n)
+
+    mcnemar: dict[str, dict[str, Any]] = {}
+    for name, field in (
+        ("bm25", "rag_correct"),
+        ("vector_cosine", "vector_rag_correct"),
+        ("hybrid_rrf", "hybrid_rag_correct"),
+    ):
+        b = sum(1 for d in details if d.get("relate_correct") and not d.get(field))
+        c = sum(1 for d in details if not d.get("relate_correct") and d.get(field))
+        mcnemar[name] = {
+            "relate_only_correct": b,
+            "baseline_only_correct": c,
+            "exact_p_value": mcnemar_exact_p_value(b, c),
+        }
+    return {"wilson_95_ci": wilson, "mcnemar_exact_p_vs_baselines": mcnemar}
 
 
 def _score_flat_baseline(
@@ -147,20 +202,15 @@ def _score_flat_baseline(
     }
 
 
-def run_benchmark(
-    db_path: Path,
-    questions_path: Path,
-    corpus_path: Path,
-    out_path: Path | None = None,
+def _evaluate_question_set(
+    client: RelateClient,
+    questions: list[dict[str, Any]],
+    bm25_retriever: BM25Retriever,
+    vec_retriever: TFIDFCosineRetriever,
+    hyb_retriever: HybridRRFRetriever,
     nim_cache_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Run the gold benchmark comparing Relate graph queries vs BM25, TF-IDF Vector, Hybrid RRF, and cached NVIDIA NIM RAG baselines."""
-    questions = json.loads(questions_path.read_text(encoding="utf-8"))
-    client = RelateClient(db_path)
-    bm25_retriever = BM25Retriever(corpus_path)
-    vec_retriever = TFIDFCosineRetriever(corpus_path)
-    hyb_retriever = HybridRRFRetriever(bm25_retriever, vec_retriever)
-
+    """Evaluate a benchmark question list across Relate and flat/hybrid retrieval baselines."""
     cat_stats: dict[str, dict[str, Any]] = defaultdict(lambda: {"total": 0, "relate_ok": 0, "rag_ok": 0})
     details: list[dict[str, Any]] = []
     relate_errors: list[dict[str, Any]] = []
@@ -322,6 +372,49 @@ def run_benchmark(
         for key in ("nim_dense_rag", "nim_llm_rag"):
             if key in nim_data:
                 summary[key] = nim_data[key]
+    summary["statistical_significance"] = compute_statistical_significance(details, summary)
+    return summary
+
+
+def run_benchmark(
+    db_path: Path,
+    questions_path: Path,
+    corpus_path: Path,
+    out_path: Path | None = None,
+    nim_cache_path: Path | None = None,
+    adversarial_questions_path: Path | None = None,
+) -> dict[str, Any]:
+    """Run the gold benchmark comparing Relate graph queries vs BM25, TF-IDF Vector, Hybrid RRF, and cached NVIDIA NIM RAG baselines."""
+    questions = json.loads(questions_path.read_text(encoding="utf-8"))
+    client = RelateClient(db_path)
+    bm25_retriever = BM25Retriever(corpus_path)
+    vec_retriever = TFIDFCosineRetriever(corpus_path)
+    hyb_retriever = HybridRRFRetriever(bm25_retriever, vec_retriever)
+
+    summary = _evaluate_question_set(
+        client, questions, bm25_retriever, vec_retriever, hyb_retriever, nim_cache_path=nim_cache_path
+    )
+    if adversarial_questions_path is not None and adversarial_questions_path.exists():
+        adv_questions = json.loads(adversarial_questions_path.read_text(encoding="utf-8"))
+        adv_summary = _evaluate_question_set(client, adv_questions, bm25_retriever, vec_retriever, hyb_retriever)
+        summary["adversarial_split"] = adv_summary
+        comb_details = list(summary["details"]) + list(adv_summary["details"])
+        comb_n = len(comb_details) or 1
+        comb_counts = {
+            "total_questions": len(comb_details),
+            "relate_correct": summary["relate_correct"] + adv_summary["relate_correct"],
+            "rag_correct": summary["rag_correct"] + adv_summary["rag_correct"],
+            "vector_rag_correct": summary["vector_rag_correct"] + adv_summary["vector_rag_correct"],
+            "hybrid_rag_correct": summary["hybrid_rag_correct"] + adv_summary["hybrid_rag_correct"],
+        }
+        summary["combined_summary"] = {
+            **comb_counts,
+            "relate_accuracy": round(comb_counts["relate_correct"] / comb_n, 4),
+            "rag_accuracy": round(comb_counts["rag_correct"] / comb_n, 4),
+            "vector_rag_accuracy": round(comb_counts["vector_rag_correct"] / comb_n, 4),
+            "hybrid_rag_accuracy": round(comb_counts["hybrid_rag_correct"] / comb_n, 4),
+            "statistical_significance": compute_statistical_significance(comb_details, comb_counts),
+        }
     if out_path is not None:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
@@ -333,26 +426,44 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Evaluate STILL-IN-FORCE Relate graph vs BM25, Vector Cosine, Hybrid RRF, and NIM RAG baselines")
     ap.add_argument("--db", type=Path, default=Path("data/still_in_force.rl"))
     ap.add_argument("--questions", type=Path, default=Path("eval/gold_questions.json"))
+    ap.add_argument("--adversarial-questions", type=Path, default=Path("eval/adversarial_questions.json"))
     ap.add_argument("--corpus", type=Path, default=Path("data/eval_corpus.jsonl"))
     ap.add_argument("--out", type=Path, default=Path("eval/results.json"))
     ap.add_argument("--nim-cache", type=Path, default=Path("eval/nim_baseline_cache.json"))
     args = ap.parse_args()
     nim_p = args.nim_cache if args.nim_cache.exists() else None
-    summary = run_benchmark(args.db, args.questions, args.corpus, args.out, nim_cache_path=nim_p)
+    adv_p = args.adversarial_questions if args.adversarial_questions.exists() else None
+    summary = run_benchmark(
+        args.db, args.questions, args.corpus, args.out,
+        nim_cache_path=nim_p, adversarial_questions_path=adv_p,
+    )
     nim_str = ""
     if "nim_dense_rag" in summary and "nim_llm_rag" in summary:
         nim_str = (
             f" | NIMDense={summary['nim_dense_rag']['correct']}/{summary['total_questions']} ({summary['nim_dense_rag']['accuracy']*100:.1f}%)"
             f" | NIM_LLM_RAG={summary['nim_llm_rag']['correct']}/{summary['total_questions']} ({summary['nim_llm_rag']['accuracy']*100:.1f}%)"
         )
+    rel_ci = summary["statistical_significance"]["wilson_95_ci"]["relate"]
+    bm25_p = summary["statistical_significance"]["mcnemar_exact_p_vs_baselines"]["bm25"]["exact_p_value"]
     print(
         f"Evaluated {summary['total_questions']} questions: "
-        f"Relate={summary['relate_correct']}/{summary['total_questions']} ({summary['relate_accuracy']*100:.1f}%) "
-        f"vs BM25={summary['rag_correct']}/{summary['total_questions']} ({summary['rag_accuracy']*100:.1f}%) "
+        f"Relate={summary['relate_correct']}/{summary['total_questions']} ({summary['relate_accuracy']*100:.1f}%, 95% CI [{rel_ci[0]*100:.1f}%, {rel_ci[1]*100:.1f}%]) "
+        f"vs BM25={summary['rag_correct']}/{summary['total_questions']} ({summary['rag_accuracy']*100:.1f}%, McNemar p={bm25_p:.2e}) "
         f"| VectorCosine={summary['vector_rag_correct']}/{summary['total_questions']} ({summary['vector_rag_accuracy']*100:.1f}%) "
         f"| HybridRRF={summary['hybrid_rag_correct']}/{summary['total_questions']} ({summary['hybrid_rag_accuracy']*100:.1f}%)"
         f"{nim_str}"
     )
+    if "adversarial_split" in summary and "combined_summary" in summary:
+        adv = summary["adversarial_split"]
+        comb = summary["combined_summary"]
+        comb_ci = comb["statistical_significance"]["wilson_95_ci"]["relate"]
+        print(
+            f"Adversarial split ({adv['total_questions']} Qs): "
+            f"Relate={adv['relate_correct']}/{adv['total_questions']} ({adv['relate_accuracy']*100:.1f}%) "
+            f"vs BM25={adv['rag_correct']}/{adv['total_questions']} ({adv['rag_accuracy']*100:.1f}%) "
+            f"| Combined ({comb['total_questions']} Qs): Relate={comb['relate_correct']}/{comb['total_questions']} "
+            f"({comb['relate_accuracy']*100:.1f}%, 95% CI [{comb_ci[0]*100:.1f}%, {comb_ci[1]*100:.1f}%])"
+        )
 
 
 if __name__ == "__main__":
