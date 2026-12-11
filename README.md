@@ -5,11 +5,11 @@
 **Which FAA & EASA Airworthiness Directive binds *this* aircraft, engine, and part *today* — or on any historical date?**  
 Flat keyword, TF-IDF, and even 4096-D neural embedding RAG retrieve **superseded directives** because newer FAA Airworthiness Directives repeat the exact engine models and part numbers of the rules they replace.
 
-`STILL-IN-FORCE` compiles **256 parsed FAA Federal Register piston-engine ADs**, **296 EASA piston/propeller ADs & SIBs**, **53 canonical GA airframe-to-engine links**, and **1,783,149 FAA Service Difficulty Report (SDR) + 333,750 Transport Canada CADORS rows** into a single **960 KB offline Relate by Neo4j `.rl` graph capsule** (`data/still_in_force.rl`) — and runs **100% client-side in the browser via `@relate/relate-wasm@1.6.0`** with deterministic **`INCOMPLETE`** and **`UNKNOWN`** epistemic safety refusals.
+`STILL-IN-FORCE` compiles **256 parsed FAA Federal Register piston-engine ADs**, **296 EASA piston/propeller ADs & SIBs**, **53 canonical GA airframe-to-engine links**, and **1,783,149 FAA Service Difficulty Report (SDR) + 333,750 Transport Canada CADORS rows** into a single **1,000 KB (~1.0 MB) offline Relate by Neo4j `.rl` graph capsule** (`data/still_in_force.rl`) — and runs **100% client-side in the browser via `@relate/relate-wasm@1.6.0`** with deterministic **`INCOMPLETE`** and **`UNKNOWN`** epistemic safety refusals.
 
 ## Relate Storage Modes & Why
 
-1. **Single-File `.rl` Bundle (`data/still_in_force.rl`, 983,040 bytes / ~960 KB):**
+1. **Single-File `.rl` Bundle (`data/still_in_force.rl`, 1,024,000 bytes / ~1.0 MB):**
    General-aviation maintenance laptops in hangars and FBOs frequently operate offline and require one immutable, copy-verified capsule containing both the property graph and native Lucene fulltext indexes (`ad_text_ft`, `easa_text_ft`) — zero daemon overhead and zero file drift.
 2. **In-Browser WebAssembly (`@relate/relate-wasm@1.6.0` in `docs/relate-worker.js`):**
    Static GitHub Pages boots an in-memory `RelateDb()` inside a dedicated Web Worker in ~335 ms from `docs/graph_seed.json`, executing identical openCypher 25 traversals and `CALL db.index.fulltext.queryNodes(...)` queries locally in ~140 ms with zero backend servers.
@@ -20,9 +20,9 @@ Flat keyword, TF-IDF, and even 4096-D neural embedding RAG retrieve **superseded
 flowchart LR
   AC["AircraftType (53)"] -->|POWERED_BY| EM["EngineModel (447)"]
   AD["AD (295)"] -->|APPLIES_TO| EM
-  AD -->|SUPERSEDES / RESCINDS / AMENDS 132| AD
+  AD -->|SUPERSEDES / RESCINDS / AMENDS 134| AD
   AD -->|MANDATES| SB["ServiceBulletin"]
-  SB -->|CALLS_OUT| PT["Part (889)"]
+  SB -->|CALLS_OUT| PT["Part (918)"]
   AD -->|ALLOWS| AM["AMOC"]
   EA["AuthorityDirective EASA (296)"] -->|MIRRORS| AD
   EA -->|APPLIES_TO| EM
@@ -43,7 +43,7 @@ flowchart LR
 - **Python:** `Python >= 3.11` (`pytest` required for the test suite)
 - **No API Keys Required:** Runs 100% deterministically and offline against `data/still_in_force.rl` and `docs/vendor/relate-wasm/` with no paid API keys required.
 
-1. **Verify Relate & run the full 71-test + 55-question eval + Gate G1 audit:**
+1. **Verify Relate & run the full 75-test + 55-question eval + Gate G1 audit:**
    ```bash
    relate --version
    make test && make eval && make audit
@@ -73,9 +73,9 @@ flowchart LR
 
 ## Measured Corpus & 55-Question Gold Benchmark
 
-- **Committed Store (`data/still_in_force.rl`, 983,040 bytes / ~960 KB):** `256` parsed FAA ADs (`295` `:AD` nodes including pre-1994/Emergency stubs), `132` `:SUPERSEDES|RESCINDS|AMENDS` edges, `447` `:EngineModel` nodes, `889` `:Part` nodes, `296` EASA `:AuthorityDirective` nodes, `53` `:AircraftType` nodes, and `67` `:DefectSignal` nodes.
+- **Committed Store (`data/still_in_force.rl`, 1,024,000 bytes / ~1.0 MB):** `256` parsed FAA ADs (`295` `:AD` nodes including pre-1994/Emergency stubs), `134` `:SUPERSEDES|RESCINDS|AMENDS` edges, `447` `:EngineModel` nodes, `918` `:Part` nodes, `296` EASA `:AuthorityDirective` nodes, `53` `:AircraftType` nodes, and `67` `:DefectSignal` nodes.
 - **Gate G1 Extraction Audit (`tests/fixtures/audit_sample_50.json`):** `50/50` (`100.0%`) verified extraction & provenance checks.
-- **Unit & Integration Test Suite (`make test`):** `71/71` tests passing (`6.28s`), covering parser, graph queries, epistemic refusals, adversarial regressions, multi-authority/fulltext/MCP, docs WASM/JS parity, and benchmark harness.
+- **Unit & Integration Test Suite (`make test`):** `75/75` tests passing, covering parser, graph queries, epistemic refusals, adversarial regressions, multi-authority/fulltext/MCP, docs WASM/JS parity, and benchmark harness.
 
 ### 6-System Benchmark (`eval/gold_questions.json`, 55 Questions)
 
@@ -83,8 +83,8 @@ flowchart LR
 |---|---:|---:|---:|
 | **Relate Temporal-Provenance Graph** | **55/55 (100.0%)** | **0.0%** | **0.0%** |
 | NVIDIA NIM Dense + LLM Reader (`nemotron-3.5-embed-8b` + `nemotron-3.5-bolt-e4b`) | 18/55 (32.7%) | 39.1% | 50.0% |
-| Okapi BM25 Sparse RAG (`k1=1.5, b=0.75`, `top_k=5`) | 17/55 (30.9%) | 66.7% | 100.0% |
-| Hybrid RRF (`BM25 + TF-IDF`, `k=60`, `top_k=5`) | 15/55 (27.3%) | 68.2% | 100.0% |
+| Okapi BM25 Sparse RAG (`k1=1.5, b=0.75`, `top_k=5`) | 17/55 (30.9%) | 51.9% | 100.0% |
+| Hybrid RRF (`BM25 + TF-IDF`, `k=60`, `top_k=5`) | 15/55 (27.3%) | 55.6% | 100.0% |
 | TF-IDF Vector Cosine RAG (`top_k=5`) | 14/55 (25.4%) | 77.8% | 100.0% |
 | NVIDIA NIM Dense 4096-D Vector RAG (`nemotron-3.5-embed-8b`) | 12/55 (21.8%) | 74.1% | 100.0% |
 
@@ -113,7 +113,7 @@ Re-run `make eval` (updates `eval/results.json`) or inspect individual compariso
   - **FAA Service Difficulty Reports (SDR, 1.78M rows) & Transport Canada CADORS / CCARCS** (`field_signals.json`)
   - **NVIDIA NIM** (`nvidia/nemotron-3.5-embed-8b` + `nvidia/nemotron-3.5-bolt-e4b`) used strictly as external RAG evaluation baselines (`eval/nim_baseline_cache.json`)
 - **AI Tools Used:**
-  - AI coding assistants (Claude and Gemini via Antigravity) were used during development for parser edge-case analysis, test scaffolding, and documentation review. All AD parsing, Cypher queries, epistemic refusal logic, Gate G1 checks, and benchmark scores are deterministic and verified by `make test` (`71/71`) and `make eval` (`55/55`).
+  - AI coding assistants (Claude and Gemini via Antigravity) were used during development for parser edge-case analysis, test scaffolding, and documentation review. All AD parsing, Cypher queries, epistemic refusal logic, Gate G1 checks, and benchmark scores are deterministic and verified by `make test` (`75/75`) and `make eval` (`55/55`).
 
 ## Prior Work & Contest Period Disclosure
 

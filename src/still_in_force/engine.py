@@ -5,6 +5,7 @@ from datetime import date
 from typing import Any
 
 from still_in_force import SAFETY_DISCLAIMER
+from still_in_force.ingest.parser import normalize_ad_number
 from still_in_force.models import ComplianceFinding, ComplianceReport, Verdict
 from still_in_force.relate_client import RelateClient
 
@@ -258,21 +259,32 @@ def _serial_in_numeric_ranges(serial_number: str, serial_range: str | None) -> b
     if not serial_range:
         return None
     s_clean = serial_number.strip()
+    cleaned = re.sub(r"\b(?:serial\s+numbers?|S/Ns?|No\.?s?|inclusive|and\s+(?!up\b|higher\b)|or)\b", " ", serial_range, flags=re.IGNORECASE)
+    chunks = [c.strip(" ,;") for c in re.split(r"[;,]", cleaned) if c.strip(" ,;")]
+    if not chunks:
+        return None
+    if any(s_clean.upper() == c.upper() for c in chunks):
+        return True
     if not re.fullmatch(r"\d+", s_clean):
         return None
     s_val = int(s_clean)
 
-    cleaned = re.sub(r"\b(?:serial\s+numbers?|S/Ns?|No\.?s?|and)\b", " ", serial_range, flags=re.IGNORECASE)
-    chunks = [c.strip() for c in re.split(r"[;,]", cleaned) if c.strip()]
-    if not chunks:
-        return None
-
     intervals: list[tuple[int, int]] = []
     for chunk in chunks:
-        rng = re.fullmatch(r"(\d+)\s*(?:through|thru|to|-)\s*(\d+)", chunk, re.IGNORECASE)
+        up_m = re.fullmatch(r"(\d+)\s+and\s+(?:up|higher)", chunk, re.IGNORECASE)
+        if up_m:
+            intervals.append((int(up_m.group(1)), 10**18))
+            continue
+        rng = re.fullmatch(r"(\d+)\s*(through|thru|to|-)\s*(\d+)", chunk, re.IGNORECASE)
         if rng:
-            lo, hi = int(rng.group(1)), int(rng.group(2))
-            intervals.append((min(lo, hi), max(lo, hi)))
+            lo_str, sep, hi_str = rng.group(1), rng.group(2), rng.group(3)
+            lo, hi = int(lo_str), int(hi_str)
+            # Hyphenated part/serial suffixes like '82976-01' are single IDs, never inverted numeric intervals [1, 82976]
+            if sep == "-" and (lo > hi or (len(lo_str) >= 4 and len(hi_str) <= 2 and hi_str.startswith("0"))):
+                return None
+            if lo > hi:
+                return None
+            intervals.append((lo, hi))
             continue
         single = re.fullmatch(r"(\d+)", chunk)
         if single:
@@ -388,10 +400,12 @@ def _check_corpus_selectors(
     as_of: str,
     ad_number: str | None = None,
 ) -> ComplianceReport | None:
-    """Return an UNKNOWN report if a provided model or part selector is absent from the corpus."""
+    """Return an UNKNOWN report if a provided model or part selector is absent from the FAA AD corpus."""
     if model:
         model_exists = client.execute(
-            f"MATCH (m:EngineModel) WHERE {_MODEL_MATCH_EXPR} RETURN m.name AS name",
+            f"MATCH (ad:AD)-[:APPLIES_TO]->(m:EngineModel) "
+            f"WHERE coalesce(ad.in_corpus, true) = true AND {_MODEL_MATCH_EXPR} "
+            f"RETURN m.name AS name LIMIT 1",
             {"model": model},
         )[0]["rows"]
         if not model_exists:
@@ -678,8 +692,9 @@ def check_compliance(
     aircraft_clean = aircraft.strip() if aircraft and aircraft.strip() else None
     model = _normalize_model_query(model)
     part = part.strip().upper() if part and part.strip() else None
-    ad_number = ad_number.strip().upper() if ad_number and ad_number.strip() else None
+    ad_number = normalize_ad_number(ad_number) if ad_number and ad_number.strip() else None
 
+    resolved_models: list[str] = []
     if aircraft_clean and not model:
         resolved = resolve_aircraft_engine(client, aircraft_clean)
         if not resolved:
@@ -691,7 +706,11 @@ def check_compliance(
                 [ComplianceFinding(Verdict.UNKNOWN, ad_number, reason=f"Aircraft type '{aircraft_clean}' not found in pinned piston aircraft-to-engine registry.")],
                 aircraft=aircraft_clean,
             )
-        model = resolved[0]["engine_model"]
+        for r in resolved:
+            nm = _normalize_model_query(r["engine_model"])
+            if nm and nm not in resolved_models:
+                resolved_models.append(nm)
+        model = resolved_models[0]
 
     if not any((model, part, ad_number)):
         return _make_report(
@@ -702,21 +721,22 @@ def check_compliance(
             [ComplianceFinding(Verdict.UNKNOWN, None, reason="At least one of model, part, ad_number, or aircraft must be provided.")],
             aircraft=aircraft_clean,
         )
-    if ad_number:
-        rep = _check_single_ad(
+
+    def _eval_for_model(m_name: str | None) -> ComplianceReport:
+        if ad_number:
+            return _check_single_ad(
+                client,
+                ad_number,
+                model=m_name,
+                part=part,
+                installed_at=installed_at,
+                shipped_at=shipped_at,
+                serial_number=serial_number,
+                as_of=as_of,
+            )
+        return _check_model_or_part(
             client,
-            ad_number,
-            model=model,
-            part=part,
-            installed_at=installed_at,
-            shipped_at=shipped_at,
-            serial_number=serial_number,
-            as_of=as_of,
-        )
-    else:
-        rep = _check_model_or_part(
-            client,
-            model=model,
+            model=m_name,
             part=part,
             installed_at=installed_at,
             shipped_at=shipped_at,
@@ -724,17 +744,59 @@ def check_compliance(
             as_of=as_of,
         )
 
+    if len(resolved_models) > 1:
+        sub_reports = [_eval_for_model(m_name) for m_name in resolved_models]
+        non_unknown = [sr for sr in sub_reports if sr.overall_verdict != Verdict.UNKNOWN]
+        chosen = non_unknown if non_unknown else sub_reports
+        rank = {Verdict.ACTIVE: 4, Verdict.INCOMPLETE: 3, Verdict.SUPERSEDED: 2, Verdict.EXEMPT: 1, Verdict.UNKNOWN: 0}
+        merged_by_ad: dict[str, ComplianceFinding] = {}
+        anon_findings: list[ComplianceFinding] = []
+        for sr in chosen:
+            for f in sr.findings:
+                if not f.ad_number:
+                    anon_findings.append(f)
+                    continue
+                prev = merged_by_ad.get(f.ad_number)
+                if prev is None or rank.get(f.verdict, 0) > rank.get(prev.verdict, 0):
+                    merged_by_ad[f.ad_number] = f
+        merged_findings = list(merged_by_ad.values()) or anon_findings
+        verdicts = {f.verdict for f in merged_findings}
+        if Verdict.ACTIVE in verdicts:
+            overall = Verdict.ACTIVE
+        elif Verdict.INCOMPLETE in verdicts:
+            overall = Verdict.INCOMPLETE
+        elif Verdict.SUPERSEDED in verdicts:
+            overall = Verdict.SUPERSEDED
+        elif Verdict.EXEMPT in verdicts:
+            overall = Verdict.EXEMPT
+        else:
+            overall = Verdict.UNKNOWN
+        rep = _make_report(
+            " | ".join(resolved_models),
+            part,
+            as_of,
+            overall,
+            merged_findings,
+            aircraft=aircraft_clean,
+        )
+    else:
+        rep = _eval_for_model(model)
+
     finding_ads = [f.ad_number for f in rep.findings if f.ad_number]
     rep.query_aircraft = aircraft_clean
     if rep.overall_verdict != Verdict.UNKNOWN:
-        rep.easa_cross_checks = cross_authority_easa(client, model=model, ad_numbers=finding_ads)
+        easa_seen: dict[str, dict[str, Any]] = {}
+        for m_name in (resolved_models if len(resolved_models) > 1 else [model]):
+            for e in cross_authority_easa(client, model=m_name, ad_numbers=finding_ads):
+                easa_seen.setdefault(str(e["ad_number"]), e)
+        rep.easa_cross_checks = list(easa_seen.values())[:12]
         rep.field_telemetry = get_field_telemetry(client, model=model, part=part, ad_numbers=finding_ads)
     return rep
 
 
 def trace_ad(client: RelateClient, ad_number: str) -> dict[str, Any]:
     """Return full provenance, supersession ancestry, models, service bulletins, parts, and AMOCs for an AD."""
-    ad_number = ad_number.strip().upper()
+    ad_number = normalize_ad_number(ad_number)
     meta = client.execute(
         "MATCH (ad:AD {number: $ad}) "
         "OPTIONAL MATCH (ad)-[:APPLIES_TO]->(m:EngineModel) "

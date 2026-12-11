@@ -35,6 +35,8 @@ def _is_relate_correct(q: dict[str, Any], report: Any) -> bool:
     found_ads = {f.ad_number for f in report.findings if f.ad_number}
     if q["expected_verdict"] == "UNKNOWN":
         return True if not expected_ads else expected_ads.issubset(found_ads)
+    if q["expected_verdict"] == "EXEMPT" and not expected_ads:
+        return not found_ads
     if not expected_ads:
         return False
     if q.get("exact_match", True):
@@ -49,6 +51,8 @@ def _is_rag_correct(q: dict[str, Any], rag_out: dict[str, Any]) -> bool:
     expected_ads = _expected_ads_set(q)
     if q["expected_verdict"] == "UNKNOWN":
         return True if not expected_ads else (rag_out["predicted_ad"] in expected_ads)
+    if q["expected_verdict"] == "EXEMPT" and not expected_ads:
+        return rag_out["predicted_ad"] is None
     if not expected_ads:
         return False
     return rag_out["predicted_ad"] in expected_ads
@@ -74,8 +78,9 @@ def _error_entry(
 def _superseded_ads_as_of(client: RelateClient, as_of: str) -> set[str]:
     """Return the set of AD numbers superseded or rescinded on or before as_of."""
     rows = client.execute(
-        "MATCH (newer:AD)-[:SUPERSEDES|RESCINDS*1..6]->(old:AD) "
-        "WHERE newer.effective <= date($asOf) RETURN DISTINCT old.number AS old_ad",
+        "MATCH sp = (newer:AD)-[:SUPERSEDES|RESCINDS*1..6]->(old:AD) "
+        "WHERE all(x IN nodes(sp) WHERE x.effective <= date($asOf)) "
+        "RETURN DISTINCT old.number AS old_ad",
         {"asOf": as_of},
     )[0]["rows"]
     return {str(r["old_ad"]) for r in rows if r.get("old_ad")}
@@ -85,6 +90,9 @@ def _score_flat_baseline(
     questions: list[dict[str, Any]],
     retriever: Any,
     superseded_cache: dict[str, set[str]],
+    *,
+    client: RelateClient | None = None,
+    shared_sup_qids: set[str] | None = None,
 ) -> dict[str, Any]:
     hits = 0
     false_active = 0
@@ -93,11 +101,14 @@ def _score_flat_baseline(
     inc_opps = 0
     by_cat: dict[str, dict[str, int]] = defaultdict(lambda: {"total": 0, "ok": 0})
     preds: list[dict[str, Any]] = []
+    triggered_sup_qids: set[str] = set()
 
     for q in questions:
         cat = q["category"]
         as_of = q.get("as_of", "2026-11-28")
-        sup_set = superseded_cache[as_of]
+        if as_of not in superseded_cache and client is not None:
+            superseded_cache[as_of] = _superseded_ads_as_of(client, as_of)
+        sup_set = superseded_cache.get(as_of) or superseded_cache.get("2026-11-28", set())
         out = answer_with_rag_baseline(q["prompt"], retriever, top_k=5)
         ok = _is_rag_correct(q, out)
         by_cat[cat]["total"] += 1
@@ -110,19 +121,22 @@ def _score_flat_baseline(
             and (q["expected_verdict"] == "SUPERSEDED" or out["predicted_ad"] in sup_set)
         )
         if q["expected_verdict"] == "SUPERSEDED" or cat == "supersession_trap" or f_act:
-            sup_opps += 1
-            if f_act:
-                false_active += 1
+            triggered_sup_qids.add(q["id"])
+        if f_act:
+            false_active += 1
         if q["expected_verdict"] == "INCOMPLETE":
             inc_opps += 1
             if out["predicted_verdict"] != "INCOMPLETE":
                 unsafe_incomplete += 1
-        preds.append({"verdict": out["predicted_verdict"], "ad": out["predicted_ad"], "ok": ok})
+        preds.append({"verdict": out["predicted_verdict"], "ad": out["predicted_ad"], "ok": ok, "f_act": f_act})
 
+    sup_opps = len(shared_sup_qids) if shared_sup_qids is not None else len(triggered_sup_qids)
     n = len(questions) or 1
     return {
         "correct": hits,
         "accuracy": round(hits / n, 4),
+        "false_active_count": false_active,
+        "triggered_sup_qids": triggered_sup_qids,
         "false_active_on_superseded_rate": round(false_active / (sup_opps or 1), 4),
         "unsafe_guess_on_incomplete_rate": round(unsafe_incomplete / (inc_opps or 1), 4),
         "by_category": {
@@ -157,7 +171,7 @@ def run_benchmark(
     rag_hits = 0
 
     superseded_cache: dict[str, set[str]] = {}
-    superseded_opps = 0
+    superseded_qids: set[str] = set()
     relate_false_active = 0
     rag_false_active = 0
     incomplete_opps = 0
@@ -198,11 +212,11 @@ def run_benchmark(
             and (q["expected_verdict"] == "SUPERSEDED" or rag_out["predicted_ad"] in sup_set)
         )
         if q["expected_verdict"] == "SUPERSEDED" or cat == "supersession_trap" or r_false_act or b_false_act:
-            superseded_opps += 1
-            if r_false_act:
-                relate_false_active += 1
-            if b_false_act:
-                rag_false_active += 1
+            superseded_qids.add(q["id"])
+        if r_false_act:
+            relate_false_active += 1
+        if b_false_act:
+            rag_false_active += 1
 
         if q["expected_verdict"] == "INCOMPLETE":
             incomplete_opps += 1
@@ -239,8 +253,13 @@ def run_benchmark(
             "rag_correct": b_ok,
         })
 
-    vec_stats = _score_flat_baseline(questions, vec_retriever, superseded_cache)
-    hyb_stats = _score_flat_baseline(questions, hyb_retriever, superseded_cache)
+    vec_stats = _score_flat_baseline(questions, vec_retriever, superseded_cache, client=client)
+    hyb_stats = _score_flat_baseline(questions, hyb_retriever, superseded_cache, client=client)
+    shared_sup_qids = superseded_qids | vec_stats["triggered_sup_qids"] | hyb_stats["triggered_sup_qids"]
+    superseded_opps = len(shared_sup_qids)
+    sup_denom = superseded_opps or 1
+    vec_stats["false_active_on_superseded_rate"] = round(vec_stats["false_active_count"] / sup_denom, 4)
+    hyb_stats["false_active_on_superseded_rate"] = round(hyb_stats["false_active_count"] / sup_denom, 4)
     for idx, d in enumerate(details):
         d["vector_rag_ad"] = vec_stats["preds"][idx]["ad"]
         d["vector_rag_correct"] = vec_stats["preds"][idx]["ok"]
@@ -261,7 +280,6 @@ def run_benchmark(
         }
 
     n = len(questions) or 1
-    sup_denom = superseded_opps or 1
     inc_denom = incomplete_opps or 1
     relate_false_rate = round(relate_false_active / sup_denom, 4)
     rag_false_rate = round(rag_false_active / sup_denom, 4)

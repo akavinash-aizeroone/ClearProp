@@ -15,6 +15,7 @@ from still_in_force.engine import (
     trace_ad,
 )
 from still_in_force.eval.rag_baseline import BM25Retriever, answer_with_rag_baseline
+from still_in_force.ingest.parser import normalize_ad_number
 from still_in_force.relate_client import RelateClient
 
 _INFO_QUERY = (
@@ -157,6 +158,7 @@ def _handle_compare(args: argparse.Namespace, client: RelateClient) -> int:
         model=question.get("model"),
         part=question.get("part"),
         ad_number=question.get("ad_number"),
+        aircraft=question.get("aircraft"),
         installed_at=question.get("installed_at"),
         shipped_at=question.get("shipped_at"),
         serial_number=question.get("serial_number"),
@@ -197,7 +199,7 @@ def _handle_search(args: argparse.Namespace, client: RelateClient) -> int:
 
 def _handle_easa(args: argparse.Namespace, client: RelateClient) -> int:
     """Execute cross-authority EASA lookup by EngineModel or FAA AD number."""
-    ads = [args.ad_number.strip().upper()] if args.ad_number else None
+    ads = [normalize_ad_number(args.ad_number)] if args.ad_number and args.ad_number.strip() else None
     hits = cross_authority_easa(client, model=args.model, ad_numbers=ads)
     payload = {"model": args.model, "ad_number": args.ad_number, "easa_directives": hits, "disclaimer": SAFETY_DISCLAIMER}
     if args.json:

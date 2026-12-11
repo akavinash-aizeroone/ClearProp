@@ -321,7 +321,7 @@
         {
           "rel": "SUPERSEDES",
           "target_ad": "2010-18-02",
-          "evidence_clause": "The FAA amends \u00a7 39.13 by removing airworthiness directive (AD) 2010-18-02, Amendment 39-16415 (75 FR 52240, August 25, 2010), and adding the following new AD: 2011-23-01 Thielert Aircraft Engines GmbH: Amendment 39-16852;",
+          "evidence_clause": "The FAA amends \u00a7 39.13 by removing airworthiness directive (AD) 2010-18-02, Amendment 39-16415 (75 FR 52240, August 25, 2010), and adding the following new AD: 2011-23-01 Thielert Aircraft Engines GmbH: Amendment 39-16852; Docket No. FAA-2010-0683; Directorate Identifier 2010-NE-25-AD.",
           "source_url": "https://www.federalregister.gov/documents/2011/11/07/2011-28672/airworthiness-directives-thielert-aircraft-engines-gmbh-tae-reciprocating-engines"
         }
       ],
@@ -331,18 +331,25 @@
       "extracted_sbs": [],
       "sb_details": [],
       "extracted_parts": [
-        "K006001",
-        "K006002"
+        "02-7210-11001R13",
+        "05-7211-K006001",
+        "05-7211-K006002"
       ],
       "part_details": [
         {
-          "pn": "K006001",
+          "pn": "02-7210-11001R13",
           "condition_field": "serial_number",
           "cutoff_date": null,
           "source_url": "https://www.federalregister.gov/documents/2011/11/07/2011-28672/airworthiness-directives-thielert-aircraft-engines-gmbh-tae-reciprocating-engines"
         },
         {
-          "pn": "K006002",
+          "pn": "05-7211-K006001",
+          "condition_field": "serial_number",
+          "cutoff_date": null,
+          "source_url": "https://www.federalregister.gov/documents/2011/11/07/2011-28672/airworthiness-directives-thielert-aircraft-engines-gmbh-tae-reciprocating-engines"
+        },
+        {
+          "pn": "05-7211-K006002",
           "condition_field": "serial_number",
           "cutoff_date": null,
           "source_url": "https://www.federalregister.gov/documents/2011/11/07/2011-28672/airworthiness-directives-thielert-aircraft-engines-gmbh-tae-reciprocating-engines"
@@ -445,7 +452,7 @@
         {
           "rel": "SUPERSEDES",
           "target_ad": "2013-22-23",
-          "evidence_clause": "The FAA amends \u00a7 39.13 by removing Airworthiness Directive (AD) 2013-22-23, Amendment 39-17655 (78 FR 68357;",
+          "evidence_clause": "The FAA amends \u00a7 39.13 by removing Airworthiness Directive (AD) 2013-22-23, Amendment 39-17655 (78 FR 68357; November 14, 2013) and adding the following new AD: 2013-22-23 R1 AERMACCHI S.p.A.: Amendment 39-17881; Docket No. FAA-2013-0939; Directorate Identifier 2013-CE-043-AD.",
           "source_url": "https://www.federalregister.gov/documents/2014/07/11/2014-15528/airworthiness-directives-aermacchi-spa-airplanes"
         }
       ],
@@ -558,20 +565,41 @@
       "extracted_sbs": [],
       "sb_details": [],
       "extracted_parts": [
-        "K006001",
-        "K006002"
+        "02-7210-11001R11",
+        "02-7210-11001R11-AT",
+        "02-7210-11001R13",
+        "05-7211-K006001",
+        "05-7211-K006002"
       ],
       "part_details": [
         {
-          "pn": "K006001",
-          "condition_field": "installed_at",
-          "cutoff_date": "2014-10-13",
+          "pn": "02-7210-11001R11",
+          "condition_field": "serial_number",
+          "cutoff_date": null,
           "source_url": "https://www.federalregister.gov/documents/2015/01/29/2015-00991/airworthiness-directives-technify-motors-gmbh-type-certificate-previously-held-by-thielert-aircraft"
         },
         {
-          "pn": "K006002",
-          "condition_field": "installed_at",
-          "cutoff_date": "2014-10-13",
+          "pn": "02-7210-11001R11-AT",
+          "condition_field": "serial_number",
+          "cutoff_date": null,
+          "source_url": "https://www.federalregister.gov/documents/2015/01/29/2015-00991/airworthiness-directives-technify-motors-gmbh-type-certificate-previously-held-by-thielert-aircraft"
+        },
+        {
+          "pn": "02-7210-11001R13",
+          "condition_field": "serial_number",
+          "cutoff_date": null,
+          "source_url": "https://www.federalregister.gov/documents/2015/01/29/2015-00991/airworthiness-directives-technify-motors-gmbh-type-certificate-previously-held-by-thielert-aircraft"
+        },
+        {
+          "pn": "05-7211-K006001",
+          "condition_field": "serial_number",
+          "cutoff_date": null,
+          "source_url": "https://www.federalregister.gov/documents/2015/01/29/2015-00991/airworthiness-directives-technify-motors-gmbh-type-certificate-previously-held-by-thielert-aircraft"
+        },
+        {
+          "pn": "05-7211-K006002",
+          "condition_field": "serial_number",
+          "cutoff_date": null,
           "source_url": "https://www.federalregister.gov/documents/2015/01/29/2015-00991/airworthiness-directives-technify-motors-gmbh-type-certificate-previously-held-by-thielert-aircraft"
         }
       ],
@@ -846,8 +874,24 @@
           "source_url": "https://www.federalregister.gov/documents/1998/01/09/98-70/airworthiness-directives-precision-airmotive-corporation-carburetors"
         }
       ],
-      "extracted_parts": [],
-      "part_details": [],
+      "extracted_parts": [
+        "10-4115-1",
+        "10-4252-1"
+      ],
+      "part_details": [
+        {
+          "pn": "10-4115-1",
+          "condition_field": null,
+          "cutoff_date": null,
+          "source_url": "https://www.federalregister.gov/documents/1998/01/09/98-70/airworthiness-directives-precision-airmotive-corporation-carburetors"
+        },
+        {
+          "pn": "10-4252-1",
+          "condition_field": null,
+          "cutoff_date": null,
+          "source_url": "https://www.federalregister.gov/documents/1998/01/09/98-70/airworthiness-directives-precision-airmotive-corporation-carburetors"
+        }
+      ],
       "verified_correct": true,
       "notes": "Verified: AD number, effective_date, scope, models, and provenance pass.",
       "checks": {
@@ -939,7 +983,7 @@
         {
           "rel": "SUPERSEDES",
           "target_ad": "2010-23-09",
-          "evidence_clause": "The FAA amends \u00a7 39.13 by removing airworthiness directive (AD) 2010-23-09, Amendment 39-16498 (75 FR 68179, November 5, 2010), and adding the following new AD: 2011-18-19 Austro Engine GmbH: Amendment 39-16801;",
+          "evidence_clause": "The FAA amends \u00a7 39.13 by removing airworthiness directive (AD) 2010-23-09, Amendment 39-16498 (75 FR 68179, November 5, 2010), and adding the following new AD: 2011-18-19 Austro Engine GmbH: Amendment 39-16801; Docket No. FAA-2010-1055; Directorate Identifier 2010-NE-35-AD.",
           "source_url": "https://www.federalregister.gov/documents/2011/09/01/2011-22347/airworthiness-directives-austro-engine-gmbh-model-e4-diesel-piston-engines"
         }
       ],
@@ -1125,7 +1169,7 @@
         {
           "rel": "SUPERSEDES",
           "target_ad": "2010-06-12",
-          "evidence_clause": "The FAA amends \u00a7 39.13 by removing airworthiness directive (AD) 2010-06-12, Amendment 39-16236, (75 FR 12439, March 16, 2010), and adding the following new AD: 2010-06-12R1 Thielert Aircraft Engines GmbH: Amendment 39-16906 ;",
+          "evidence_clause": "The FAA amends \u00a7 39.13 by removing airworthiness directive (AD) 2010-06-12, Amendment 39-16236, (75 FR 12439, March 16, 2010), and adding the following new AD: 2010-06-12R1 Thielert Aircraft Engines GmbH: Amendment 39-16906 ; Docket No. FAA-2009-0948; Directorate Identifier 2009-NE-30-AD.",
           "source_url": "https://www.federalregister.gov/documents/2011/12/30/2011-33514/airworthiness-directives-thielert-aircraft-engines-gmbh-reciprocating-engines"
         }
       ],
@@ -1135,18 +1179,25 @@
       "extracted_sbs": [],
       "sb_details": [],
       "extracted_parts": [
-        "E000702",
-        "AMP-828904-1"
+        "05-7320-E000702",
+        "AMP-828904-1",
+        "02-7320-04100R3"
       ],
       "part_details": [
         {
-          "pn": "E000702",
+          "pn": "05-7320-E000702",
           "condition_field": null,
           "cutoff_date": null,
           "source_url": "https://www.federalregister.gov/documents/2011/12/30/2011-33514/airworthiness-directives-thielert-aircraft-engines-gmbh-reciprocating-engines"
         },
         {
           "pn": "AMP-828904-1",
+          "condition_field": null,
+          "cutoff_date": null,
+          "source_url": "https://www.federalregister.gov/documents/2011/12/30/2011-33514/airworthiness-directives-thielert-aircraft-engines-gmbh-reciprocating-engines"
+        },
+        {
+          "pn": "02-7320-04100R3",
           "condition_field": null,
           "cutoff_date": null,
           "source_url": "https://www.federalregister.gov/documents/2011/12/30/2011-33514/airworthiness-directives-thielert-aircraft-engines-gmbh-reciprocating-engines"
@@ -1248,19 +1299,19 @@
         {
           "rel": "SUPERSEDES",
           "target_ad": "1993-01-09",
-          "evidence_clause": "Since an unsafe condition has been identified that is likely to exist or develop on other propellers of this same type design, the FAA is superseding AD's 93-01-09, 93-09-04, and 93-12-01;",
+          "evidence_clause": "Since an unsafe condition has been identified that is likely to exist or develop on other propellers of this same type design, the FAA is superseding AD's 93-01-09, 93-09-04, and 93-12-01; and adopting a new AD which requires replacement of any remaining LT10282(B,K)-5.3R propeller blades with LT10282N(B,K)-5.3R improved ``N'' configuration propeller blades,",
           "source_url": "https://www.federalregister.gov/documents/1995/01/12/95-633/airworthiness-directives-hartzell-model-hc-b4-series-propellers-installed-on-mitsubishi-mu-2-series"
         },
         {
           "rel": "SUPERSEDES",
           "target_ad": "1993-09-04",
-          "evidence_clause": "Since an unsafe condition has been identified that is likely to exist or develop on other propellers of this same type design, the FAA is superseding AD's 93-01-09, 93-09-04, and 93-12-01;",
+          "evidence_clause": "Since an unsafe condition has been identified that is likely to exist or develop on other propellers of this same type design, the FAA is superseding AD's 93-01-09, 93-09-04, and 93-12-01; and adopting a new AD which requires replacement of any remaining LT10282(B,K)-5.3R propeller blades with LT10282N(B,K)-5.3R improved ``N'' configuration propeller blades,",
           "source_url": "https://www.federalregister.gov/documents/1995/01/12/95-633/airworthiness-directives-hartzell-model-hc-b4-series-propellers-installed-on-mitsubishi-mu-2-series"
         },
         {
           "rel": "SUPERSEDES",
           "target_ad": "1993-12-01",
-          "evidence_clause": "Since an unsafe condition has been identified that is likely to exist or develop on other propellers of this same type design, the FAA is superseding AD's 93-01-09, 93-09-04, and 93-12-01;",
+          "evidence_clause": "Since an unsafe condition has been identified that is likely to exist or develop on other propellers of this same type design, the FAA is superseding AD's 93-01-09, 93-09-04, and 93-12-01; and adopting a new AD which requires replacement of any remaining LT10282(B,K)-5.3R propeller blades with LT10282N(B,K)-5.3R improved ``N'' configuration propeller blades,",
           "source_url": "https://www.federalregister.gov/documents/1995/01/12/95-633/airworthiness-directives-hartzell-model-hc-b4-series-propellers-installed-on-mitsubishi-mu-2-series"
         }
       ],
@@ -1275,7 +1326,7 @@
       "sb_details": [
         {
           "sb_id": "Hartzell ASB A188",
-          "evidence_clause": "and Hartzell ASB No. A188 dated February 25, 1994, applicable to affected propellers installed on all Mitsubishi MU-2 series aircraft that describes new repair limits and procedures for shot peening the LT10282N(B,K)-5.3R blade surfaces for optimum service life when installed on Mitsubishi MU-2 series aircraft.",
+          "evidence_clause": "The FAA has reviewed and approved the technical contents of the following service documents: Hartzell Alert Service Bulletins (ASB's) No. A182A and A183A both dated March 11, 1994, that describe procedures for installation, inspection, and rework as required for an improved fatigue strength steel hub applicable to prop",
           "source_url": "https://www.federalregister.gov/documents/1995/01/12/95-633/airworthiness-directives-hartzell-model-hc-b4-series-propellers-installed-on-mitsubishi-mu-2-series"
         }
       ],
@@ -1507,7 +1558,7 @@
       "sb_details": [
         {
           "sb_id": "Lycoming MSB 667A",
-          "evidence_clause": "IO-540-A1A5, -AA1A5, -AA1B5, -AB1A5, -AE1A5, -AC1A5, -AF1A5, -B1B5, -AG1A5, -B1A5, -B1C5, -C1B5, -C1C5, -C2C, -C4B5, -C4B5D, -C4C5, -C4D5, -C4D5D, -D4A5, -D4B5, -D4C5, -E1A5, -E1B5, -E1C5, -G1A5, -G1B5, -G1C5, -G1D5, -G1E5, -G1F5, -J4A5, -K1A5, -K1A5D, -K1B5, -K1B5D, -K1C5, -K1D5, -K1E5, -K1E5D, -K1F5, -K1F5D, -K1G5, -",
+          "evidence_clause": "(c) Applicability This AD applies to Lycoming Engines Model O-235, -A, -AP, -B, -BP, -C, -C1, -C1A, -C1B, -C1C, -C2A, -C2B, -C2C, -E1, -E1B, -E2A, -E2B, -F1, -F1B, -F2A, -F2B, -G1, -G1B, O-235-G2A, O-235-G2B, O-235-H2C, O-235-J2A, O-235-J2B, O-235-K2A, O-235-K2B, -K2C, -L2A, -L2C, -M1, -M2C, -M3C, -N2A, -N2C, -P1, -P2A",
           "source_url": "https://www.federalregister.gov/documents/2026/08/28/2026-17584/airworthiness-directives-lycoming-engines"
         },
         {
@@ -2091,11 +2142,11 @@
       "extracted_sbs": [],
       "sb_details": [],
       "extracted_parts": [
-        "H0131"
+        "40-7520-H0131"
       ],
       "part_details": [
         {
-          "pn": "H0131",
+          "pn": "40-7520-H0131",
           "condition_field": "serial_number",
           "cutoff_date": null,
           "source_url": "https://www.federalregister.gov/documents/2020/12/14/2020-27312/airworthiness-directives-technify-motors-gmbh-type-certificate-previously-held-by-thielert-aircraft"
@@ -2217,7 +2268,7 @@
       "sb_details": [
         {
           "sb_id": "McCauley ASB 273C",
-          "evidence_clause": "(1) Models listed in table 2 of McCauley Alert Service Bulletin No. ASB273C, dated January 30, 2019 (McCauley ASB273C) with a serial number from 170061 through 180501, excluding the serial numbers listed in table 1 of McCauley ASB273C;",
+          "evidence_clause": "(1) Models listed in table 2 of McCauley Alert Service Bulletin No. ASB273C, dated January 30, 2019 (McCauley ASB273C) with a serial number from 170061 through 180501, excluding the serial numbers listed in table 1 of McCauley ASB273C; or (2) Models listed in table 2 of McCauley ASB273C, with any serial number, that ha",
           "source_url": "https://www.federalregister.gov/documents/2020/09/29/2020-21440/airworthiness-directives-mccauley-propeller-systems"
         }
       ],
@@ -2488,12 +2539,12 @@
       "sb_details": [
         {
           "sb_id": "Rotax SB 912-078",
-          "evidence_clause": "(1) Installed initially (on delivery) on engines having a serial number identified in paragraph 1.1) Applicability, Criterion A) Engine Serial number, of Rotax Service Bulletin (SB) SB-912-078/SB-914-059/SB-912 i-014, dated July 25, 2023 (published as a single document) (Rotax SB SB-912-078/SB-914-059/SB-912 i-014);",
+          "evidence_clause": "(1) Installed initially (on delivery) on engines having a serial number identified in paragraph 1.1) Applicability, Criterion A) Engine Serial number, of Rotax Service Bulletin (SB) SB-912-078/SB-914-059/SB-912 i-014, dated July 25, 2023 (published as a single document) (Rotax SB SB-912-078/SB-914-059/SB-912 i-014); or",
           "source_url": "https://www.federalregister.gov/documents/2023/09/05/2023-19162/airworthiness-directives-brp-rotax-gmbh-and-co-kg-formerly-brp-powertrain-gmbh-and-co-kg-and"
         },
         {
           "sb_id": "Rotax SB 912-078UL",
-          "evidence_clause": "or paragraph 1.1) Applicability, Criterion A) Engine Serial number, of Rotax SB SB-912-078UL/SB-914-059UL/SB-912 i-014iS, dated July 25, 2023 (published as a single document) (SB-912-078UL/SB-914-059UL/SB-912 i-014iS);",
+          "evidence_clause": "(1) Installed initially (on delivery) on engines having a serial number identified in paragraph 1.1) Applicability, Criterion A) Engine Serial number, of Rotax Service Bulletin (SB) SB-912-078/SB-914-059/SB-912 i-014, dated July 25, 2023 (published as a single document) (Rotax SB SB-912-078/SB-914-059/SB-912 i-014); or",
           "source_url": "https://www.federalregister.gov/documents/2023/09/05/2023-19162/airworthiness-directives-brp-rotax-gmbh-and-co-kg-formerly-brp-powertrain-gmbh-and-co-kg-and"
         }
       ],
@@ -2667,11 +2718,11 @@
       "extracted_sbs": [],
       "sb_details": [],
       "extracted_parts": [
-        "K000304"
+        "05-7211-K000304"
       ],
       "part_details": [
         {
-          "pn": "K000304",
+          "pn": "05-7211-K000304",
           "condition_field": null,
           "cutoff_date": null,
           "source_url": "https://www.federalregister.gov/documents/2008/11/04/E8-25892/airworthiness-directives-thielert-aircraft-engines-gmbh-tae-model-tae-125-02-99-reciprocating"

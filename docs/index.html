@@ -185,18 +185,26 @@
       border-radius: 18px;
       padding: 6px;
       display: grid;
-      grid-template-columns: 1.05fr 1.15fr 0.95fr 0.9fr 0.8fr 0.85fr auto;
-      align-items: center;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+      align-items: stretch;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04), 0 14px 36px rgba(0, 0, 0, 0.05);
       margin-bottom: 12px;
     }
+    .inspector-cta {
+      grid-row: 1 / 3;
+      grid-column: 5;
+      display: flex;
+      align-items: center;
+      padding-left: 6px;
+    }
     @media (max-width: 1020px) {
       .inspector-bar {
-        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-columns: 1fr 1fr;
         gap: 6px;
         padding: 10px;
       }
-      .inspector-cta { grid-column: 1 / -1; }
+      .inspector-cta { grid-row: auto; grid-column: 1 / -1; padding-left: 0; }
+      .inspector-cta button { width: 100%; }
     }
     @media (max-width: 600px) {
       .inspector-bar { grid-template-columns: 1fr; }
@@ -206,9 +214,10 @@
       border-right: 1px solid var(--rule);
       min-width: 0;
     }
-    .field-cell:last-of-type { border-right: none; }
+    .field-cell.top-row { border-bottom: 1px solid var(--rule); }
+    .field-cell.row-end { border-right: none; }
     @media (max-width: 1020px) {
-      .field-cell { border-right: none; background: var(--paper); border-radius: 10px; }
+      .field-cell, .field-cell.top-row { border-right: none; border-bottom: none; background: var(--paper); border-radius: 10px; }
     }
     .field-cell label {
       display: block;
@@ -417,7 +426,7 @@
     .verdict-hero.v-ACTIVE { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-ink); }
     .verdict-hero.v-INCOMPLETE { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-ink); }
     .verdict-hero.v-EXEMPT { background: var(--blue-bg); border-color: var(--blue-bd); color: var(--blue-ink); }
-    .verdict-hero.v-UNKNOWN { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-ink); }
+    .verdict-hero.v-UNKNOWN, .verdict-hero.v-SUPERSEDED { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-ink); }
 
     .verdict-top-row {
       display: flex;
@@ -787,30 +796,39 @@
     </div>
 
     <section class="inspector-bar" aria-label="Aircraft part query">
-      <div class="field-cell">
+      <div class="field-cell top-row">
         <label for="qAircraft">Aircraft Type</label>
         <input id="qAircraft" list="aircraftList" placeholder="Optional e.g. Diamond DA42">
         <datalist id="aircraftList"></datalist>
       </div>
-      <div class="field-cell">
+      <div class="field-cell top-row">
         <label for="qModel">Engine Model</label>
         <input id="qModel" list="modelList" placeholder="Any or Lycoming O-360">
         <datalist id="modelList"></datalist>
       </div>
-      <div class="field-cell">
+      <div class="field-cell top-row">
         <label for="qPart">Part Number</label>
         <input id="qPart" list="partList" placeholder="e.g. LW-13923">
         <datalist id="partList"></datalist>
       </div>
+      <div class="field-cell top-row row-end">
+        <label for="qAd">AD Number</label>
+        <input id="qAd" list="adList" placeholder="Optional e.g. 2024-21-02">
+        <datalist id="adList"></datalist>
+      </div>
       <div class="field-cell">
-        <label for="qDate">Ship / Install Date</label>
+        <label for="qShipDate">Ship Date</label>
+        <input id="qShipDate" placeholder="YYYY-MM-DD">
+      </div>
+      <div class="field-cell">
+        <label for="qDate">Install Date</label>
         <input id="qDate" placeholder="YYYY-MM-DD">
       </div>
       <div class="field-cell">
         <label for="qSerial">Serial Number</label>
         <input id="qSerial" placeholder="Optional">
       </div>
-      <div class="field-cell">
+      <div class="field-cell row-end">
         <label for="qAsOf">Check Date</label>
         <input id="qAsOf" value="2026-11-28">
       </div>
@@ -831,7 +849,7 @@
           </div>
         </div>
         <div class="slider-row">
-          <input type="range" id="asOfSlider" min="0" max="100" value="100" oninput="onAsOfSlider(this.value)">
+          <input type="range" id="asOfSlider" min="0" max="7999" step="1" value="7999" oninput="onAsOfSlider(this.value)">
           <span class="slider-date" id="sliderDateLabel">2026-11-28</span>
         </div>
       </div>
@@ -897,12 +915,12 @@
         <div class="bench-row">
           <div class="bench-head"><span>BM25 Sparse RAG</span><span>17/55 (30.9%)</span></div>
           <div class="bar-track"><div class="bar-fill" style="width:30.9%;"></div></div>
-          <div class="bench-sub">False-Active: 66.7% &middot; Unsafe Guess: 100.0%</div>
+          <div class="bench-sub">False-Active: 51.9% &middot; Unsafe Guess: 100.0%</div>
         </div>
         <div class="bench-row">
           <div class="bench-head"><span>Hybrid RRF (BM25 + TF-IDF)</span><span>15/55 (27.3%)</span></div>
           <div class="bar-track"><div class="bar-fill" style="width:27.3%;"></div></div>
-          <div class="bench-sub">False-Active: 68.2% &middot; Unsafe Guess: 100.0%</div>
+          <div class="bench-sub">False-Active: 55.6% &middot; Unsafe Guess: 100.0%</div>
         </div>
         <div class="bench-row">
           <div class="bench-head"><span>TF-IDF Cosine Vector RAG</span><span>14/55 (25.4%)</span></div>
@@ -939,6 +957,8 @@
     let lastWasmResult = null;
     const SLIDER_MIN_MS = Date.UTC(2005, 0, 1);
     const SLIDER_MAX_MS = Date.UTC(2026, 10, 28);
+    const SLIDER_MAX_DAYS = Math.round((SLIDER_MAX_MS - SLIDER_MIN_MS) / 86400000);
+    let wasmDebounceTimer = null;
 
     function formatHumanDate(iso) {
       if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
@@ -955,15 +975,39 @@
         .replace(/"/g, '&quot;');
     }
 
+    function safeUrl(u) {
+      const s = String(u || '').trim();
+      return /^https?:\/\//i.test(s) ? s : '#';
+    }
+
+    function normalizeAdNumber(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      const m = s.match(/\b(?:AD\s*)?((?:19\d{2}|20\d{2}|\d{2})-\d{2}-\d{2}(?:\s*R\d+)?)\b/i);
+      const token = (m ? m[1] : s).toUpperCase().replace(/\s+/g, '');
+      if (!token.includes('-')) return token;
+      const idx = token.indexOf('-');
+      const head = token.slice(0, idx);
+      const rest = token.slice(idx + 1);
+      if (head.length === 2 && /^\d{2}$/.test(head)) {
+        const prefix = parseInt(head, 10) >= 30 ? '19' : '20';
+        return `${prefix}${head}-${rest}`;
+      }
+      return token;
+    }
+
     function populatePickers(d) {
       const mList = document.getElementById('modelList');
       const pList = document.getElementById('partList');
       const aList = document.getElementById('aircraftList');
+      const adList = document.getElementById('adList');
       if (!mList || !pList || typeof document.createElement !== 'function') return;
       const models = new Set();
       const parts = new Set();
       const aircrafts = new Set();
+      const ads = new Set();
       for (const a of (d.ads || [])) {
+        if (a.in_corpus !== false && a.number) ads.add(a.number);
         (a.models || []).forEach(m => { if (m && !m.endsWith(' General')) models.add(m); });
         (a.parts || []).forEach(p => { if (p) parts.add(p); });
       }
@@ -973,6 +1017,7 @@
       mList.innerHTML = [...models].sort().map(m => `<option value="${esc(m)}">`).join('');
       pList.innerHTML = [...parts].sort().map(p => `<option value="${esc(p)}">`).join('');
       if (aList) aList.innerHTML = [...aircrafts].sort().map(a => `<option value="${esc(a)}">`).join('');
+      if (adList) adList.innerHTML = [...ads].sort().reverse().map(n => `<option value="${esc(n)}">`).join('');
     }
 
     function setSliderFromDate(iso) {
@@ -982,20 +1027,20 @@
       if (!sl || !isValidIsoDate(iso)) return;
       const [y, m, d] = iso.split('-').map(n => parseInt(n, 10));
       const ms = Date.UTC(y, m - 1, d);
-      const pct = Math.max(0, Math.min(100, Math.round(((ms - SLIDER_MIN_MS) / (SLIDER_MAX_MS - SLIDER_MIN_MS)) * 100)));
-      sl.value = String(pct);
+      const dayIdx = Math.max(0, Math.min(SLIDER_MAX_DAYS, Math.round((ms - SLIDER_MIN_MS) / 86400000)));
+      sl.max = String(SLIDER_MAX_DAYS);
+      sl.value = String(dayIdx);
     }
 
-    function onAsOfSlider(pctStr) {
-      const pct = Math.max(0, Math.min(100, parseFloat(pctStr || '100')));
-      const ms = SLIDER_MIN_MS + (pct / 100) * (SLIDER_MAX_MS - SLIDER_MIN_MS);
-      const dt = new Date(ms);
-      const iso = dt.toISOString().slice(0, 10);
+    function onAsOfSlider(dayStr) {
+      const dayIdx = Math.max(0, Math.min(SLIDER_MAX_DAYS, parseInt(dayStr || String(SLIDER_MAX_DAYS), 10)));
+      const ms = SLIDER_MIN_MS + dayIdx * 86400000;
+      const iso = new Date(ms).toISOString().slice(0, 10);
       const qAsOf = document.getElementById('qAsOf');
       const lbl = document.getElementById('sliderDateLabel');
       if (qAsOf) qAsOf.value = iso;
       if (lbl) lbl.textContent = iso;
-      runQuery();
+      runQuery({ debounceWasm: true });
     }
 
     function setAsOfDate(iso) {
@@ -1020,9 +1065,10 @@
             }
             runQuery();
           } else if (msg.type === 'result') {
+            if (msg.id !== wasmQuerySeq) return;
             lastWasmResult = msg;
             if (msg.fulltextResult) renderFulltextPanel(msg.fulltextResult);
-            if (msg.id === wasmQuerySeq) renderWasmAugment(msg);
+            renderWasmAugment(msg);
           } else if (msg.type === 'error') {
             const wb = document.getElementById('wasmBadge');
             if (wb) wb.textContent = 'WASM Fallback';
@@ -1059,16 +1105,22 @@
       const ac = document.getElementById('qAircraft');
       const m = document.getElementById('qModel');
       const p = document.getElementById('qPart');
+      const adEl = document.getElementById('qAd');
+      const sd = document.getElementById('qShipDate');
       const d = document.getElementById('qDate');
       const s = document.getElementById('qSerial');
       const a = document.getElementById('qAsOf');
       if (ac) ac.value = '';
-      if (name === 'superseded') { m.value = ''; p.value = 'LW-13923'; d.value = '2018-06-01'; if (s) s.value = ''; a.value = '2026-11-28'; }
+      if (adEl) adEl.value = '';
+      if (sd) sd.value = '';
+      if (d) d.value = '';
+      if (s) s.value = '';
+      if (name === 'superseded') { m.value = ''; p.value = 'LW-13923'; if (sd) sd.value = '2018-06-01'; else d.value = '2018-06-01'; a.value = '2026-11-28'; }
       else if (name === 'aircraft') { if (ac) ac.value = 'Diamond DA42'; m.value = ''; p.value = ''; d.value = '2025-01-01'; if (s) s.value = '12345'; a.value = '2026-11-28'; }
-      else if (name === 'incomplete') { m.value = ''; p.value = 'LW-13923'; d.value = ''; if (s) s.value = ''; a.value = '2026-11-28'; }
-      else if (name === 'exempt') { m.value = ''; p.value = 'LW-13923'; d.value = '2005-01-01'; if (s) s.value = ''; a.value = '2026-11-28'; }
-      else if (name === 'unknown') { m.value = 'Pratt & Whitney PT6A-114A'; p.value = ''; d.value = ''; if (s) s.value = ''; a.value = '2026-11-28'; }
-      else if (name === 'serial') { m.value = ''; p.value = 'A1754001-23'; d.value = ''; if (s) s.value = ''; a.value = '2026-11-28'; }
+      else if (name === 'incomplete') { m.value = ''; p.value = 'LW-13923'; a.value = '2026-11-28'; }
+      else if (name === 'exempt') { m.value = ''; p.value = 'LW-13923'; if (sd) sd.value = '2005-01-01'; else d.value = '2005-01-01'; a.value = '2026-11-28'; }
+      else if (name === 'unknown') { m.value = 'Pratt & Whitney PT6A-114A'; p.value = ''; a.value = '2026-11-28'; }
+      else if (name === 'serial') { m.value = ''; p.value = 'A1754001-23'; a.value = '2026-11-28'; }
 
       setSliderFromDate(a.value || '2026-11-28');
       const btns = document.querySelectorAll ? document.querySelectorAll('#scenarioButtons button') : [];
@@ -1126,8 +1178,9 @@
       }).join('');
     }
 
-    function isSupersededAsOf(adNumber, asOf, supBy, adIndex) {
+    function getSupersedingAdsAsOf(adNumber, asOf, supBy, adIndex) {
       const visited = new Set();
+      const activeSuperseding = [];
       let frontier = [adNumber];
       for (let hop = 0; hop < 6 && frontier.length > 0; hop++) {
         const next = [];
@@ -1136,13 +1189,19 @@
             if (visited.has(newerId)) continue;
             visited.add(newerId);
             const nad = adIndex[newerId];
-            if (nad && nad.effective <= asOf) return true;
+            // Only traverse edges whose intermediate ADs are already effective on or before asOf
+            if (!nad || nad.effective > asOf) continue;
+            activeSuperseding.push(newerId);
             next.push(newerId);
           }
         }
         frontier = next;
       }
-      return false;
+      return activeSuperseding;
+    }
+
+    function isSupersededAsOf(adNumber, asOf, supBy, adIndex) {
+      return getSupersedingAdsAsOf(adNumber, asOf, supBy, adIndex).length > 0;
     }
 
     function isValidIsoDate(s) {
@@ -1203,17 +1262,28 @@
     function serialInNumericRanges(serialNumber, serialRange) {
       if (!serialRange) return null;
       const sc = (serialNumber || '').trim();
+      const cleaned = serialRange.replace(/\b(?:serial\s+numbers?|S\/Ns?|No\.?s?|inclusive|and\s+(?!up\b|higher\b)|or)\b/gi, ' ');
+      const chunks = cleaned.split(/[;,]/).map(c => c.replace(/^[\s,;]+|[\s,;]+$/g, '')).filter(Boolean);
+      if (!chunks.length) return null;
+      if (chunks.some(c => c.toUpperCase() === sc.toUpperCase())) return true;
       if (!/^\d+$/.test(sc)) return null;
       const sval = parseInt(sc, 10);
-      const cleaned = serialRange.replace(/\b(?:serial\s+numbers?|S\/Ns?|No\.?s?|and)\b/gi, ' ');
-      const chunks = cleaned.split(/[;,]/).map(c => c.trim()).filter(Boolean);
-      if (!chunks.length) return null;
       const intervals = [];
       for (const chunk of chunks) {
-        const rm = chunk.match(/^(\d+)\s*(?:through|thru|to|-)\s*(\d+)$/i);
+        const um = chunk.match(/^(\d+)\s+and\s+(?:up|higher)$/i);
+        if (um) {
+          intervals.push([parseInt(um[1], 10), Number.MAX_SAFE_INTEGER]);
+          continue;
+        }
+        const rm = chunk.match(/^(\d+)\s*(through|thru|to|-)\s*(\d+)$/i);
         if (rm) {
-          const lo = parseInt(rm[1], 10), hi = parseInt(rm[2], 10);
-          intervals.push([Math.min(lo, hi), Math.max(lo, hi)]);
+          const loStr = rm[1], sep = rm[2], hiStr = rm[3];
+          const lo = parseInt(loStr, 10), hi = parseInt(hiStr, 10);
+          if (sep === '-' && (lo > hi || (loStr.length >= 4 && hiStr.length <= 2 && hiStr.startsWith('0')))) {
+            return null;
+          }
+          if (lo > hi) return null;
+          intervals.push([lo, hi]);
           continue;
         }
         if (/^\d+$/.test(chunk)) {
@@ -1226,7 +1296,7 @@
       return intervals.some(([lo, hi]) => sval >= lo && sval <= hi);
     }
 
-    function evalRuleCondition(r, condDate, serialNumber) {
+    function evalRuleCondition(r, installedAt, shippedAt, serialNumber) {
       if (!r.condition_field) {
         return { verdict: 'ACTIVE', reason: 'Applies directly with no missing date or serial requirements.' };
       }
@@ -1247,56 +1317,76 @@
         }
         return { verdict: 'ACTIVE', reason: `Serial ${serialNumber} supplied — verify against range${r.serial_range ? ' (' + r.serial_range + ')' : ''} and complete the required check.` };
       }
-      if (!condDate) {
+      if (r.condition_field === 'installed_at') {
+        if (!installedAt) {
+          return {
+            verdict: 'INCOMPLETE',
+            reason: `Enter an install date for P/N ${r.pn} (${r.cutoff_date ? 'cutoff ' + r.cutoff_date : 'required date'}) to resolve applicability.`
+          };
+        }
+        if (r.cutoff_date) {
+          if (r.comparator === '>=' && installedAt < r.cutoff_date) {
+            return { verdict: 'EXEMPT', reason: `Not affected: installed ${installedAt}, before cutoff ${r.cutoff_date}.` };
+          }
+          if (r.comparator === '<' && installedAt >= r.cutoff_date) {
+            return { verdict: 'EXEMPT', reason: `Not affected: installed ${installedAt}, on or after safe cutoff ${r.cutoff_date}.` };
+          }
+          return { verdict: 'ACTIVE', reason: `Applies: install date ${installedAt} falls inside affected window (cutoff ${r.cutoff_date}).` };
+        }
+        return { verdict: 'ACTIVE', reason: `Applies: install date ${installedAt} triggers AD applicability.` };
+      }
+      if (!shippedAt) {
         const detail = r.ship_date_start || r.ship_date_end
           ? `affected ship dates ${r.ship_date_start || '..'} to ${r.ship_date_end || '..'}`
           : (r.cutoff_date ? `cutoff ${r.cutoff_date}` : 'required date');
         return {
           verdict: 'INCOMPLETE',
-          reason: `Enter a ${r.condition_field === 'shipped_at' ? 'ship date' : 'install date'} for P/N ${r.pn} (${detail}) to resolve applicability.`
+          reason: `Enter a ship date for P/N ${r.pn} (${detail}) to resolve applicability.`
         };
       }
-      if (r.condition_field === 'installed_at' && r.cutoff_date) {
-        if (r.comparator === '>=' && condDate < r.cutoff_date) {
-          return { verdict: 'EXEMPT', reason: `Not affected: installed ${condDate}, before cutoff ${r.cutoff_date}.` };
-        }
-        if (r.comparator === '<' && condDate >= r.cutoff_date) {
-          return { verdict: 'EXEMPT', reason: `Not affected: installed ${condDate}, on or after safe cutoff ${r.cutoff_date}.` };
-        }
-        return { verdict: 'ACTIVE', reason: `Applies: install date ${condDate} falls inside affected window (cutoff ${r.cutoff_date}).` };
+      if (r.ship_date_start && shippedAt < r.ship_date_start) {
+        return { verdict: 'EXEMPT', reason: `Not affected: ship date ${shippedAt} is before affected start ${r.ship_date_start}.` };
       }
-      if (r.ship_date_start && condDate < r.ship_date_start) {
-        return { verdict: 'EXEMPT', reason: `Not affected: date ${condDate} is before affected start ${r.ship_date_start}.` };
+      if (r.ship_date_end && shippedAt > r.ship_date_end) {
+        return { verdict: 'EXEMPT', reason: `Not affected: ship date ${shippedAt} is after affected end ${r.ship_date_end}.` };
       }
-      if (r.ship_date_end && condDate > r.ship_date_end) {
-        return { verdict: 'EXEMPT', reason: `Not affected: date ${condDate} is after affected end ${r.ship_date_end}.` };
-      }
-      return { verdict: 'ACTIVE', reason: `Applies: date ${condDate} falls inside affected window (${r.ship_date_start || '*'} to ${r.ship_date_end || '*'}).` };
+      return { verdict: 'ACTIVE', reason: `Applies: ship date ${shippedAt} falls inside affected window (${r.ship_date_start || '*'} to ${r.ship_date_end || '*'}).` };
     }
 
-    function evaluateGraphSeed(model, part, condDate, asOf, serialNumber, aircraft) {
+    function evaluateGraphSeed(model, part, condDate, asOf, serialNumber, aircraft, adNumber, shippedAt) {
+      if (shippedAt === undefined) shippedAt = condDate;
+      const installedAt = (condDate || '').trim();
+      shippedAt = (shippedAt || '').trim();
       aircraft = (aircraft || '').trim();
+      adNumber = normalizeAdNumber(adNumber || '');
       let resolvedEngines = [];
+      let resolvedModels = [];
       if (aircraft && !(model || '').trim()) {
         resolvedEngines = resolveAircraftSeed(aircraft);
         if (!resolvedEngines.length) {
-          return { verdict: 'UNKNOWN', resolvedEngines: [], findings: [{ ad: null, reason: `Aircraft '${aircraft}' is outside this piston airframe-to-engine registry.` }] };
+          return { verdict: 'UNKNOWN', resolvedEngines: [], findings: [{ ad: null, verdict: 'UNKNOWN', reason: `Aircraft '${aircraft}' is outside this piston airframe-to-engine registry.` }] };
         }
-        model = resolvedEngines[0].engine_model;
+        resolvedModels = [...new Set(resolvedEngines.map(r => normalizeModelQuery(r.engine_model)).filter(Boolean))];
+        model = resolvedModels[0];
+      } else {
+        const nm = normalizeModelQuery(model);
+        if (nm) resolvedModels = [nm];
+        model = nm;
       }
-      model = normalizeModelQuery(model);
       part = (part || '').trim();
       serialNumber = (serialNumber || '').trim();
-      condDate = (condDate || '').trim();
       asOf = (asOf || '2026-11-28').trim();
       if (!isValidIsoDate(asOf)) {
-        return { verdict: 'UNKNOWN', resolvedEngines, findings: [{ ad: null, reason: `Invalid check date '${asOf}'. Use YYYY-MM-DD format.` }] };
+        return { verdict: 'UNKNOWN', resolvedEngines, findings: [{ ad: null, verdict: 'UNKNOWN', reason: `Invalid check date '${asOf}'. Use YYYY-MM-DD format.` }] };
       }
-      if (condDate && !isValidIsoDate(condDate)) {
-        return { verdict: 'INCOMPLETE', resolvedEngines, findings: [{ ad: null, reason: `Invalid manufacture/ship date '${condDate}'. Use YYYY-MM-DD format.` }] };
+      if (installedAt && !isValidIsoDate(installedAt)) {
+        return { verdict: 'INCOMPLETE', resolvedEngines, findings: [{ ad: null, verdict: 'INCOMPLETE', reason: `Invalid install date '${installedAt}'. Use YYYY-MM-DD format.` }] };
       }
-      if (!model && !part) {
-        return { verdict: 'UNKNOWN', resolvedEngines, findings: [{ ad: null, reason: 'Provide an Engine Model or Part Number to evaluate.' }] };
+      if (shippedAt && !isValidIsoDate(shippedAt)) {
+        return { verdict: 'INCOMPLETE', resolvedEngines, findings: [{ ad: null, verdict: 'INCOMPLETE', reason: `Invalid ship date '${shippedAt}'. Use YYYY-MM-DD format.` }] };
+      }
+      if (!model && !part && !adNumber) {
+        return { verdict: 'UNKNOWN', resolvedEngines, findings: [{ ad: null, verdict: 'UNKNOWN', reason: 'Provide an Engine Model or Part Number to evaluate.' }] };
       }
 
       const { supBy, supOf } = buildSupersessionMaps();
@@ -1306,63 +1396,145 @@
 
       for (const a of (SEED.ads || [])) {
         adIndex[a.number] = a;
-        (a.models || []).forEach(mm => inCorpusModels.add(mm));
-        (a.parts || []).forEach(pp => inCorpusParts.add(pp.toUpperCase()));
+        if (a.in_corpus !== false) {
+          (a.models || []).forEach(mm => inCorpusModels.add(mm));
+          (a.parts || []).forEach(pp => inCorpusParts.add(pp.toUpperCase()));
+        }
       }
       for (const r of (SEED.part_rules || [])) {
         if (r.pn) inCorpusParts.add(r.pn.toUpperCase());
       }
 
-      if (model && ![...inCorpusModels].some(mm => modelMatches(mm, model))) {
-        return { verdict: 'UNKNOWN', resolvedEngines, findings: [{ ad: null, reason: `Engine '${model}' is outside this FAA piston-engine dataset. Verify official FAA DRS records.` }] };
-      }
-      if (part && !inCorpusParts.has(part.toUpperCase())) {
-        return { verdict: 'UNKNOWN', resolvedEngines, findings: [{ ad: null, reason: `Part P/N '${part}' is outside this FAA piston-engine dataset. Verify official FAA DRS records.` }] };
-      }
-
-      const active = (SEED.ads || []).filter(ad => {
-        if (ad.in_corpus === false || ad.effective > asOf) return false;
-        if (isSupersededAsOf(ad.number, asOf, supBy, adIndex)) return false;
-        if (model && !(ad.models || []).some(mm => modelMatches(mm, model))) return false;
-        if (part && !(ad.parts || []).map(x => x.toUpperCase()).includes(part.toUpperCase())) return false;
-        return true;
-      });
-
-      if (!active.length) {
-        return { verdict: 'EXEMPT', resolvedEngines, findings: [{ ad: null, reason: `All matching FAA directives for these inputs are rescinded or not yet effective as of ${formatHumanDate(asOf)}.` }] };
-      }
-
-      const findings = [];
-      let hasActive = false, hasIncomplete = false;
-      for (const ad of active) {
-        const rules = (SEED.part_rules || []).filter(r => r.ad_number === ad.number && (!part || (r.pn || '').toUpperCase() === part.toUpperCase()));
-        let verdict = 'ACTIVE', reason = `Current active FAA directive as of ${formatHumanDate(asOf)}.`;
-        if (rules.length) {
-          const outcomes = rules.map(r => evalRuleCondition(r, condDate, serialNumber));
-          const inc = outcomes.find(o => o.verdict === 'INCOMPLETE');
-          const act = outcomes.find(o => o.verdict === 'ACTIVE');
-          const chosen = inc || act || outcomes[0];
-          verdict = chosen.verdict;
-          reason = chosen.reason;
-          if (verdict === 'INCOMPLETE') hasIncomplete = true;
-          else if (verdict === 'ACTIVE') hasActive = true;
-        } else if ((ad.missing_field_hint === 'serial_number' && !serialNumber) || (ad.missing_field_hint && ad.missing_field_hint !== 'serial_number' && !condDate)) {
-          verdict = 'INCOMPLETE';
-          hasIncomplete = true;
-          reason = `Enter ${ad.missing_field_hint} above: FAA Directive #${ad.number} requires this fact before clearing applicability.`;
-        } else {
-          hasActive = true;
+      function evaluateForSingleModel(targetModel) {
+        if (adNumber) {
+          const ad = adIndex[adNumber];
+          if (!ad) {
+            return { verdict: 'UNKNOWN', resolvedModel: targetModel, resolvedEngines, findings: [{ ad: null, verdict: 'UNKNOWN', reason: `AD ${adNumber} is absent from the pinned FAA piston-engine corpus.` }] };
+          }
+          if (targetModel && ![...inCorpusModels].some(mm => modelMatches(mm, targetModel))) {
+            return { verdict: 'UNKNOWN', resolvedModel: targetModel, resolvedEngines, findings: [{ ad: null, verdict: 'UNKNOWN', reason: `Engine '${targetModel}' is outside this FAA piston-engine dataset.` }] };
+          }
+          if (part && !inCorpusParts.has(part.toUpperCase())) {
+            return { verdict: 'UNKNOWN', resolvedModel: targetModel, resolvedEngines, findings: [{ ad: null, verdict: 'UNKNOWN', reason: `Part P/N '${part}' is outside this FAA piston-engine dataset.` }] };
+          }
+          const supList = getSupersedingAdsAsOf(adNumber, asOf, supBy, adIndex);
+          if (supList.length) {
+            return {
+              verdict: 'SUPERSEDED',
+              resolvedModel: targetModel,
+              resolvedEngines,
+              findings: [{ ad, verdict: 'SUPERSEDED', reason: `AD ${adNumber} is superseded/rescinded as of ${formatHumanDate(asOf)} by ${supList.join(', ')}.`, provenance: supList.map(x => `SUPERSEDED BY ${x}`) }],
+            };
+          }
+          if (ad.in_corpus === false) {
+            return { verdict: 'UNKNOWN', resolvedModel: targetModel, resolvedEngines, findings: [{ ad, verdict: 'UNKNOWN', reason: `AD ${adNumber} is only a referenced legacy stub outside the pinned FAA corpus.` }] };
+          }
+          if (ad.effective > asOf) {
+            return { verdict: 'EXEMPT', resolvedModel: targetModel, resolvedEngines, findings: [{ ad, verdict: 'EXEMPT', reason: `AD ${adNumber} is not yet effective as of ${formatHumanDate(asOf)} (effective ${formatHumanDate(ad.effective)}).`, provenance: supOf[ad.number] || [] }] };
+          }
+          if (targetModel && !(ad.models || []).some(mm => modelMatches(mm, targetModel))) {
+            return { verdict: 'EXEMPT', resolvedModel: targetModel, resolvedEngines, findings: [{ ad, verdict: 'EXEMPT', reason: `AD ${adNumber} does not apply to engine model '${targetModel}'.`, provenance: supOf[ad.number] || [] }] };
+          }
+          if (part && !(ad.parts || []).map(x => x.toUpperCase()).includes(part.toUpperCase())) {
+            return { verdict: 'EXEMPT', resolvedModel: targetModel, resolvedEngines, findings: [{ ad, verdict: 'EXEMPT', reason: `AD ${adNumber} does not call out part P/N '${part}'.`, provenance: supOf[ad.number] || [] }] };
+          }
+          const rules = (SEED.part_rules || []).filter(r => r.ad_number === ad.number && (!part || (r.pn || '').toUpperCase() === part.toUpperCase()));
+          let verdict = 'ACTIVE', reason = `AD ${adNumber} is in force as of ${formatHumanDate(asOf)}.`;
+          if (rules.length) {
+            const outcomes = rules.map(r => evalRuleCondition(r, installedAt, shippedAt, serialNumber));
+            const chosen = outcomes.find(o => o.verdict === 'INCOMPLETE') || outcomes.find(o => o.verdict === 'ACTIVE') || outcomes[0];
+            verdict = chosen.verdict;
+            reason = chosen.reason;
+          } else if (
+            (ad.missing_field_hint === 'serial_number' && !serialNumber) ||
+            (ad.missing_field_hint === 'installed_at' && !installedAt) ||
+            (ad.missing_field_hint === 'shipped_at' && !shippedAt)
+          ) {
+            verdict = 'INCOMPLETE';
+            reason = `Enter ${ad.missing_field_hint} above: FAA Directive #${ad.number} requires this fact before clearing applicability.`;
+          }
+          return { verdict, resolvedModel: targetModel, resolvedEngines, findings: [{ ad, verdict, reason, provenance: supOf[ad.number] || [] }] };
         }
-        findings.push({ ad, verdict, reason, provenance: supOf[ad.number] || [] });
+
+        if (targetModel && ![...inCorpusModels].some(mm => modelMatches(mm, targetModel))) {
+          return { verdict: 'UNKNOWN', resolvedModel: targetModel, resolvedEngines, findings: [{ ad: null, verdict: 'UNKNOWN', reason: `Engine '${targetModel}' is outside this FAA piston-engine dataset. Verify official FAA DRS records.` }] };
+        }
+        if (part && !inCorpusParts.has(part.toUpperCase())) {
+          return { verdict: 'UNKNOWN', resolvedModel: targetModel, resolvedEngines, findings: [{ ad: null, verdict: 'UNKNOWN', reason: `Part P/N '${part}' is outside this FAA piston-engine dataset. Verify official FAA DRS records.` }] };
+        }
+
+        const active = (SEED.ads || []).filter(ad => {
+          if (ad.in_corpus === false || ad.effective > asOf) return false;
+          if (isSupersededAsOf(ad.number, asOf, supBy, adIndex)) return false;
+          if (targetModel && !(ad.models || []).some(mm => modelMatches(mm, targetModel))) return false;
+          if (part && !(ad.parts || []).map(x => x.toUpperCase()).includes(part.toUpperCase())) return false;
+          return true;
+        });
+
+        if (!active.length) {
+          return { verdict: 'EXEMPT', resolvedModel: targetModel, resolvedEngines, findings: [{ ad: null, verdict: 'EXEMPT', reason: `All matching FAA directives for these inputs are rescinded or not yet effective as of ${formatHumanDate(asOf)}.` }] };
+        }
+
+        const findings = [];
+        let hasActive = false, hasIncomplete = false;
+        for (const ad of active) {
+          const rules = (SEED.part_rules || []).filter(r => r.ad_number === ad.number && (!part || (r.pn || '').toUpperCase() === part.toUpperCase()));
+          let verdict = 'ACTIVE', reason = `Current active FAA directive as of ${formatHumanDate(asOf)}.`;
+          if (rules.length) {
+            const outcomes = rules.map(r => evalRuleCondition(r, installedAt, shippedAt, serialNumber));
+            const inc = outcomes.find(o => o.verdict === 'INCOMPLETE');
+            const act = outcomes.find(o => o.verdict === 'ACTIVE');
+            const chosen = inc || act || outcomes[0];
+            verdict = chosen.verdict;
+            reason = chosen.reason;
+            if (verdict === 'INCOMPLETE') hasIncomplete = true;
+            else if (verdict === 'ACTIVE') hasActive = true;
+          } else if (
+            (ad.missing_field_hint === 'serial_number' && !serialNumber) ||
+            (ad.missing_field_hint === 'installed_at' && !installedAt) ||
+            (ad.missing_field_hint === 'shipped_at' && !shippedAt)
+          ) {
+            verdict = 'INCOMPLETE';
+            hasIncomplete = true;
+            reason = `Enter ${ad.missing_field_hint} above: FAA Directive #${ad.number} requires this fact before clearing applicability.`;
+          } else {
+            hasActive = true;
+          }
+          findings.push({ ad, verdict, reason, provenance: supOf[ad.number] || [] });
+        }
+        const overall = hasActive ? 'ACTIVE' : (hasIncomplete ? 'INCOMPLETE' : 'EXEMPT');
+        return { verdict: overall, resolvedModel: targetModel, resolvedEngines, findings };
       }
-      const overall = hasActive ? 'ACTIVE' : (hasIncomplete ? 'INCOMPLETE' : 'EXEMPT');
-      return { verdict: overall, resolvedModel: model, resolvedEngines, findings };
+
+      if (resolvedModels.length > 1) {
+        const subReports = resolvedModels.map(mName => evaluateForSingleModel(mName));
+        const nonUnknown = subReports.filter(sr => sr.verdict !== 'UNKNOWN');
+        const chosen = nonUnknown.length ? nonUnknown : subReports;
+        const rank = { ACTIVE: 4, INCOMPLETE: 3, SUPERSEDED: 2, EXEMPT: 1, UNKNOWN: 0 };
+        const mergedByAd = new Map();
+        const anon = [];
+        for (const sr of chosen) {
+          for (const f of sr.findings) {
+            if (!f.ad) { anon.push(f); continue; }
+            const prev = mergedByAd.get(f.ad.number);
+            if (!prev || (rank[f.verdict] || 0) > (rank[prev.verdict] || 0)) {
+              mergedByAd.set(f.ad.number, f);
+            }
+          }
+        }
+        const findings = mergedByAd.size ? [...mergedByAd.values()] : anon;
+        const verdicts = new Set(findings.map(f => f.verdict));
+        const overall = verdicts.has('ACTIVE') ? 'ACTIVE' : (verdicts.has('INCOMPLETE') ? 'INCOMPLETE' : (verdicts.has('SUPERSEDED') ? 'SUPERSEDED' : (verdicts.has('EXEMPT') ? 'EXEMPT' : 'UNKNOWN')));
+        return { verdict: overall, resolvedModel: resolvedModels.join(' | '), resolvedEngines, findings };
+      }
+      return evaluateForSingleModel(model);
     }
 
     function plainVerdictSummary(verdict) {
       if (verdict === 'ACTIVE') return { title: 'Current FAA Directive Applies', sub: 'Review when action is required and open the official Federal Register notice below.' };
-      if (verdict === 'INCOMPLETE') return { title: 'More Facts Required', sub: 'A manufacture date or serial number is missing — this checker refuses to guess safe.' };
-      if (verdict === 'EXEMPT') return { title: 'Not Affected by Current Directive', sub: 'Your manufacture or installation date falls outside the rule’s affected window.' };
+      if (verdict === 'INCOMPLETE') return { title: 'More Facts Required', sub: 'A manufacture date, install date, or serial number is missing — this checker refuses to guess safe.' };
+      if (verdict === 'EXEMPT') return { title: 'Not Affected by Current Directive', sub: 'Your manufacture, installation, or serial data falls outside the rule’s affected window.' };
+      if (verdict === 'SUPERSEDED') return { title: 'Directive Replaced / Superseded', sub: 'This older directive has been replaced or rescinded by a newer FAA rule as of the selected check date.' };
       return { title: 'Outside These Records', sub: 'This engine or part is not in our piston-engine records — check official FAA DRS directly.' };
     }
 
@@ -1378,34 +1550,46 @@
     }
 
     function renderProvenanceSvg(res, model, part, aircraft) {
-      const top = (res.findings || []).find(f => f.ad);
+      const rank = { ACTIVE: 4, INCOMPLETE: 3, SUPERSEDED: 2, EXEMPT: 1, UNKNOWN: 0 };
+      const top = [...(res.findings || [])]
+        .filter(f => f.ad)
+        .sort((a, b) => (rank[b.verdict] || 0) - (rank[a.verdict] || 0))[0];
       if (!top) {
+        const emptyPal = res.verdict === 'EXEMPT'
+          ? { fill: '#E8F2F8', stroke: '#C2DBE9', ink: '#0F4C75', msg: 'Outside affected window / exempted' }
+          : (res.verdict === 'INCOMPLETE'
+            ? { fill: '#FBF4DE', stroke: '#E6CD8B', ink: '#734B00', msg: 'Missing prerequisite fact at check date' }
+            : { fill: '#FDECEE', stroke: '#F0C2C4', ink: '#8E2321', msg: 'No active binding AD at check date' });
         return `
           <div class="graph-box">
             <div class="graph-box-head"><span class="kicker">Provenance Subgraph</span><span style="font-size:11.5px;color:var(--muted);">Refusal boundary &mdash; zero active nodes</span></div>
             <svg viewBox="0 0 700 100" width="700" height="100" preserveAspectRatio="xMidYMid meet" role="img" aria-label="No active nodes" style="width:100%;height:auto;display:block;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;">
-              <rect x="16" y="22" width="230" height="54" rx="10" fill="#FDECEE" stroke="#F0C2C4" stroke-width="1.4"/>
-              <text x="131" y="43" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#8E2321" font-weight="700">QUERY SCOPE</text>
-              <text x="131" y="63" text-anchor="middle" font-size="12" font-weight="600" fill="#8E2321">${esc(truncLabel(aircraft || model || part || 'Empty', 26))}</text>
+              <rect x="16" y="22" width="230" height="54" rx="10" fill="${emptyPal.fill}" stroke="${emptyPal.stroke}" stroke-width="1.4"/>
+              <text x="131" y="43" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="${emptyPal.ink}" font-weight="700">QUERY SCOPE</text>
+              <text x="131" y="63" text-anchor="middle" font-size="12" font-weight="600" fill="${emptyPal.ink}">${esc(truncLabel(aircraft || model || part || 'Empty', 26))}</text>
               <line x1="246" y1="49" x2="414" y2="49" stroke="#C8C4B8" stroke-width="1.8" stroke-dasharray="5 4"/>
               <rect x="278" y="37" width="104" height="22" rx="6" fill="#F7F6F2" stroke="#E3E1DA"/>
               <text x="330" y="52" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#525A65" font-weight="600">NO BINDING AD</text>
               <rect x="414" y="22" width="270" height="54" rx="10" fill="#FFFFFF" stroke="#E3E1DA" stroke-width="1.4"/>
-              <text x="549" y="43" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#002B43" font-weight="700">${esc(res.verdict)}</text>
-              <text x="549" y="63" text-anchor="middle" font-size="12" fill="#525A65">No active binding AD at check date</text>
+              <text x="549" y="43" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="${emptyPal.ink}" font-weight="700">${esc(res.verdict)}</text>
+              <text x="549" y="63" text-anchor="middle" font-size="12" fill="#525A65">${esc(emptyPal.msg)}</text>
             </svg>
           </div>
         `;
       }
 
       const ad = top.ad;
+      const nodeVerdict = top.verdict || res.verdict;
       const oldNum = (top.provenance && top.provenance.length)
-        ? top.provenance[0].replace(/^(SUPERSEDES|RESCINDS|AMENDS)\s+/, '')
+        ? top.provenance[0].replace(/^(SUPERSEDES|RESCINDS|AMENDS|SUPERSEDED BY)\s+/, '')
         : null;
-      const sb = (ad.service_bulletins && ad.service_bulletins[0]) || 'Mandated SB';
-      const targetPart = part || (ad.parts && ad.parts[0]) || 'Engine Scope';
+      const matchingRule = (SEED.part_rules || []).find(
+        r => r.ad_number === ad.number && (!part || (r.pn || '').toUpperCase() === part.toUpperCase())
+      );
+      const sb = (matchingRule && matchingRule.sb_id) || (ad.service_bulletins && ad.service_bulletins[0]) || null;
+      const targetPart = part || (matchingRule && matchingRule.pn) || (ad.parts && ad.parts[0]) || null;
       const adModels = ad.models || [];
-      const explicitEng = res.resolvedModel || model;
+      const explicitEng = res.resolvedModel || normalizeModelQuery(model);
       const engLabel = explicitEng || (adModels.length > 1 ? `${ad.manufacturer || 'Engine'} (${adModels.length} models)` : (adModels[0] || 'Engine'));
       const acLabel = aircraft || (res.resolvedEngines && res.resolvedEngines[0] ? res.resolvedEngines[0].aircraft : '');
 
@@ -1427,18 +1611,44 @@
       xCur += nodeW + gapX;
 
       const xAd = xCur;
-      const adFill = res.verdict === 'ACTIVE' ? '#EAF4EC' : (res.verdict === 'INCOMPLETE' ? '#FBF4DE' : '#E8F2F8');
-      const adStroke = res.verdict === 'ACTIVE' ? '#1B5427' : (res.verdict === 'INCOMPLETE' ? '#B47B00' : '#0F4C75');
-      nodes.push({ x: xAd, y: 24, w: nodeW, label: `AD (${res.verdict})`, sub: ad.number, fill: adFill, stroke: adStroke, ink: adStroke, detail: `${ad.number} | Eff ${ad.effective} | ${ad.title}` });
+      const adPal = nodeVerdict === 'ACTIVE'
+        ? { fill: '#EAF4EC', stroke: '#1B5427', ink: '#1B5427' }
+        : (nodeVerdict === 'INCOMPLETE'
+          ? { fill: '#FBF4DE', stroke: '#734B00', ink: '#734B00' }
+          : (nodeVerdict === 'SUPERSEDED'
+            ? { fill: '#FDECEE', stroke: '#8E2321', ink: '#8E2321' }
+            : { fill: '#E8F2F8', stroke: '#0F4C75', ink: '#0F4C75' }));
+      nodes.push({ x: xAd, y: 24, w: nodeW, label: `AD (${nodeVerdict})`, sub: ad.number, fill: adPal.fill, stroke: adPal.stroke, ink: adPal.ink, detail: `${ad.number} (${nodeVerdict}) | Eff ${ad.effective} | ${ad.title}` });
       xCur += nodeW + gapX;
 
       const xTail = xCur;
       const yPart = 128;
-      nodes.push({ x: xTail, y: 24, w: nodeW, label: 'ServiceBulletin', sub: truncLabel(sb, 24), fill: '#FFFFFF', stroke: '#002B43', ink: '#002B43', detail: `Mandated SB: ${sb}` });
-      nodes.push({ x: xTail, y: yPart, w: nodeW, label: 'Part / Scope', sub: truncLabel(targetPart, 24), fill: '#FFFFFF', stroke: '#E3E1DA', ink: '#002B43', detail: `Target P/N: ${targetPart}` });
+      nodes.push({
+        x: xTail, y: 24, w: nodeW,
+        label: sb ? 'ServiceBulletin' : 'Direct AD',
+        sub: truncLabel(sb || 'No Separate SB', 24),
+        fill: '#FFFFFF', stroke: sb ? '#002B43' : '#C8C4B8', ink: sb ? '#002B43' : '#525A65',
+        detail: sb ? `Mandated SB: ${sb}` : `AD ${ad.number} mandates compliance directly without a separate Service Bulletin.`
+      });
+      nodes.push({
+        x: xTail, y: yPart, w: nodeW,
+        label: targetPart ? 'Part / P/N' : 'Engine Scope',
+        sub: truncLabel(targetPart || 'All Affected Models', 24),
+        fill: '#FFFFFF', stroke: '#E3E1DA', ink: '#002B43',
+        detail: targetPart ? `Target P/N: ${targetPart}` : `Applies across listed engine models (${adModels.slice(0, 4).join(', ') || 'see AD'})`
+      });
 
       if (oldNum) {
-        nodes.push({ x: xAd, y: yPart, w: nodeW, label: 'SUPERSEDED', sub: oldNum, fill: '#FDECEE', stroke: '#F0C2C4', ink: '#8E2321', detail: `Replaced AD ${oldNum} — excluded from active compliance` });
+        const isSupBy = nodeVerdict === 'SUPERSEDED';
+        nodes.push({
+          x: xAd, y: yPart, w: nodeW,
+          label: isSupBy ? 'SUPERSEDED BY' : 'SUPERSEDED',
+          sub: oldNum,
+          fill: isSupBy ? '#EAF4EC' : '#FDECEE',
+          stroke: isSupBy ? '#1B5427' : '#F0C2C4',
+          ink: isSupBy ? '#1B5427' : '#8E2321',
+          detail: isSupBy ? `Superseded by newer AD ${oldNum}` : `Replaced AD ${oldNum} — excluded from active compliance`
+        });
       }
 
       const viewW = xTail + nodeW + 14;
@@ -1448,11 +1658,11 @@
       const hArrows = [];
       if (xAc !== null) hArrows.push({ x1: xAc + nodeW, y1: midY, x2: xEng, y2: midY, lbl: 'POWERED_BY' });
       hArrows.push({ x1: xEng + nodeW, y1: midY, x2: xAd, y2: midY, lbl: 'APPLIES_TO' });
-      hArrows.push({ x1: xAd + nodeW, y1: midY, x2: xTail, y2: midY, lbl: 'MANDATES' });
+      hArrows.push({ x1: xAd + nodeW, y1: midY, x2: xTail, y2: midY, lbl: sb ? 'MANDATES' : 'APPLICABILITY' });
 
       const vArrows = [];
       vArrows.push({ x: xTail + nodeW / 2, y1: 24 + nodeH, y2: yPart, lbl: 'CALLS_OUT' });
-      if (oldNum) vArrows.push({ x: xAd + nodeW / 2, y1: 24 + nodeH, y2: yPart, lbl: 'SUPERSEDES' });
+      if (oldNum) vArrows.push({ x: xAd + nodeW / 2, y1: 24 + nodeH, y2: yPart, lbl: nodeVerdict === 'SUPERSEDED' ? 'REPLACED_BY' : 'SUPERSEDES' });
 
       const svgArrows = [
         ...hArrows.map(ar => {
@@ -1478,7 +1688,7 @@
       ].join('');
 
       const svgNodes = nodes.map((nd, i) => `
-        <g class="svg-node" onclick="inspectGraphNode(${i}, '${esc(nd.detail).replace(/'/g, '')}')">
+        <g class="svg-node" role="button" tabindex="0" data-idx="${i}" data-detail="${esc(nd.detail)}" aria-label="${esc(nd.label)}: ${esc(nd.sub)}">
           <rect x="${nd.x}" y="${nd.y}" width="${nd.w}" height="${nodeH}" rx="10" fill="${nd.fill}" stroke="${nd.stroke}" stroke-width="1.5"/>
           <text x="${nd.x + nd.w / 2}" y="${nd.y + 21}" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="700" fill="${nd.ink}">${esc(nd.label)}</text>
           <text x="${nd.x + nd.w / 2}" y="${nd.y + 40}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#161A1E">${esc(nd.sub)}</text>
@@ -1492,7 +1702,7 @@
             ${svgNodes}
             ${svgArrows}
           </svg>
-          <div id="nodeInspector" class="node-inspector">Selected: ${esc(ad.number)} (${esc(res.verdict)}) &mdash; ${esc(ad.title)}</div>
+          <div id="nodeInspector" class="node-inspector">Selected: ${esc(ad.number)} (${esc(nodeVerdict)}) &mdash; ${esc(ad.title)}</div>
         </div>
       `;
     }
@@ -1501,6 +1711,25 @@
       const el = document.getElementById('nodeInspector');
       if (el) el.textContent = detailText;
     }
+
+    (function attachGraphDelegation() {
+      const pane = document.getElementById('graphPane');
+      if (!pane || typeof pane.addEventListener !== 'function') return;
+      pane.addEventListener('click', (ev) => {
+        const node = ev.target && ev.target.closest ? ev.target.closest('.svg-node') : null;
+        if (node && node.dataset && node.dataset.detail) {
+          inspectGraphNode(node.dataset.idx, node.dataset.detail);
+        }
+      });
+      pane.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        const node = ev.target && ev.target.closest ? ev.target.closest('.svg-node') : null;
+        if (node && node.dataset && node.dataset.detail) {
+          ev.preventDefault();
+          inspectGraphNode(node.dataset.idx, node.dataset.detail);
+        }
+      });
+    })();
 
     function renderAuthorityFallback(res, model, part) {
       const ads = (res.findings || []).map(f => f.ad && f.ad.number).filter(Boolean);
@@ -1578,7 +1807,14 @@
         </div>
       `).join('');
 
-      pane.innerHTML = activeHtml + trapHtml;
+      const easaHtml = (ft.easa_hits || []).slice(0, 3).map(e => `
+        <div class="trap-item">
+          <div class="trap-rank"><span class="badge badge-EXEMPT">${esc(e.kind || 'EASA')}</span><span>EASA ${esc(e.ad_number)}</span><span style="color:var(--muted);">score ${Number(e.score || 0).toFixed(2)}</span></div>
+          <div class="trap-title">${esc(e.subject || '')}${e.effective ? ' &middot; ' + esc(formatHumanDate(e.effective)) : ''}</div>
+        </div>
+      `).join('');
+
+      pane.innerHTML = activeHtml + trapHtml + easaHtml;
     }
 
     function runFulltextSearch() {
@@ -1590,6 +1826,7 @@
 
       if (wasmReady && wasmWorker) {
         wasmQuerySeq += 1;
+        const adEl = document.getElementById('qAd');
         wasmWorker.postMessage({
           type: 'query',
           id: wasmQuerySeq,
@@ -1597,6 +1834,7 @@
             aircraft: document.getElementById('qAircraft') ? document.getElementById('qAircraft').value.trim() : '',
             model: document.getElementById('qModel').value.trim(),
             part: document.getElementById('qPart').value.trim().toUpperCase(),
+            adNumber: adEl ? adEl.value.trim() : '',
             asOf,
             fulltext: ftQuery,
           }
@@ -1607,19 +1845,35 @@
         const adIndex = {};
         for (const a of (SEED.ads || [])) adIndex[a.number] = a;
         const hits = (SEED.ads || []).filter(ad => {
-          const hay = (ad.number + ' ' + ad.title + ' ' + ad.summary).toLowerCase();
+          if (ad.in_corpus === false) return false;
+          if (isValidIsoDate(asOf) && ad.effective && ad.effective > asOf) return false;
+          const hay = ((ad.number || '') + ' ' + (ad.title || '') + ' ' + (ad.summary || '')).toLowerCase();
           return toks.every(t => hay.includes(t));
-        }).slice(0, 8).map(ad => ({
-          ad_number: ad.number,
-          title: ad.title,
+        }).slice(0, 8).map(ad => {
+          const supByList = getSupersedingAdsAsOf(ad.number, asOf, supBy, adIndex);
+          return {
+            ad_number: ad.number,
+            title: ad.title,
+            score: 1.0,
+            replaced_by: supByList,
+            is_superseded: supByList.length > 0,
+          };
+        });
+        const easaHits = (SEED.easa || []).filter(e => {
+          const hay = ((e.ad_number || '') + ' ' + (e.subject || '') + ' ' + (e.type_designation || '')).toLowerCase();
+          return toks.every(t => hay.includes(t));
+        }).slice(0, 3).map(e => ({
+          ad_number: e.ad_number,
+          kind: e.kind,
+          effective: e.effective,
+          subject: e.subject,
           score: 1.0,
-          replaced_by: supBy[ad.number] || [],
-          is_superseded: isSupersededAsOf(ad.number, asOf, supBy, adIndex),
         }));
         renderFulltextPanel({
           query: ftQuery,
           active_hits: hits.filter(h => !h.is_superseded),
           superseded_traps_filtered: hits.filter(h => h.is_superseded),
+          easa_hits: easaHits,
         });
       }
     }
@@ -1649,11 +1903,50 @@
       }
     }
 
-    async function runQuery() {
+    async function fetchLiveRelateHttp(model, part, asOf) {
+      const box = document.getElementById('liveHttpBox');
+      if (!box) return;
+      box.innerHTML = `<div style="font-size:12px;color:var(--muted);margin-top:8px;">Querying local Relate HTTP (127.0.0.1:7474)...</div>`;
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 2500) : null;
+      try {
+        const cypher =
+          "MATCH (ad:AD) " +
+          "WHERE ad.effective <= date($asOf) AND coalesce(ad.in_corpus, true) = true " +
+          "  AND NOT EXISTS { MATCH sp = (n:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad) WHERE all(x IN nodes(sp) WHERE x.effective <= date($asOf)) } " +
+          "  AND ($model = '' OR EXISTS { (ad)-[:APPLIES_TO]->(m:EngineModel) WHERE toLower(m.name) = toLower($model) OR toLower(m.name) ENDS WITH (' ' + toLower($model)) OR toLower(m.name) STARTS WITH (toLower($model) + '-') OR toLower(m.name) CONTAINS (' ' + toLower($model) + '-') OR toLower($model) STARTS WITH (toLower(m.name) + '-') OR (toLower(m.name) STARTS WITH 'rotax 91' AND (toLower(m.name) ENDS WITH '2a' OR toLower(m.name) ENDS WITH '2f' OR toLower(m.name) ENDS WITH '2s' OR toLower(m.name) ENDS WITH '4f') AND toLower($model) IN [toLower(m.name) + '1', toLower(m.name) + '2', toLower(m.name) + '3', toLower(m.name) + '4']) }) " +
+          "  AND ($part = '' OR EXISTS { (ad)-[:MANDATES]->(:ServiceBulletin)-[c:CALLS_OUT]->(p:Part) WHERE p.pn = $part AND coalesce(c.source_ad, ad.number) = ad.number }) " +
+          "OPTIONAL MATCH (ad)-[:MANDATES]->(sb:ServiceBulletin)-[c2:CALLS_OUT]->(pt:Part) " +
+          "WHERE c2 IS NULL OR (coalesce(c2.source_ad, ad.number) = ad.number AND ($part = '' OR pt.pn = $part)) " +
+          "RETURN ad.number AS ad_number, toString(ad.effective) AS effective, ad.title AS title, " +
+          "pt.pn AS pn, c2.condition_field AS condition_field, toString(c2.cutoff_date) AS cutoff_date, " +
+          "c2.comparator AS comparator, c2.ship_date_start AS ship_date_start, c2.ship_date_end AS ship_date_end, c2.serial_range AS serial_range " +
+          "ORDER BY effective DESC, ad_number DESC";
+        const r = await fetch('http://127.0.0.1:7474/db/neo4j/query/v2', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ statement: cypher, parameters: { asOf, model, part } }),
+          signal: ctrl ? ctrl.signal : undefined,
+        });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const j = await r.json();
+        box.innerHTML = `<details open><summary>Live Relate HTTP v2 Query</summary><pre>Relate HTTP v2 (model=${esc(model || '*')}, part=${esc(part || '*')}, asOf=${esc(asOf)}): ${esc(JSON.stringify(j))}</pre></details>`;
+      } catch (e) {
+        box.innerHTML = `<pre>Live Relate HTTP unavailable (${esc(e.message)}). Run: make serve</pre>`;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
+    function runQuery(opts = {}) {
       const acEl = document.getElementById('qAircraft');
       const aircraft = acEl ? acEl.value.trim() : '';
       const model = document.getElementById('qModel').value.trim();
       const part = document.getElementById('qPart').value.trim().toUpperCase();
+      const adEl = document.getElementById('qAd');
+      const adNumber = adEl ? adEl.value.trim() : '';
+      const sdEl = document.getElementById('qShipDate');
+      const shippedAt = sdEl ? sdEl.value.trim() : '';
       const condDate = document.getElementById('qDate').value.trim();
       const serialEl = document.getElementById('qSerial');
       const serialNumber = serialEl ? serialEl.value.trim() : '';
@@ -1661,12 +1954,13 @@
 
       setSliderFromDate(asOf);
       document.getElementById('ragPane').innerHTML = runRagPreview(model, part, asOf, aircraft);
-      const res = evaluateGraphSeed(model, part, condDate, asOf, serialNumber, aircraft);
+      const res = evaluateGraphSeed(model, part, condDate, asOf, serialNumber, aircraft, adNumber, sdEl ? shippedAt : undefined);
       const banner = plainVerdictSummary(res.verdict);
 
       let resolvedBanner = '';
       if (aircraft && res.resolvedEngines && res.resolvedEngines.length) {
-        resolvedBanner = `<div style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--navy);">Airframe Resolution: <strong>${esc(aircraft)}</strong> &rarr; POWERED_BY &rarr; <strong>${esc(res.resolvedEngines[0].engine_model)}</strong> (${esc(res.resolvedEngines[0].source || 'TC-CCARCS')})</div>`;
+        const engText = [...new Set(res.resolvedEngines.map(e => e.engine_model))].join(' | ');
+        resolvedBanner = `<div style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--navy);">Airframe Resolution: <strong>${esc(aircraft)}</strong> &rarr; POWERED_BY &rarr; <strong>${esc(engText)}</strong> (${esc(res.resolvedEngines[0].source || 'TC-CCARCS')})</div>`;
       }
 
       let html = `
@@ -1682,70 +1976,63 @@
         ${renderProvenanceSvg(res, model, part, aircraft)}
       `;
 
-      html += res.findings.map(f => f.ad ? `
-        <div class="finding">
-          <div class="finding-head">
-            <span class="ad-id">FAA Directive #${esc(f.ad.number)}</span>
-            <span class="ad-date">Effective ${esc(formatHumanDate(f.ad.effective))}</span>
+      html += res.findings.map(f => {
+        if (!f.ad) return `<div class="finding"><div class="finding-reason">${esc(f.reason)}</div></div>`;
+        const fv = f.verdict || res.verdict;
+        return `
+          <div class="finding">
+            <div class="finding-head">
+              <span class="ad-id">FAA Directive #${esc(f.ad.number)} <span class="badge badge-${esc(fv)}" style="margin-left:6px;">${esc(fv)}</span></span>
+              <span class="ad-date">Effective ${esc(formatHumanDate(f.ad.effective))}</span>
+            </div>
+            <div class="finding-reason">${esc(f.reason)}</div>
+            ${renderChainPills(f.ad.number, f.provenance)}
+            <div class="action-meta">
+              ${f.ad.compliance_interval ? `<span class="when-pill"><strong>When to act:</strong> ${esc(f.ad.compliance_interval)}${f.ad.terminating_action ? ' &middot; Terminating' : ''}</span>` : ''}
+              <a class="ext-link" href="${esc(safeUrl(f.ad.source_url))}" target="_blank" rel="noopener noreferrer">Official Federal Register &rarr;</a>
+            </div>
+            ${(f.ad.service_bulletins && f.ad.service_bulletins.length) ? `
+              <details>
+                <summary>Manufacturer Service Bulletins</summary>
+                <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">Mandated SB: ${esc(f.ad.service_bulletins.join(', '))}</div>
+              </details>
+            ` : ''}
           </div>
-          <div class="finding-reason">${esc(f.reason)}</div>
-          ${renderChainPills(f.ad.number, f.provenance)}
-          <div class="action-meta">
-            ${f.ad.compliance_interval ? `<span class="when-pill"><strong>When to act:</strong> ${esc(f.ad.compliance_interval)}${f.ad.terminating_action ? ' &middot; Terminating' : ''}</span>` : ''}
-            <a class="ext-link" href="${esc(f.ad.source_url)}" target="_blank" rel="noopener noreferrer">Official Federal Register &rarr;</a>
-          </div>
-          ${(f.ad.service_bulletins && f.ad.service_bulletins.length) ? `
-            <details>
-              <summary>Manufacturer Service Bulletins</summary>
-              <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">Mandated SB: ${esc(f.ad.service_bulletins.join(', '))}</div>
-            </details>
-          ` : ''}
-        </div>
-      ` : `<div class="finding"><div class="finding-reason">${esc(f.reason)}</div></div>`).join('');
+        `;
+      }).join('');
 
-      html += `<div id="wasmQueryBox"></div>`;
-
-      if (document.getElementById('useLive').checked && isValidIsoDate(asOf)) {
-        try {
-          const cypher =
-            "MATCH (ad:AD) " +
-            "WHERE ad.effective <= date($asOf) AND coalesce(ad.in_corpus, true) = true " +
-            "  AND NOT EXISTS { MATCH sp = (n:AD)-[:SUPERSEDES|RESCINDS*1..6]->(ad) WHERE all(x IN nodes(sp) WHERE x.effective <= date($asOf)) } " +
-            "  AND ($model = '' OR EXISTS { (ad)-[:APPLIES_TO]->(m:EngineModel) WHERE toLower(m.name) = toLower($model) OR toLower(m.name) ENDS WITH (' ' + toLower($model)) OR toLower(m.name) STARTS WITH (toLower($model) + '-') OR toLower(m.name) CONTAINS (' ' + toLower($model) + '-') OR toLower($model) STARTS WITH (toLower(m.name) + '-') }) " +
-            "  AND ($part = '' OR EXISTS { (ad)-[:MANDATES]->(:ServiceBulletin)-[c:CALLS_OUT]->(p:Part) WHERE p.pn = $part AND coalesce(c.source_ad, ad.number) = ad.number }) " +
-            "OPTIONAL MATCH (ad)-[:MANDATES]->(sb:ServiceBulletin)-[c2:CALLS_OUT]->(pt:Part) " +
-            "WHERE c2 IS NULL OR (coalesce(c2.source_ad, ad.number) = ad.number AND ($part = '' OR pt.pn = $part)) " +
-            "RETURN ad.number AS ad_number, toString(ad.effective) AS effective, ad.title AS title, " +
-            "pt.pn AS pn, c2.condition_field AS condition_field, toString(c2.cutoff_date) AS cutoff_date, " +
-            "c2.comparator AS comparator, c2.ship_date_start AS ship_date_start, c2.ship_date_end AS ship_date_end, c2.serial_range AS serial_range " +
-            "ORDER BY effective DESC, ad_number DESC";
-          const r = await fetch('http://127.0.0.1:7474/db/neo4j/query/v2', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ statement: cypher, parameters: { asOf, model: res.resolvedModel || model, part } })
-          });
-          const j = await r.json();
-          html += `<details open><summary>Live Relate HTTP v2 Query</summary><pre>Relate HTTP v2 (model=${esc(model || '*')}, part=${esc(part || '*')}, asOf=${esc(asOf)}): ${esc(JSON.stringify(j))}</pre></details>`;
-        } catch (e) {
-          html += `<pre>Live Relate HTTP unavailable (${esc(e.message)}). Run: make serve</pre>`;
-        }
-      }
+      html += `<div id="wasmQueryBox"></div><div id="liveHttpBox"></div>`;
       document.getElementById('graphPane').innerHTML = html;
       renderAuthorityFallback(res, model, part);
 
+      if (document.getElementById('useLive').checked && isValidIsoDate(asOf)) {
+        const httpModel = normalizeModelQuery((res.resolvedModel || model || '').split(' | ')[0]);
+        fetchLiveRelateHttp(httpModel, part, asOf);
+      }
+
       if (wasmReady && wasmWorker) {
-        wasmQuerySeq += 1;
-        const ftEl = document.getElementById('qFulltext');
-        wasmWorker.postMessage({
-          type: 'query',
-          id: wasmQuerySeq,
-          payload: {
-            aircraft,
-            model,
-            part,
-            asOf,
-            fulltext: ftEl ? ftEl.value.trim() : '',
-          }
-        });
+        const dispatchWasm = () => {
+          wasmQuerySeq += 1;
+          const ftEl = document.getElementById('qFulltext');
+          wasmWorker.postMessage({
+            type: 'query',
+            id: wasmQuerySeq,
+            payload: {
+              aircraft,
+              model,
+              part,
+              adNumber,
+              asOf,
+              fulltext: ftEl ? ftEl.value.trim() : '',
+            }
+          });
+        };
+        if (opts && opts.debounceWasm) {
+          clearTimeout(wasmDebounceTimer);
+          wasmDebounceTimer = setTimeout(dispatchWasm, 45);
+        } else {
+          dispatchWasm();
+        }
       }
     }
   </script>

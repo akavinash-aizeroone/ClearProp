@@ -110,7 +110,7 @@ PN_CLAUSE_RE = re.compile(
     re.IGNORECASE,
 )
 PN_TOKEN_RE = re.compile(
-    r"\b([A-Z]{1,4}-?\d{3,7}(?:-[A-Z0-9]{1,5})*|\d{2,3}[A-Z]?\d{4,6}(?:-[A-Z0-9]{1,4})*|\d{5,6}(?:-[A-Z0-9]{1,4})?)\b"
+    r"\b(\d{2,3}-\d{4,6}-[A-Z0-9]{1,10}(?:-[A-Z0-9]{1,5})*|[A-Z]{1,4}-?\d{3,7}(?:-[A-Z0-9]{1,5})*|\d{2,3}[A-Z]?\d{4,6}(?:-[A-Z0-9]{1,4})*|\d{5,6}(?:-[A-Z0-9]{1,4})?)\b"
 )
 PN_ROW_RE = re.compile(
     r"\b(LW-\d{4,6}|[A-Z]{1,3}\d{4,6}(?:-[A-Z0-9]{1,4})?|\d{5,6})\s+"
@@ -124,11 +124,14 @@ TIS_INTERVAL_RE = re.compile(
     re.IGNORECASE,
 )
 # Requires at least one digit in every serial boundary so English stopwords ('listed', 'of', 'that') never match
+_SN_TOK = r"(?=[A-Z0-9.-]*\d)[A-Z0-9.-]{2,20}"
+_SN_ITEM = (
+    rf"{_SN_TOK}(?:\s*(?:through|thru|to|-)\s*{_SN_TOK}(?:\s*,?\s*inclusive)?"
+    rf"|\s+and\s+(?:up|higher))?"
+)
 SN_RANGE_RE = re.compile(
-    r"\b(?:serial\s+numbers?|S/Ns?)\s*(?:No\.?s?\s*)?[:#]?\s*"
-    r"((?=[A-Z0-9-]*\d)[A-Z0-9-]{2,20}"
-    r"(?:\s*(?:through|thru|to|-|and\s+up)\s*(?=[A-Z0-9-]*\d)[A-Z0-9-]{2,20})*"
-    r"(?:;\s*(?:and\s+)?(?=[A-Z0-9-]*\d)[A-Z0-9-]{2,20}(?:\s*(?:through|thru|to|-)\s*(?=[A-Z0-9-]*\d)[A-Z0-9-]{2,20})?)*)",
+    rf"\b(?:serial\s+numbers?|S/Ns?)\s*(?:No\.?s?\s*)?[:#]?\s*"
+    rf"({_SN_ITEM}(?:\s*(?:[;,]\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+){_SN_ITEM})*)",
     re.IGNORECASE,
 )
 AMOC_OFFICE_RE = re.compile(r"The\s+Manager,\s+([^,.;\n]+(?:Branch|Office)[^,.;\n]*)", re.IGNORECASE)
@@ -138,7 +141,7 @@ SUP_TRIGGER_RE = re.compile(
     re.IGNORECASE,
 )
 SENTENCE_SPLIT_RE = re.compile(
-    r"(?<!\bNo\.)(?<!\bRev\.)(?<!\be\.g\.)(?<!\bi\.e\.)(?<!\bInc\.)(?<!\bCorp\.)(?<!\bU\.S\.)(?<=[.;])\s+",
+    r"(?<!\bNo\.)(?<!\bRev\.)(?<!\be\.g\.)(?<!\bi\.e\.)(?<!\bInc\.)(?<!\bCorp\.)(?<!\bU\.S\.)(?<=\.)\s+",
     re.IGNORECASE,
 )
 
@@ -160,6 +163,14 @@ def normalize_ad_number(raw: str) -> str:
         year_prefix = "19" if int(head) >= 30 else "20"
         return f"{year_prefix}{head}-{rest}"
     return token
+
+
+def _parse_mmddyyyy(raw: str) -> str | None:
+    """Validate and convert an MM/DD/YYYY string to ISO YYYY-MM-DD."""
+    try:
+        return datetime.strptime(raw.strip(), "%m/%d/%Y").strftime("%Y-%m-%d")
+    except ValueError:
+        return None
 
 
 def _parse_human_date(text: str) -> str | None:
@@ -207,8 +218,13 @@ def _is_valid_pn_token(tok: str) -> bool:
 
 def _extract_pns_from_clause(clause: str) -> list[str]:
     out: list[str] = []
-    # Trim clause at common verb/preposition/serial boundaries so serials aren't scraped as part numbers
-    cut = re.split(r"\b(?:installed|are\s+affected|that\s+are|manufactured|shipped|serial\s+numbers?|S/Ns?)\b", clause, maxsplit=1, flags=re.IGNORECASE)[0]
+    # Trim clause at common verb/preposition/serial/batch boundaries so serials/batches aren't scraped as part numbers
+    cut = re.split(
+        r"\b(?:installed|are\s+affected|that\s+are|manufactured|shipped|serial\s+numbers?|S/Ns?|(?:and\s+)?(?:batch|lot)\s+numbers?)\b",
+        clause,
+        maxsplit=1,
+        flags=re.IGNORECASE,
+    )[0]
     for m in PN_TOKEN_RE.finditer(cut):
         tok = m.group(1).upper()
         if _is_valid_pn_token(tok) and tok not in out:
@@ -613,15 +629,25 @@ def _extract_tables_common(
             continue
 
         pn_col_idx = next((idx for idx, h in enumerate(heads) if any(k in h.lower() for k in ("p/n", "part no", "part number"))), 0)
+        sn_col_idx = next((idx for idx, h in enumerate(heads) if any(k in h.lower() for k in ("serial", "s/n", " sn"))), None)
 
         for cells in rows:
             if not cells:
                 continue
             row_text = " | ".join(cells)
             date_rng = re.search(r"(\d{2}/\d{2}/\d{4})\s*-\s*(\d{2}/\d{2}/\d{4})", row_text)
-            sn_rng_m = SN_RANGE_RE.search(row_text)
-            sn_col_val = cells[1] if len(cells) >= 2 and "serial" in head_joined else None
-            sn_rng = _clean_sn_range(sn_rng_m.group(1) if sn_rng_m else sn_col_val)
+            non_air_text = " | ".join(
+                c
+                for i, c in enumerate(cells)
+                if i >= len(heads)
+                or not (
+                    any(ak in heads[i].lower() for ak in ("airplane", "aircraft"))
+                    and not any(sk in heads[i].lower() for sk in ("serial", "s/n", "muffler", "part", "hub", "propeller"))
+                )
+            )
+            sn_matches = [m.group(1).strip() for m in SN_RANGE_RE.finditer(non_air_text)]
+            sn_col_val = cells[sn_col_idx] if sn_col_idx is not None and sn_col_idx < len(cells) else None
+            sn_rng = _clean_sn_range("; ".join(sn_matches) if sn_matches else sn_col_val)
 
             target_cells = [cells[pn_col_idx]] if pn_col_idx < len(cells) else []
             cand_pns: list[str] = []
@@ -636,8 +662,8 @@ def _extract_tables_common(
 
             desc_cell = next((cells[i] for i in range(len(cells)) if i != pn_col_idx and "serial" not in (heads[i].lower() if i < len(heads) else "")), "Affected AD Part")
             desc = (desc_cell[:80] or "Affected AD Part")
-            d_start_iso = f"{date_rng.group(1)[6:10]}-{date_rng.group(1)[0:2]}-{date_rng.group(1)[3:5]}" if date_rng else None
-            d_end_iso = f"{date_rng.group(2)[6:10]}-{date_rng.group(2)[0:2]}-{date_rng.group(2)[3:5]}" if date_rng else None
+            d_start_iso = _parse_mmddyyyy(date_rng.group(1)) if date_rng else None
+            d_end_iso = _parse_mmddyyyy(date_rng.group(2)) if date_rng else None
 
             for pn in cand_pns:
                 rkey = (pn, d_start_iso, d_end_iso, sn_rng)
@@ -676,6 +702,9 @@ def _extract_tables_common(
                         )
                     )
 
+    conditional_pns = {p.pn for p in table_parts if p.condition_field is not None}
+    if conditional_pns:
+        table_parts = [p for p in table_parts if not (p.pn in conditional_pns and p.condition_field is None)]
     return table_parts, table_models
 
 
@@ -709,16 +738,20 @@ def _extract_part_conditions(
         pn, desc, d_start, d_end = m.group(1).upper(), m.group(2).strip(), m.group(3), m.group(4)
         if not _is_valid_pn_token(pn):
             continue
+        d_start_iso = _parse_mmddyyyy(d_start)
+        d_end_iso = _parse_mmddyyyy(d_end)
+        if not d_start_iso or not d_end_iso:
+            continue
         new_row = PartCondition(
             pn=pn,
             description=desc,
             sb_id=primary_sb,
             pn_role="affected_part",
             condition_field="shipped_at",
-            cutoff_date=f"{d_end[6:10]}-{d_end[0:2]}-{d_end[3:5]}",
+            cutoff_date=d_end_iso,
             comparator="between_ship_dates",
-            ship_date_start=f"{d_start[6:10]}-{d_start[0:2]}-{d_start[3:5]}",
-            ship_date_end=f"{d_end[6:10]}-{d_end[0:2]}-{d_end[3:5]}",
+            ship_date_start=d_start_iso,
+            ship_date_end=d_end_iso,
             source_url=source_url,
             evidence_clause=m.group(0)[:280],
         )
@@ -732,19 +765,32 @@ def _extract_part_conditions(
         cutoff = None
         cond_field = None
         comp = None
-        sn_rng_m = SN_RANGE_RE.search(sent)
-        sn_rng = _clean_sn_range(sn_rng_m.group(1) if sn_rng_m else None)
+        sn_matches = [m.group(1).strip() for m in SN_RANGE_RE.finditer(sent)]
+        sn_rng = _clean_sn_range("; ".join(sn_matches) if sn_matches else None)
 
         if "installed" in s_low and any(k in s_low for k in ("before", "after", "prior to", "on or after")):
-            cutoff = _parse_human_date(sent)
-            if cutoff is not None:
-                cond_field = "installed_at"
-                base_comp = ">=" if ("on or after" in s_low or "after" in s_low) else "<"
-                if any(neg in s_low for neg in ("not applicable", "does not apply", "exempt")):
-                    comp = "<" if base_comp == ">=" else ">="
-                else:
-                    comp = base_comp
-        elif sn_rng or "serial number" in s_low or "s/n" in s_low:
+            # Locate a date explicitly tied to installation rather than manufacture or SB revision dates
+            inst_m = re.search(
+                r"(?:installed\b[^.;]{0,60}?\b(?:on\s+or\s+)?(before|after|prior\s+to)\s+|"
+                r"(on\s+or\s+after|after|before|prior\s+to)\s+)"
+                r"((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}|\d{2}/\d{2}/\d{4})",
+                sent,
+                re.IGNORECASE,
+            )
+            if inst_m:
+                prefix_ctx = sent[max(0, inst_m.start() - 28) : inst_m.start()].lower()
+                if not re.search(r"\b(?:manufactured|produced|shipped|dated|revision\s+\d+|effective)\b", prefix_ctx):
+                    parsed_cutoff = _parse_human_date(inst_m.group(3))
+                    prep = (inst_m.group(1) or inst_m.group(2) or "").lower()
+                    if parsed_cutoff is not None:
+                        cutoff = parsed_cutoff
+                        cond_field = "installed_at"
+                        base_comp = ">=" if ("on or after" in prep or "after" in prep) else "<"
+                        if any(neg in s_low for neg in ("not applicable", "does not apply", "exempt")):
+                            comp = "<" if base_comp == ">=" else ">="
+                        else:
+                            comp = base_comp
+        if cond_field is None and (sn_rng or "serial number" in s_low or "s/n" in s_low):
             cond_field = "serial_number"
             comp = "in_range"
 

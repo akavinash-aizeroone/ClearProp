@@ -15,6 +15,7 @@ from still_in_force.engine import (
     search_directives_fulltext,
     trace_ad,
 )
+from still_in_force.ingest.parser import normalize_ad_number
 from still_in_force.relate_client import RelateClient
 
 _TOOLS: list[dict[str, Any]] = [
@@ -95,11 +96,25 @@ def _serialize_report(rep: Any) -> dict[str, Any]:
     return payload
 
 
-def handle_mcp_request(req: dict[str, Any], client: RelateClient) -> dict[str, Any] | None:
+def _opt_str(val: Any) -> str | None:
+    """Coerce scalar tool argument values (e.g. numeric part or serial) to string or None."""
+    if val is None:
+        return None
+    if isinstance(val, bool):
+        return str(val)
+    return str(val)
+
+
+def handle_mcp_request(req: Any, client: RelateClient) -> dict[str, Any] | None:
     """Process one JSON-RPC 2.0 MCP message deterministically against a Relate store."""
+    if not isinstance(req, dict):
+        return {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "Invalid Request: expected JSON object"}}
     method = req.get("method")
     req_id = req.get("id")
-    params = req.get("params") or {}
+    raw_params = req.get("params")
+    if raw_params is not None and not isinstance(raw_params, dict):
+        return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32602, "message": "Invalid params: expected JSON object"}}
+    params = raw_params or {}
 
     if method == "notifications/initialized" or req_id is None:
         return None
@@ -119,39 +134,51 @@ def handle_mcp_request(req: dict[str, Any], client: RelateClient) -> dict[str, A
         return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": _TOOLS}}
     if method == "tools/call":
         name = params.get("name")
-        args = params.get("arguments") or {}
+        raw_args = params.get("arguments")
+        if raw_args is not None and not isinstance(raw_args, dict):
+            return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32602, "message": "Invalid params: arguments must be a JSON object"}}
+        args = raw_args or {}
+        as_of_val = _opt_str(args.get("as_of"))
+        as_of = as_of_val.strip() if as_of_val and as_of_val.strip() else "2026-11-28"
         try:
             if name == "check_airworthiness":
                 out = _serialize_report(
                     check_compliance(
                         client,
-                        model=args.get("model"),
-                        part=args.get("part"),
-                        ad_number=args.get("ad_number"),
-                        aircraft=args.get("aircraft"),
-                        installed_at=args.get("installed_at"),
-                        shipped_at=args.get("shipped_at"),
-                        serial_number=args.get("serial_number"),
-                        as_of=args.get("as_of", "2026-11-28"),
+                        model=_opt_str(args.get("model")),
+                        part=_opt_str(args.get("part")),
+                        ad_number=_opt_str(args.get("ad_number")),
+                        aircraft=_opt_str(args.get("aircraft")),
+                        installed_at=_opt_str(args.get("installed_at")),
+                        shipped_at=_opt_str(args.get("shipped_at")),
+                        serial_number=_opt_str(args.get("serial_number")),
+                        as_of=as_of,
                     )
                 )
             elif name == "trace_supersession_chain":
-                out = {**trace_ad(client, str(args.get("ad_number", ""))), "disclaimer": SAFETY_DISCLAIMER}
+                out = {**trace_ad(client, _opt_str(args.get("ad_number")) or ""), "disclaimer": SAFETY_DISCLAIMER}
             elif name == "search_directives_fulltext":
                 out = {
-                    **search_directives_fulltext(client, str(args.get("query", "")), as_of=args.get("as_of", "2026-11-28")),
+                    **search_directives_fulltext(client, _opt_str(args.get("query")) or "", as_of=as_of),
                     "disclaimer": SAFETY_DISCLAIMER,
                 }
             elif name == "cross_check_easa":
-                ads = [str(args["ad_number"]).strip().upper()] if args.get("ad_number") else None
+                raw_ad = _opt_str(args.get("ad_number"))
+                ads = [normalize_ad_number(raw_ad)] if raw_ad and raw_ad.strip() else None
                 out = {
-                    "easa_directives": cross_authority_easa(client, model=args.get("model"), ad_numbers=ads),
+                    "easa_directives": cross_authority_easa(client, model=_opt_str(args.get("model")), ad_numbers=ads),
                     "disclaimer": SAFETY_DISCLAIMER,
                 }
             elif name == "get_field_failure_signals":
-                ads = [str(args["ad_number"]).strip().upper()] if args.get("ad_number") else None
+                raw_ad = _opt_str(args.get("ad_number"))
+                ads = [normalize_ad_number(raw_ad)] if raw_ad and raw_ad.strip() else None
                 out = {
-                    "telemetry": get_field_telemetry(client, model=args.get("model"), part=args.get("part"), ad_numbers=ads),
+                    "telemetry": get_field_telemetry(
+                        client,
+                        model=_opt_str(args.get("model")),
+                        part=_opt_str(args.get("part")),
+                        ad_numbers=ads,
+                    ),
                     "disclaimer": SAFETY_DISCLAIMER,
                 }
             else:

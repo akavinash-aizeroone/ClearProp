@@ -9,17 +9,17 @@
   "hybrid_rag_correct": 15,
   "hybrid_rag_accuracy": 0.2727,
   "relate_false_active_on_superseded_rate": 0.0,
-  "rag_false_active_on_superseded_rate": 0.6667,
+  "rag_false_active_on_superseded_rate": 0.5185,
   "vector_rag_false_active_on_superseded_rate": 0.7778,
-  "hybrid_rag_false_active_on_superseded_rate": 0.6818,
+  "hybrid_rag_false_active_on_superseded_rate": 0.5556,
   "relate_unsafe_guess_on_incomplete_rate": 0.0,
   "rag_unsafe_guess_on_incomplete_rate": 1.0,
   "vector_rag_unsafe_guess_on_incomplete_rate": 1.0,
   "hybrid_rag_unsafe_guess_on_incomplete_rate": 1.0,
   "false_active_on_superseded_rate": {
     "relate": 0.0,
-    "rag": 0.6667,
-    "opportunities": 21
+    "rag": 0.5185,
+    "opportunities": 27
   },
   "unsafe_guess_on_incomplete_rate": {
     "relate": 0.0,
@@ -696,6 +696,7 @@
       "expected_ad": null,
       "expected_ads": [
         "2023-17-04",
+        "2023-09-09",
         "2023-05-16",
         "2023-02-12",
         "2022-16-03",
@@ -713,6 +714,7 @@
       "relate_verdict": "ACTIVE",
       "relate_ads": [
         "2023-17-04",
+        "2023-09-09",
         "2023-05-16",
         "2023-02-12",
         "2022-16-03",
@@ -788,6 +790,7 @@
       "expected_ad": null,
       "expected_ads": [
         "2023-17-04",
+        "2023-09-09",
         "2023-05-16",
         "2023-02-12",
         "2022-16-03",
@@ -809,6 +812,7 @@
       "relate_verdict": "ACTIVE",
       "relate_ads": [
         "2023-17-04",
+        "2023-09-09",
         "2023-05-16",
         "2023-02-12",
         "2022-16-03",

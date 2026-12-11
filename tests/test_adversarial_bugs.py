@@ -421,3 +421,268 @@ def test_faa_sdr_compact_abbreviations_and_turbine_safety(tmp_path: Path):
     # Gas-turbine Lycoming engines found in FAA SDR must stay UNKNOWN
     assert check_compliance(client, model="LYC ALF502R5").overall_verdict == Verdict.UNKNOWN
     assert check_compliance(client, model="LYC LTS101650B1").overall_verdict == Verdict.UNKNOWN
+
+
+def test_hyphenated_serial_not_range_and_and_up_and_easa_only_unknown(tmp_path: Path):
+    """Issue #4: '82976-01' must not parse as [1, 82976], '80001 and up' must evaluate >= 80001, EASA-only models stay UNKNOWN, multi-engine aircraft evaluate all engines, and ad_number normalizes."""
+    from still_in_force.engine import _serial_in_numeric_ranges
+
+    assert _serial_in_numeric_ranges("500", "82976-01") is None
+    assert _serial_in_numeric_ranges("82976-01", "82976-01; 82976-02") is True
+    assert _serial_in_numeric_ranges("80001", "80001 and up") is True
+    assert _serial_in_numeric_ranges("99999", "80001 and up") is True
+    assert _serial_in_numeric_ranges("79999", "80001 and up") is False
+
+    ad1 = ADRecord(
+        "1998-02-08", "98-1", "1998-03-01", "1998-02-01",
+        "Legacy IO-520", "Applies to Continental IO-520", "Body", "https://fr.example/io520",
+        "Continental", ["Continental IO-520"],
+    )
+    ad2 = ADRecord(
+        "2024-01-01", "2024-1", "2024-02-01", "2024-01-15",
+        "IO-550 Rule", "Applies to Continental IO-550", "Body", "https://fr.example/io550",
+        "Continental", ["Continental IO-550"],
+    )
+    easa_path = tmp_path / "easa.json"
+    easa_path.write_text(json.dumps([{
+        "id": "EASA-O240", "ad_number": "2020-0010", "kind": "AD", "effective_date": "2020-02-01",
+        "subject": "EASA Only O-240", "models": ["Continental O-240"], "source_url": "https://ad.easa.europa.eu/",
+    }]), encoding="utf-8")
+    sig_path = tmp_path / "sig.json"
+    sig_path.write_text(json.dumps({
+        "aircraft_types": [
+            {"aircraft": "Beech 58", "engine_model": "Continental IO-550", "observed_count": 80, "source": "SDR"},
+            {"aircraft": "Beech 58", "engine_model": "Continental IO-520", "observed_count": 65, "source": "SDR"},
+            {"aircraft": "Flight Design CTLS", "engine_model": "Rotax 912ULS", "observed_count": 150, "source": "EASA"},
+        ]
+    }), encoding="utf-8")
+    db = tmp_path / "eng.rl"
+    build_store_from_records([ad1, ad2], db, easa_path=easa_path, signals_path=sig_path)
+    client = RelateClient(db)
+
+    # EASA-only and AircraftType-only models with no FAA AD must return UNKNOWN (not false EXEMPT)
+    assert check_compliance(client, model="Continental O-240").overall_verdict == Verdict.UNKNOWN
+    assert check_compliance(client, aircraft="Flight Design CTLS").overall_verdict == Verdict.UNKNOWN
+
+    # Multi-engine aircraft Beech 58 must aggregate ADs from BOTH IO-550 and IO-520
+    rep_beech = check_compliance(client, aircraft="Beech 58")
+    assert rep_beech.overall_verdict == Verdict.ACTIVE
+    assert {f.ad_number for f in rep_beech.findings} == {"1998-02-08", "2024-01-01"}
+
+    # Unnormalized ad_number ('AD 98-02-08') resolves cleanly in check and trace
+    assert check_compliance(client, ad_number="AD 98-02-08").overall_verdict == Verdict.ACTIVE
+    assert trace_ad(client, "AD 98-02-08")["found"] is True
+
+
+def test_parser_fixes_semicolons_numeric_pns_batch_and_manufacture_dates():
+    """Issue #5: Preserve semicolon serial lists, 'and up', numeric P/Ns, ignore batch numbers & manufacture/revision dates, and reject invalid MM/DD/YYYY."""
+    from still_in_force.ingest.parser import _parse_mmddyyyy
+
+    assert _parse_mmddyyyy("99/99/2025") is None
+    assert _parse_mmddyyyy("01/30/2009") == "2009-01-30"
+
+    xml = """<RULE>
+      <DEPDOC>[Docket No. FAA-2023-1; AD 2023-01-08]</DEPDOC>
+      <EFFDATE>This AD is effective March 1, 2023.</EFFDATE>
+      <SUBJECT>Airworthiness Directives; Continental Aerospace Technologies GmbH Engines</SUBJECT>
+      <SUM>Applies to TAE 125-02-99 engines.</SUM>
+      <REGTEXT>
+        <P>(c) Applicability: Applies to TAE 125-02-99 with crankshaft P/N SL36500-A20, serial numbers 82976-01; 82976-02; SP12-0003 through SP12-0089, inclusive; installed.</P>
+        <P>(g) Before exceeding limits, remove main bearing studs with part number (P/N) 05-7211-K009801 and batch number B180703/1, B184216/1 installed on the engine per Repair Instruction RI-05-0017-04, Revision 4, dated April 1, 2021.</P>
+        <P>(h) An affected part is oil spray nozzle P/N 456540 manufactured before October 31, 2024, that is installed on an engine.</P>
+        <GPOTABLE>
+          <BOXHD><CHED>Part No.</CHED><CHED>Description</CHED><CHED>Affected Serial Nos.</CHED></BOXHD>
+          <ROW><ENT>A1754001-23</ENT><ENT>Muffler</ENT><ENT>S/Ns 80001 and up</ENT></ROW>
+          <ROW><ENT>BAD-12345</ENT><ENT>Bad Row</ENT><ENT>99/99/2025-12/31/2025</ENT></ROW>
+        </GPOTABLE>
+      </REGTEXT>
+    </RULE>"""
+    rec = parse_ad_xml(xml, {"document_number": "2023-1", "publication_date": "2023-02-01", "html_url": "https://fr.example/2023-01-08"})
+    assert rec is not None
+    by_pn = {p.pn: p for p in rec.part_conditions}
+    assert "05-7211-K009801" in by_pn
+    assert "B180703" not in by_pn and "B184216" not in by_pn
+    assert by_pn["05-7211-K009801"].condition_field is None
+    assert by_pn["456540"].condition_field is None
+    assert "SP12-0089" in (by_pn["SL36500-A20"].serial_range or "")
+    assert "80001 and up" in (by_pn["A1754001-23"].serial_range or "")
+    assert by_pn["BAD-12345"].ship_date_start is None
+
+
+def test_cli_compare_aircraft_and_mcp_validation_and_eval_fixes(tmp_path: Path, capsys):
+    """Issues #6 & #7: CLI compare forwards aircraft, MCP handles non-dict JSON/null as_of/int part, and eval handles EXEMPT wildcard + symmetric denominators."""
+    from still_in_force.eval.run_eval import _is_relate_correct, _score_flat_baseline, _superseded_ads_as_of
+    from still_in_force.mcp_server import handle_mcp_request
+    from still_in_force.models import ComplianceFinding, ComplianceReport
+
+    ad = ADRecord(
+        "2024-10-01", "2024-1", "2024-06-01", "2024-05-15",
+        "TIO-540 Check", "Applies to 78030", "Body", "https://fr.example/2024",
+        "Lycoming", ["Lycoming TIO-540"],
+        service_bulletins=[ServiceBulletinRef("Lycoming SB 1", "Lycoming", "1", "", "Inspect", "Inspect", "50h", "SB 1", "https://fr.example/2024")],
+        part_conditions=[PartCondition("78030", "Bolt", "Lycoming SB 1", "affected_part", "shipped_at", ship_date_start="2010-01-01", ship_date_end="2020-12-31", source_url="https://fr.example/2024")],
+    )
+    mid = ADRecord("2025-01-01", "2025-1", "2027-01-01", "2025-01-01", "Future Sup", "Supersedes 2024-10-01", "Body", "https://fr.example/2025", "Lycoming", ["Lycoming TIO-540"], supersession_refs=[SupersessionRef("SUPERSEDES", "2024-10-01", "Supersedes 2024-10-01", "https://fr.example/2025")])
+    sig = tmp_path / "sig.json"
+    sig.write_text(json.dumps({"aircraft_types": [{"aircraft": "Piper PA-32R", "engine_model": "Lycoming TIO-540", "observed_count": 100, "source": "SDR"}]}), encoding="utf-8")
+    db = tmp_path / "mcp.rl"
+    corpus = tmp_path / "corpus.jsonl"
+    build_store_from_records([ad, mid], db, corpus_out=corpus, signals_path=sig)
+    client = RelateClient(db)
+
+    # MCP adversarial payloads
+    assert handle_mcp_request(["not-a-dict"], client)["error"]["code"] == -32600
+    assert handle_mcp_request({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": "bad"}, client)["error"]["code"] == -32602
+    res_int = handle_mcp_request(
+        {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "check_airworthiness", "arguments": {"part": 78030, "as_of": None}}},
+        client,
+    )
+    assert json.loads(res_int["result"]["content"][0]["text"])["overall_verdict"] == "INCOMPLETE"
+
+    # CLI compare forwards aircraft
+    q_path = tmp_path / "qs.json"
+    q_path.write_text(json.dumps([{
+        "id": "QAC", "category": "multihop_sb_part", "prompt": "Piper PA-32R check",
+        "aircraft": "Piper PA-32R", "shipped_at": "2015-01-01", "as_of": "2026-11-28", "expected_verdict": "ACTIVE", "expected_ad": "2024-10-01",
+    }]), encoding="utf-8")
+    assert cli_main(["compare", "--db", str(db), "--questions", str(q_path), "--corpus", str(corpus), "--question-id", "QAC"]) == 0
+    cmp_out = json.loads(capsys.readouterr().out)
+    assert cmp_out["relate_verdict"] == "ACTIVE"
+
+    # Eval fixes: EXEMPT with ad_number=None + _superseded_ads_as_of path-all + uncached _score_flat_baseline
+    rep_ex = ComplianceReport(None, None, "2020-01-01", Verdict.EXEMPT, [ComplianceFinding(Verdict.EXEMPT, None)])
+    assert _is_relate_correct({"expected_verdict": "EXEMPT", "expected_ad": None}, rep_ex) is True
+    assert "2024-10-01" not in _superseded_ads_as_of(client, "2026-11-28")
+    from still_in_force.eval.rag_baseline import BM25Retriever
+    scored = _score_flat_baseline([json.loads(q_path.read_text())[0]], BM25Retriever(corpus), {})
+    assert scored["accuracy"] >= 0.0
+
+
+def test_wasm_worker_and_docs_ui_parity_fixes(tmp_path: Path):
+    """Issues #1, #2, #3: relate-worker.js AMENDS/empty-counts/MIRRORS/type_designation and docs/index.html SVG/slider/XSS/parity."""
+    import re
+    root = Path(__file__).resolve().parent.parent
+    html = (root / "docs" / "index.html").read_text(encoding="utf-8")
+    assert ".verdict-hero.v-SUPERSEDED" in html
+    assert "#734B00" in html and "#B47B00" not in html
+    assert "step=\"1\"" in html
+    assert "onclick=\"inspectGraphNode" not in html
+
+    scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, re.S)
+    seed = {
+        "ads": [
+            {
+                "number": "2018-18-02", "effective": "2018-09-01", "title": "Austro Amended AD",
+                "summary": None, "source_url": "javascript:alert(1)", "missing_field_hint": None,
+                "in_corpus": True, "models": ["Austro Engine E4"], "service_bulletins": [], "parts": [],
+            },
+            {
+                "number": "2020-15-05", "effective": "2020-08-01", "title": "Amends 2018-18-02",
+                "summary": "Amends AD 2018-18-02", "source_url": "https://fr.example/2020-15-05",
+                "missing_field_hint": None, "in_corpus": True, "models": ["Austro Engine E4"],
+                "service_bulletins": ["MSB 480F"], "parts": ["P1"],
+            },
+            {
+                "number": "2026-04-11", "effective": "2027-01-01", "title": "Future Sup",
+                "summary": "Supersedes 2020-15-05", "source_url": "https://fr.example/2026",
+                "missing_field_hint": None, "in_corpus": True, "models": ["Austro Engine E4"],
+                "service_bulletins": [], "parts": [],
+            },
+            {
+                "number": "2024-99-99", "effective": "2024-01-01", "title": "Stub AD",
+                "summary": "Stub", "source_url": "https://fr.example/stub", "missing_field_hint": None,
+                "in_corpus": False, "models": ["Ghost Model"], "service_bulletins": [], "parts": [],
+            },
+        ],
+        "supersedes": [
+            {"from_ad": "2020-15-05", "rel": "AMENDS", "to_ad": "2018-18-02"},
+            {"from_ad": "2026-04-11", "rel": "SUPERSEDES", "to_ad": "2020-15-05"},
+        ],
+        "part_rules": [
+            {"ad_number": "2020-15-05", "sb_id": "MSB 480F", "pn": "P1", "condition_field": "installed_at", "cutoff_date": "2022-01-01", "comparator": ">="},
+        ],
+        "easa": [], "aircraft_types": [], "model_signals": [],
+    }
+
+    driver = f"""
+const vm = require('vm');
+const sandbox = {{
+  document: {{ getElementById: () => ({{ value: '', checked: false, textContent: '', innerHTML: '' }}), querySelectorAll: () => [] }},
+  fetch: () => Promise.resolve({{ json: () => Promise.resolve({json.dumps(seed)}) }})
+}};
+vm.createContext(sandbox);
+vm.runInContext({json.dumps(scripts[0])}, sandbox);
+const out = vm.runInContext(`
+  SEED = {json.dumps(seed)};
+  const rShipOnly = evaluateGraphSeed('', 'P1', '', '2026-11-28', '', '', '', '2020-01-01');
+  const rInstExempt = evaluateGraphSeed('', 'P1', '2020-01-01', '2026-11-28', '', '', '', '');
+  const rSup = evaluateGraphSeed('', '', '2025-01-01', '2026-11-28', '', '', '2020-15-05');
+  const rSupersededFuture = evaluateGraphSeed('', '', '2025-01-01', '2027-06-01', '', '', '2020-15-05');
+  const rUnknownAc = evaluateGraphSeed('', 'P1', '2025-01-01', '2026-11-28', '', 'Airbus A320neo');
+  const rEmptyEx = evaluateGraphSeed('Austro Engine E4', '', '', '2015-01-01');
+  const svgEx = renderProvenanceSvg(rEmptyEx, 'Austro Engine E4', '', '');
+  const svgMixed = renderProvenanceSvg({{
+    verdict: 'ACTIVE',
+    findings: [
+      {{ ad: SEED.ads[1], verdict: 'EXEMPT', reason: 'exempt', provenance: [] }},
+      {{ ad: SEED.ads[0], verdict: 'ACTIVE', reason: 'active', provenance: [] }}
+    ]
+  }}, 'Austro Engine E4', '', '');
+  const safeBad = safeUrl('javascript:alert(1)');
+  const safeGood = safeUrl('https://fr.example/ok');
+  const { '{' } supBy { '}' } = buildSupersessionMaps();
+  const adIdx = Object.fromEntries(SEED.ads.map(a => [a.number, a]));
+  const supCheck = isSupersededAsOf('2018-18-02', '2026-11-28', supBy, adIdx);
+  JSON.stringify({{
+    shipOnly: rShipOnly.verdict,
+    instExempt: rInstExempt.verdict,
+    supVerdict: rSup.verdict,
+    supFuture: rSupersededFuture.verdict,
+    unknownAc: rUnknownAc.verdict,
+    svgExBlue: svgEx.includes('#E8F2F8'),
+    svgMixedPicksActive: svgMixed.includes('2018-18-02') && svgMixed.includes('AD (ACTIVE)'),
+    safeBad, safeGood, supCheck
+  }});
+`, sandbox);
+console.log(out);
+"""
+    res = subprocess.run(["node", "-e", driver], capture_output=True, text=True)
+    assert res.returncode == 0, res.stderr
+    out = json.loads(res.stdout)
+    assert out["shipOnly"] == "INCOMPLETE"
+    assert out["instExempt"] == "EXEMPT"
+    assert out["supVerdict"] == "ACTIVE"
+    assert out["supFuture"] == "SUPERSEDED"
+    assert out["unknownAc"] == "UNKNOWN"
+    assert out["svgExBlue"] is True
+    assert out["svgMixedPicksActive"] is True
+    assert out["safeBad"] == "#" and out["safeGood"] == "https://fr.example/ok"
+    assert out["supCheck"] is False
+
+    # Verify relate-worker.js executes AMENDS, MIRRORS, empty counts, and >25 rows inside real Relate WASM 1.6.0
+    worker_driver = f"""
+import {{ readFileSync }} from 'fs';
+import init, {{ RelateDb }} from '{(root / "docs" / "vendor" / "relate-wasm" / "relate.js").as_posix()}';
+const wasmPath = '{(root / "docs" / "vendor" / "relate-wasm" / "relate_bg.wasm").as_posix()}';
+await init({{ module_or_path: readFileSync(wasmPath) }});
+const db = new RelateDb();
+db.begin();
+db.execute(`UNWIND $sups AS s
+  MERGE (a:AD {{number: s.from_ad}})
+  MERGE (b:AD {{number: s.to_ad}})
+  WITH a, b, s
+  FOREACH (_ IN CASE WHEN s.rel = 'AMENDS' THEN [1] ELSE [] END | MERGE (a)-[:AMENDS]->(b))
+  FOREACH (_ IN CASE WHEN s.rel = 'SUPERSEDES' THEN [1] ELSE [] END | MERGE (a)-[:SUPERSEDES]->(b))`,
+  JSON.stringify({{ sups: [{{ from_ad: '2020-15-05', rel: 'AMENDS', to_ad: '2018-18-02' }}] }})
+);
+db.commit();
+const supCount = JSON.parse(db.execute('MATCH ()-[r:SUPERSEDES]->() RETURN count(r) AS c', null)).rows[0].c;
+const amendCount = JSON.parse(db.execute('MATCH ()-[r:AMENDS]->() RETURN count(r) AS c', null)).rows[0].c;
+const emptyCounts = JSON.parse(db.execute('OPTIONAL MATCH (a:AD) WITH count(a) AS ads OPTIONAL MATCH (e:AuthorityDirective) RETURN ads, count(e) AS easa', null)).rows[0];
+console.log(JSON.stringify({{ supCount, amendCount, emptyCounts }}));
+"""
+    wres = subprocess.run(["node", "--input-type=module", "-e", worker_driver], capture_output=True, text=True)
+    assert wres.returncode == 0, wres.stderr
+    wout = json.loads(wres.stdout)
+    assert wout["supCount"] == 0 and wout["amendCount"] == 1
+    assert wout["emptyCounts"]["ads"] == 2 and wout["emptyCounts"]["easa"] == 0

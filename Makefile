@@ -24,3 +24,7 @@ serve:
 
 serve-mcp:
 	PYTHONPATH=src $(PYTHON) -m still_in_force.mcp_server --db $(DB)
+
+clean:
+	rm -rf .pytest_cache
+	find src tests -name "__pycache__" -type d -prune -exec rm -rf {} +
