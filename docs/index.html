@@ -1372,20 +1372,27 @@
       return `<div class="chain-row">${oldNodes}<span style="color:var(--muted);">replaced by &rarr;</span><span class="chain-pill cur">Directive #${esc(adNum)} (In Force)</span></div>`;
     }
 
+    function truncLabel(s, maxLen) {
+      const t = String(s || '');
+      return t.length <= maxLen ? t : t.slice(0, maxLen - 1) + '…';
+    }
+
     function renderProvenanceSvg(res, model, part, aircraft) {
       const top = (res.findings || []).find(f => f.ad);
       if (!top) {
         return `
           <div class="graph-box">
-            <div class="graph-box-head"><span class="kicker">Provenance Subgraph</span><span style="font-size:11.5px;color:var(--muted);">Refusal boundary — zero active nodes</span></div>
-            <svg viewBox="0 0 640 86" role="img" aria-label="No active nodes">
-              <rect x="20" y="18" width="220" height="46" rx="10" fill="#FDECEE" stroke="#F0C2C4"/>
-              <text x="130" y="38" text-anchor="middle" font-size="11" font-family="monospace" fill="#8E2321" font-weight="700">QUERY SCOPE</text>
-              <text x="130" y="54" text-anchor="middle" font-size="11" fill="#8E2321">${esc(aircraft || model || part || 'Empty')}</text>
-              <line x1="240" y1="41" x2="360" y2="41" stroke="#E3E1DA" stroke-width="2" stroke-dasharray="4 4"/>
-              <rect x="360" y="18" width="260" height="46" rx="10" fill="#FFFFFF" stroke="#E3E1DA"/>
-              <text x="490" y="38" text-anchor="middle" font-size="11" font-family="monospace" fill="#002B43" font-weight="700">${esc(res.verdict)}</text>
-              <text x="490" y="54" text-anchor="middle" font-size="11" fill="#525A65">No active binding AD at check date</text>
+            <div class="graph-box-head"><span class="kicker">Provenance Subgraph</span><span style="font-size:11.5px;color:var(--muted);">Refusal boundary &mdash; zero active nodes</span></div>
+            <svg viewBox="0 0 700 100" width="700" height="100" preserveAspectRatio="xMidYMid meet" role="img" aria-label="No active nodes" style="width:100%;height:auto;display:block;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;">
+              <rect x="16" y="22" width="230" height="54" rx="10" fill="#FDECEE" stroke="#F0C2C4" stroke-width="1.4"/>
+              <text x="131" y="43" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#8E2321" font-weight="700">QUERY SCOPE</text>
+              <text x="131" y="63" text-anchor="middle" font-size="12" font-weight="600" fill="#8E2321">${esc(truncLabel(aircraft || model || part || 'Empty', 26))}</text>
+              <line x1="246" y1="49" x2="414" y2="49" stroke="#C8C4B8" stroke-width="1.8" stroke-dasharray="5 4"/>
+              <rect x="278" y="37" width="104" height="22" rx="6" fill="#F7F6F2" stroke="#E3E1DA"/>
+              <text x="330" y="52" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#525A65" font-weight="600">NO BINDING AD</text>
+              <rect x="414" y="22" width="270" height="54" rx="10" fill="#FFFFFF" stroke="#E3E1DA" stroke-width="1.4"/>
+              <text x="549" y="43" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" fill="#002B43" font-weight="700">${esc(res.verdict)}</text>
+              <text x="549" y="63" text-anchor="middle" font-size="12" fill="#525A65">No active binding AD at check date</text>
             </svg>
           </div>
         `;
@@ -1397,55 +1404,93 @@
         : null;
       const sb = (ad.service_bulletins && ad.service_bulletins[0]) || 'Mandated SB';
       const targetPart = part || (ad.parts && ad.parts[0]) || 'Engine Scope';
-      const engLabel = res.resolvedModel || model || ((ad.models && ad.models[0]) || 'Engine');
+      const adModels = ad.models || [];
+      const explicitEng = res.resolvedModel || model;
+      const engLabel = explicitEng || (adModels.length > 1 ? `${ad.manufacturer || 'Engine'} (${adModels.length} models)` : (adModels[0] || 'Engine'));
       const acLabel = aircraft || (res.resolvedEngines && res.resolvedEngines[0] ? res.resolvedEngines[0].aircraft : '');
 
+      const nodeW = 176;
+      const nodeH = 54;
+      const gapX = 86;
       const nodes = [];
+      let xCur = 14;
+
+      let xAc = null;
       if (acLabel) {
-        nodes.push({ x: 14, y: 26, w: 132, label: 'AircraftType', sub: acLabel, fill: '#E8F2F8', stroke: '#C2DBE9', ink: '#0F4C75', detail: `Airframe ${acLabel} -> POWERED_BY -> ${engLabel}` });
+        xAc = xCur;
+        nodes.push({ x: xAc, y: 24, w: nodeW, label: 'AircraftType', sub: truncLabel(acLabel, 22), fill: '#E8F2F8', stroke: '#C2DBE9', ink: '#0F4C75', detail: `Airframe ${acLabel} -> POWERED_BY -> ${engLabel}` });
+        xCur += nodeW + gapX;
       }
-      const xEng = acLabel ? 168 : 18;
-      nodes.push({ x: xEng, y: 26, w: 138, label: 'EngineModel', sub: engLabel.slice(0, 20), fill: '#FFFFFF', stroke: '#002B43', ink: '#002B43', detail: `Engine node: ${engLabel}` });
 
-      const xAd = xEng + 162;
+      const xEng = xCur;
+      nodes.push({ x: xEng, y: 24, w: nodeW, label: 'EngineModel', sub: truncLabel(engLabel, 25), fill: '#FFFFFF', stroke: '#002B43', ink: '#002B43', detail: `Engine scope: ${explicitEng || adModels.slice(0, 8).join(', ')}` });
+      xCur += nodeW + gapX;
+
+      const xAd = xCur;
       const adFill = res.verdict === 'ACTIVE' ? '#EAF4EC' : (res.verdict === 'INCOMPLETE' ? '#FBF4DE' : '#E8F2F8');
-      const adStroke = res.verdict === 'ACTIVE' ? '#1B5427' : (res.verdict === 'INCOMPLETE' ? '#E6D4A1' : '#0F4C75');
-      nodes.push({ x: xAd, y: 26, w: 142, label: `AD (${res.verdict})`, sub: ad.number, fill: adFill, stroke: adStroke, ink: adStroke, detail: `${ad.number} | Eff ${ad.effective} | ${ad.title}` });
+      const adStroke = res.verdict === 'ACTIVE' ? '#1B5427' : (res.verdict === 'INCOMPLETE' ? '#B47B00' : '#0F4C75');
+      nodes.push({ x: xAd, y: 24, w: nodeW, label: `AD (${res.verdict})`, sub: ad.number, fill: adFill, stroke: adStroke, ink: adStroke, detail: `${ad.number} | Eff ${ad.effective} | ${ad.title}` });
+      xCur += nodeW + gapX;
 
-      const xTail = xAd + 166;
-      nodes.push({ x: xTail, y: 12, w: 148, label: 'ServiceBulletin', sub: sb.slice(0, 20), fill: '#FFFFFF', stroke: '#E3E1DA', ink: '#002B43', detail: `Mandated SB: ${sb}` });
-      nodes.push({ x: xTail, y: 74, w: 148, label: 'Part / Scope', sub: targetPart.slice(0, 20), fill: '#FFFFFF', stroke: '#E3E1DA', ink: '#002B43', detail: `Target P/N: ${targetPart}` });
+      const xTail = xCur;
+      const yPart = 128;
+      nodes.push({ x: xTail, y: 24, w: nodeW, label: 'ServiceBulletin', sub: truncLabel(sb, 24), fill: '#FFFFFF', stroke: '#002B43', ink: '#002B43', detail: `Mandated SB: ${sb}` });
+      nodes.push({ x: xTail, y: yPart, w: nodeW, label: 'Part / Scope', sub: truncLabel(targetPart, 24), fill: '#FFFFFF', stroke: '#E3E1DA', ink: '#002B43', detail: `Target P/N: ${targetPart}` });
 
       if (oldNum) {
-        nodes.push({ x: xAd, y: 92, w: 142, label: 'SUPERSEDED', sub: oldNum, fill: '#FDECEE', stroke: '#F0C2C4', ink: '#8E2321', detail: `Replaced AD ${oldNum} — excluded from active compliance` });
+        nodes.push({ x: xAd, y: yPart, w: nodeW, label: 'SUPERSEDED', sub: oldNum, fill: '#FDECEE', stroke: '#F0C2C4', ink: '#8E2321', detail: `Replaced AD ${oldNum} — excluded from active compliance` });
       }
 
-      const arrows = [];
-      if (acLabel) arrows.push({ x1: 146, y1: 50, x2: xEng, y2: 50, lbl: 'POWERED_BY' });
-      arrows.push({ x1: xEng + 138, y1: 50, x2: xAd, y2: 50, lbl: 'APPLIES_TO' });
-      arrows.push({ x1: xAd + 142, y1: 42, x2: xTail, y2: 34, lbl: 'MANDATES' });
-      arrows.push({ x1: xTail + 74, y1: 58, x2: xTail + 74, y2: 74, lbl: 'CALLS_OUT' });
-      if (oldNum) arrows.push({ x1: xAd + 71, y1: 72, x2: xAd + 71, y2: 92, lbl: 'SUPERSEDES' });
+      const viewW = xTail + nodeW + 14;
+      const viewH = 196;
+      const midY = 24 + nodeH / 2;
 
-      const viewH = oldNum ? 148 : 130;
-      const svgArrows = arrows.map(ar => `
-        <line x1="${ar.x1}" y1="${ar.y1}" x2="${ar.x2}" y2="${ar.y2}" stroke="#002B43" stroke-width="1.3"/>
-        <text x="${(ar.x1 + ar.x2) / 2}" y="${Math.min(ar.y1, ar.y2) - 4}" text-anchor="middle" font-size="11" font-family="monospace" fill="#525A65">${esc(ar.lbl)}</text>
-      `).join('');
+      const hArrows = [];
+      if (xAc !== null) hArrows.push({ x1: xAc + nodeW, y1: midY, x2: xEng, y2: midY, lbl: 'POWERED_BY' });
+      hArrows.push({ x1: xEng + nodeW, y1: midY, x2: xAd, y2: midY, lbl: 'APPLIES_TO' });
+      hArrows.push({ x1: xAd + nodeW, y1: midY, x2: xTail, y2: midY, lbl: 'MANDATES' });
+
+      const vArrows = [];
+      vArrows.push({ x: xTail + nodeW / 2, y1: 24 + nodeH, y2: yPart, lbl: 'CALLS_OUT' });
+      if (oldNum) vArrows.push({ x: xAd + nodeW / 2, y1: 24 + nodeH, y2: yPart, lbl: 'SUPERSEDES' });
+
+      const svgArrows = [
+        ...hArrows.map(ar => {
+          const cx = (ar.x1 + ar.x2) / 2;
+          const pw = Math.max(66, ar.lbl.length * 7.2 + 12);
+          return `
+            <line x1="${ar.x1}" y1="${ar.y1}" x2="${ar.x2 - 6}" y2="${ar.y2}" stroke="#002B43" stroke-width="1.5"/>
+            <polygon points="${ar.x2},${ar.y2} ${ar.x2 - 8},${ar.y2 - 4} ${ar.x2 - 8},${ar.y2 + 4}" fill="#002B43"/>
+            <rect x="${cx - pw / 2}" y="${ar.y1 - 24}" width="${pw}" height="18" rx="5" fill="#F7F6F2"/>
+            <text x="${cx}" y="${ar.y1 - 11}" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="600" fill="#525A65">${esc(ar.lbl)}</text>
+          `;
+        }),
+        ...vArrows.map(ar => {
+          const cy = (ar.y1 + ar.y2) / 2;
+          const pw = Math.max(70, ar.lbl.length * 7.2 + 12);
+          return `
+            <line x1="${ar.x}" y1="${ar.y1}" x2="${ar.x}" y2="${ar.y2 - 6}" stroke="#002B43" stroke-width="1.5"/>
+            <polygon points="${ar.x},${ar.y2} ${ar.x - 4},${ar.y2 - 8} ${ar.x + 4},${ar.y2 - 8}" fill="#002B43"/>
+            <rect x="${ar.x - pw / 2}" y="${cy - 10}" width="${pw}" height="20" rx="5" fill="#F7F6F2" stroke="#E3E1DA" stroke-width="0.8"/>
+            <text x="${ar.x}" y="${cy + 4}" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="600" fill="#525A65">${esc(ar.lbl)}</text>
+          `;
+        })
+      ].join('');
+
       const svgNodes = nodes.map((nd, i) => `
         <g class="svg-node" onclick="inspectGraphNode(${i}, '${esc(nd.detail).replace(/'/g, '')}')">
-          <rect x="${nd.x}" y="${nd.y}" width="${nd.w}" height="46" rx="10" fill="${nd.fill}" stroke="${nd.stroke}" stroke-width="1.4"/>
-          <text x="${nd.x + nd.w / 2}" y="${nd.y + 18}" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="${nd.ink}">${esc(nd.label)}</text>
-          <text x="${nd.x + nd.w / 2}" y="${nd.y + 34}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#161A1E">${esc(nd.sub)}</text>
+          <rect x="${nd.x}" y="${nd.y}" width="${nd.w}" height="${nodeH}" rx="10" fill="${nd.fill}" stroke="${nd.stroke}" stroke-width="1.5"/>
+          <text x="${nd.x + nd.w / 2}" y="${nd.y + 21}" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="700" fill="${nd.ink}">${esc(nd.label)}</text>
+          <text x="${nd.x + nd.w / 2}" y="${nd.y + 40}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#161A1E">${esc(nd.sub)}</text>
         </g>
       `).join('');
 
       return `
         <div class="graph-box">
-          <div class="graph-box-head"><span class="kicker">Interactive Provenance Subgraph</span><span style="font-size:11px;color:var(--muted);">Click any node to inspect</span></div>
-          <svg viewBox="0 0 660 ${viewH}" role="img" aria-label="Directive provenance subgraph">
-            ${svgArrows}
+          <div class="graph-box-head"><span class="kicker">Interactive Provenance Subgraph</span><span style="font-size:11.5px;color:var(--muted);">Click any node to inspect</span></div>
+          <svg viewBox="0 0 ${viewW} ${viewH}" width="${viewW}" height="${viewH}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Directive provenance subgraph" style="width:100%;height:auto;display:block;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;">
             ${svgNodes}
+            ${svgArrows}
           </svg>
           <div id="nodeInspector" class="node-inspector">Selected: ${esc(ad.number)} (${esc(res.verdict)}) &mdash; ${esc(ad.title)}</div>
         </div>
@@ -1481,18 +1526,20 @@
           if ((r.pn || '').toUpperCase() === part.toUpperCase()) pSdr = Math.max(pSdr, r.sdr_count || 0);
         }
       }
-      renderAuthorityHtml(easa, { model_sdr_count: mSdr, model_cadors_count: mCad, part_sdr_count: pSdr });
+      const adSdr = (res.findings || []).reduce((acc, f) => acc + (f.ad && f.ad.sdr_count ? f.ad.sdr_count : 0), 0);
+      renderAuthorityHtml(easa, { model_sdr_count: mSdr, model_cadors_count: mCad, part_sdr_count: pSdr || adSdr });
     }
 
     function renderAuthorityHtml(easaList, telemetry) {
       const pane = document.getElementById('authorityPane');
       if (!pane) return;
       const t = telemetry || {};
+      const adPartSdr = Math.max(t.part_sdr_count || 0, t.ad_sdr_count || 0);
       let html = `
         <div class="telemetry-grid">
           <div class="metric-cell"><div class="metric-val">${esc(t.model_sdr_count || 0)}</div><div class="metric-lbl">Engine FAA SDRs</div></div>
           <div class="metric-cell"><div class="metric-val">${esc(t.model_cadors_count || 0)}</div><div class="metric-lbl">TC CADORS Reports</div></div>
-          <div class="metric-cell"><div class="metric-val">${esc(t.part_sdr_count || 0)}</div><div class="metric-lbl">Part P/N SDRs</div></div>
+          <div class="metric-cell"><div class="metric-val">${esc(adPartSdr)}</div><div class="metric-lbl">AD / Part SDRs</div></div>
         </div>
       `;
       if (!easaList || !easaList.length) {
@@ -1590,7 +1637,15 @@
       const badge = document.getElementById('wasmLatencyBadge');
       if (badge) badge.textContent = `Relate WASM · ${msg.wasmMs}ms`;
       if (msg.easaHits || msg.telemetry) {
-        renderAuthorityHtml(msg.easaHits || [], msg.telemetry || {});
+        const seenAd = new Set();
+        let adSdrSum = 0;
+        for (const r of (msg.rows || [])) {
+          if (r.ad_number && !seenAd.has(r.ad_number)) {
+            seenAd.add(r.ad_number);
+            adSdrSum += Number(r.ad_sdr_count || 0);
+          }
+        }
+        renderAuthorityHtml(msg.easaHits || [], { ...(msg.telemetry || {}), ad_sdr_count: adSdrSum });
       }
     }
 
