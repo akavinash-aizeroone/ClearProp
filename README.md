@@ -1,11 +1,13 @@
-# STILL-IN-FORCE
+<img src="docs/clearprop-mark.svg" width="48" height="48" alt="ClearProp mark" align="left" />
+
+# ClearProp *(Still-In-Force Engine)*
 
 > **Safety Notice:** Demonstration prototype only — not certified FAA airworthiness advice; verify official FAA DRS and Federal Register records before aircraft sign-off.
 
-**Which FAA, EASA & CASA Australia Airworthiness Directive binds *this* aircraft, engine, and part *today* — or on any historical date?**  
+**ClearProp** (*"Clear Prop!"* startup safety clearance + **Prop**erty-Graph verification) answers one question cleanly: **Which FAA, EASA & CASA Australia Airworthiness Directive binds *this* aircraft, engine, and part *today* — or on any historical date?**  
 Flat keyword, TF-IDF, and even 4096-D neural embedding RAG retrieve **superseded directives** because newer FAA Airworthiness Directives repeat the exact engine models and part numbers of the rules they replace.
 
-`STILL-IN-FORCE` compiles **256 parsed FAA Federal Register piston-engine ADs**, **344 multi-authority directives (`296` EASA + `48` CASA Australia)**, **53 canonical GA airframe-to-engine links**, **1,783,149 FAA SDR + 333,750 Transport Canada CADORS rows (`5,603` piston accidents / `1,021` fatalities) + 11,373 UK AAIB reports (`1,956` piston-matched) + 16.41M FAA 2025 GA Survey piston hours**, and **256 64-D JL-projected Mistral AD vectors** into a single **1,249,280-byte (~1.2 MB) offline Relate by Neo4j `.rl` graph capsule** (`data/still_in_force.rl`) — and runs **100% client-side in the browser via `@relate/relate-wasm@1.6.0`** with deterministic **`INCOMPLETE`** and **`UNKNOWN`** epistemic safety refusals.
+`ClearProp` (`still-in-force`) compiles **256 parsed FAA Federal Register piston-engine ADs**, **344 multi-authority directives (`296` EASA + `48` CASA Australia)**, **53 canonical GA airframe-to-engine links**, **1,783,149 FAA SDR + 333,750 Transport Canada CADORS rows (`5,603` piston accidents / `1,021` fatalities) + 11,373 UK AAIB reports (`1,956` piston-matched) + 16.41M FAA 2025 GA Survey piston hours**, and **256 64-D JL-projected Mistral AD vectors** into a single **1,249,280-byte (~1.2 MB) offline Relate by Neo4j `.rl` graph capsule** (`data/still_in_force.rl`) — and runs **100% client-side in the browser via `@relate/relate-wasm@1.6.0`** with deterministic **`INCOMPLETE`** and **`UNKNOWN`** epistemic safety refusals.
 
 ## Relate Storage Modes & Why
 
