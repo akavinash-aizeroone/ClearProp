@@ -112,9 +112,9 @@ def _make_report(
 
 
 def _sanitize_lucene_query(raw: str) -> str:
-    """Fold diacritics and extract safe alphanumeric terms for Relate Lucene fulltext search."""
+    """Fold diacritics and extract safe alphanumeric terms (excluding bare Lucene operators) for Relate fulltext search."""
     ascii_raw = unicodedata.normalize("NFKD", raw or "").encode("ascii", "ignore").decode("ascii")
-    tokens = re.findall(r"[A-Za-z0-9]+", ascii_raw)
+    tokens = [t.lower() for t in re.findall(r"[A-Za-z0-9]+", ascii_raw) if t.upper() not in {"AND", "OR", "NOT", "TO"}]
     return " ".join(tokens)
 
 

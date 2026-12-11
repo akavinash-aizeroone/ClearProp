@@ -65,3 +65,25 @@ def test_committed_audit_sample_50_meets_gate_g1():
     assert data["sample_size"] == 50
     assert data["gate_g1_passed"] is True
     assert data["pass_rate"] >= 0.90
+
+
+def test_audit_g1_cli_cold_clone_fallback_when_raw_missing(tmp_path: Path):
+    """audit_g1 CLI must succeed cleanly on a cold clone without data/raw/manifest.json by validating the committed fixture."""
+    import subprocess
+    import sys
+
+    out_json = tmp_path / "gate_g1.json"
+    proc = subprocess.run(
+        [
+            sys.executable, "-m", "still_in_force.ingest.audit_g1",
+            "--raw-dir", str(tmp_path / "missing_raw"),
+            "--fixture-out", "tests/fixtures/audit_sample_50.json",
+            "--out", str(out_json),
+        ],
+        capture_output=True,
+        text=True,
+        env={**__import__("os").environ, "PYTHONPATH": "src"},
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert out_json.exists()
+    assert json.loads(out_json.read_text(encoding="utf-8"))["passed_count"] == 50

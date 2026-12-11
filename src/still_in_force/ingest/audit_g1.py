@@ -205,7 +205,22 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=Path("data/gate_g1_sample50.json"))
     ap.add_argument("--fixture-out", type=Path, default=None)
     ap.add_argument("--sample-size", type=int, default=50)
+    ap.add_argument("--require-raw", action="store_true", help="Fail instead of validating committed fixture if raw XMLs are absent")
     args = ap.parse_args()
+
+    manifest_file = args.raw_dir / "manifest.json"
+    fallback_fixture = args.fixture_out if (args.fixture_out is not None and args.fixture_out.exists()) else Path("tests/fixtures/audit_sample_50.json")
+    if not manifest_file.exists() and not args.require_raw and fallback_fixture.exists():
+        report = json.loads(fallback_fixture.read_text(encoding="utf-8"))
+        if not report.get("gate_g1_passed") or int(report.get("sample_size", 0)) < args.sample_size:
+            raise ValueError(f"Committed audit fixture failed Gate G1 validation: {fallback_fixture}")
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        print(
+            f"Gate G1 audit (committed fixture verified; run 'make fetch' to re-sample raw XMLs): "
+            f"{report['passed_count']}/{report['sample_size']} ({report['pass_rate'] * 100:.1f}%) -> {args.out}"
+        )
+        return
 
     recs = parse_manifest_corpus(args.raw_dir)
     sample = build_g1_audit_sample(recs, sample_size=args.sample_size)

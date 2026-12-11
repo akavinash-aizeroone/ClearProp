@@ -43,7 +43,7 @@ flowchart LR
 - **Python:** `Python >= 3.11` (`pytest` required for the test suite)
 - **No API Keys Required:** Runs 100% deterministically and offline against `data/still_in_force.rl` and `docs/vendor/relate-wasm/` with no paid API keys required.
 
-1. **Verify Relate & run the full 80-test suite + 67-question benchmark + Gate G1 audit + Vault export:**
+1. **Verify Relate & run the full 81-test suite + 67-question benchmark + Gate G1 audit + Vault export:**
    ```bash
    relate --version
    make test && make eval && make audit && make vault
@@ -77,8 +77,8 @@ flowchart LR
 
 - **Committed Store (`data/still_in_force.rl`, 1,249,280 bytes / ~1.2 MB):** `256` parsed FAA ADs (`295` `:AD` nodes including pre-1994/Emergency stubs, with `256` 64-D embeddings in `ad_emb_idx`), `137` temporal edges (`134` `:SUPERSEDES`, `2` `:RESCINDS`, `1` `:AMENDS`), `450` `:EngineModel` nodes, `918` `:Part` nodes (`1,097` comparator-scoped `:CALLS_OUT` rules across `193` `:ServiceBulletin` nodes), `344` `:AuthorityDirective` nodes (`296` EASA + `48` CASA Australia), `53` `:AircraftType` nodes, and `69` `:DefectSignal` nodes.
 - **Offline Obsidian Markdown Vault (`make vault`):** Exports `2,569` interlinked Markdown files to `data/markdown_vault/`.
-- **Gate G1 Extraction Audit (`tests/fixtures/audit_sample_50.json`):** `50/50` (`100.0%`) verified extraction & provenance checks, plus Benford interval-digit check and manifest sync.
-- **Unit & Integration Test Suite (`make test`):** `80/80` tests passing, covering parser, atomic graph build, cycle-safe multi-hop traversals, epistemic refusals, logbook/fleet batch parsing, Benford checks, multi-authority/hybrid vector search, 8-tool MCP server, docs WASM/JS parity, and benchmark harness.
+- **Gate G1 Extraction Audit (`tests/fixtures/audit_sample_50.json`):** `50/50` (`100.0%`) verified extraction & provenance checks, plus Benford interval-digit check and manifest sync (automatically validates committed fixture on cold clones without `data/raw/`, or re-samples raw XMLs after `make fetch`).
+- **Unit & Integration Test Suite (`make test`):** `81/81` tests passing, covering parser, atomic graph build, cycle-safe multi-hop traversals, epistemic refusals, logbook/fleet batch parsing, Benford checks, cold-clone audit fallback, multi-authority/hybrid vector search, 8-tool MCP server, docs WASM/JS parity, and benchmark harness.
 
 ### 6-System Benchmark (`eval/gold_questions.json` 55 Qs + `eval/adversarial_questions.json` 12 Qs)
 
@@ -119,7 +119,7 @@ Re-run `make eval` (updates `eval/results.json`) or inspect individual compariso
   - **FAA SDR (1.78M rows), Transport Canada CADORS (333,750 rows; 5,603 piston accidents / 1,021 fatalities), UK AAIB (11,373 reports / 1,956 piston-matched), & FAA 2025 GA Survey (16.41M piston hours)** (`field_signals.json` — 40 pre-AD signal clusters)
   - **Mistral (`mistral-embed` -> 64-D JL vectors in `data/ad_embeddings.json`)** for offline hybrid vector + BM25 search; **NVIDIA NIM** (`nvidia/nemotron-3.5-embed-8b` + `nvidia/nemotron-3.5-bolt-e4b`) used strictly as external RAG evaluation baselines (`eval/nim_baseline_cache.json`)
 - **AI Tools Used:**
-  - AI coding assistants (Claude, Gemini, NVIDIA NIM, and Mistral via Antigravity) were used during development and 40-expert council review for parser edge-case analysis, vector/UI architecture, test scaffolding, and statistical hardening. All AD parsing, Cypher queries, epistemic refusal logic, Gate G1 checks, and benchmark scores are deterministic and verified offline by `make test` (`80/80`) and `make eval` (`55/55` core + `12/12` adversarial = `67/67`).
+  - AI coding assistants (Claude, Gemini, NVIDIA NIM, and Mistral via Antigravity) were used during development and 40-expert council review for parser edge-case analysis, vector/UI architecture, test scaffolding, and statistical hardening. All AD parsing, Cypher queries, epistemic refusal logic, Gate G1 checks, and benchmark scores are deterministic and verified offline by `make test` (`81/81`) and `make eval` (`55/55` core + `12/12` adversarial = `67/67`).
 
 ## Prior Work & Contest Period Disclosure
 

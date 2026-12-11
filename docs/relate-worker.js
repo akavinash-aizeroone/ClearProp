@@ -29,7 +29,8 @@ function isValidIsoDate(s) {
 
 function sanitizeLucene(raw) {
   const folded = String(raw || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
-  return (folded.match(/[A-Za-z0-9]+/g) || []).join(' ');
+  const terms = (folded.match(/[A-Za-z0-9]+/g) || []).filter(t => !/^(?:AND|OR|NOT|TO)$/i.test(t));
+  return terms.map(t => t.toLowerCase()).join(' ');
 }
 
 function embedQueryOfflineJs(raw) {
@@ -245,7 +246,11 @@ async function bootGraph(seed) {
     runCypher(
       `CREATE VECTOR INDEX ad_emb_idx IF NOT EXISTS FOR (a:AD) ON (a.embedding) OPTIONS {indexConfig: {\`vector.dimensions\`: ${dim}, \`vector.similarity_function\`: 'cosine'}}`
     );
-  } catch (_) {}
+  } catch (err) {
+    if (typeof console !== 'undefined' && console.warn) {
+      console.warn('Vector index setup fallback:', err && err.message ? err.message : err);
+    }
+  }
   db.commit();
   bootMs = +(performance.now() - t0).toFixed(1);
   const counts = runCypher(
@@ -435,8 +440,17 @@ function queryGraph(payload) {
   }
 
   let fulltextResult = null;
-  const ftClean = sanitizeLucene(payload.fulltext || '');
-  if (ftClean) {
+  const rawFt = (payload.fulltext || '').trim();
+  const ftClean = sanitizeLucene(rawFt);
+  if (rawFt && !ftClean) {
+    fulltextResult = {
+      query: rawFt,
+      searchMode: 'Sanitized Empty Query (operators/punctuation stripped)',
+      active_hits: [],
+      superseded_traps_filtered: [],
+      easa_hits: [],
+    };
+  } else if (ftClean) {
     const bm25Rows = runCypher(
       `CALL db.index.fulltext.queryNodes('ad_text_ft', $q) YIELD node, score
        WITH node AS ad, score
